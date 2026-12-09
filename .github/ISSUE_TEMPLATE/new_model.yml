@@ -1,0 +1,63 @@
+name: "🔥 New stove model / Nouveau modèle de poêle"
+description: "Your stove is not tested yet, or some values look wrong. / Ton poêle n'est pas encore testé, ou des valeurs semblent fausses."
+title: "[Model] "
+labels: ["stove model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping add a new stove! / Merci d'aider à ajouter un nouveau poêle !
+        Write in English or French if you can — any language is fine. / Écris en anglais ou en français si possible — toute langue convient.
+  - type: input
+    id: model
+    attributes:
+      label: "Brand and model / Marque et modèle"
+      placeholder: "Piazzetta P963 / Piazzetta Sabrina…"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: "Official app / Appli officielle"
+      description: "The app you used to create your account. / L'appli avec laquelle tu as créé ton compte."
+      placeholder: "MyPiazzetta"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "OpenStove version"
+      description: "Menu ⋮ → About / À propos"
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: "What works / Ce qui marche"
+      placeholder: "Temperature, on/off, power… / Température, allumage, puissance…"
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What is wrong or missing / Ce qui ne va pas ou manque"
+      description: "Compare with the stove's display or the official app. / Compare avec l'écran du poêle ou l'appli officielle."
+      placeholder: "The app shows 18 °C but the stove shows 21 °C… / L'appli affiche 18 °C mais le poêle 21 °C…"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Technical report / Rapport technique"
+      description: |
+        In OpenStove: menu ⋮ → **Technical report (new model)** → share, then paste it here. It contains no email, password or serial number.
+        Dans OpenStove : menu ⋮ → **Rapport technique (nouveau modèle)** → partager, puis colle-le ici. Il ne contient ni e-mail, ni mot de passe, ni numéro de série.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: "Before posting / Avant d'envoyer"
+      options:
+        - label: "I checked the report contains no personal data. / J'ai vérifié que le rapport ne contient pas de données personnelles."
+          required: true

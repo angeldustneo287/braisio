@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "📖 Setup guide (account, Bluetooth, Wi-Fi) / Guide d'installation"
+    url: https://github.com/angeldustneo287/openstove#premier-démarrage--compte-et-poêle
+    about: "Can't add your stove in MyPiazzetta? Read this first. / Impossible d'ajouter ton poêle dans MyPiazzetta ? Lis ceci d'abord."
+  - name: "🌍 Translations / Traductions"
+    url: https://github.com/angeldustneo287/openstove/blob/main/CONTRIBUTING.md#traductions
+    about: "How to fix or add a language. / Comment corriger ou ajouter une langue."

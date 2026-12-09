@@ -1,0 +1,48 @@
+name: "🐞 Bug"
+description: "Something doesn't work as expected. / Quelque chose ne marche pas comme prévu."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / Que s'est-il passé ?"
+      description: "Include the exact error message if any. / Indique le message d'erreur exact s'il y en a un."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce / Comment reproduire"
+      placeholder: |
+        1. Open… / Ouvrir…
+        2. Tap… / Toucher…
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect? / Qu'attendais-tu ?"
+  - type: input
+    id: version
+    attributes:
+      label: "OpenStove version"
+      description: "Menu ⋮ → About / À propos"
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: input
+    id: stove
+    attributes:
+      label: "Stove model / Modèle du poêle"
+      placeholder: "Piazzetta P122 T TOP"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: "Phone and Android version / Téléphone et version d'Android"
+      placeholder: "Pixel 9, Android 16"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots (optional) / Captures d'écran (facultatif)"
+      description: "Hide your email address. / Masque ton adresse e-mail."

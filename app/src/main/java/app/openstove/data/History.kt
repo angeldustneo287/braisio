@@ -1,0 +1,166 @@
+package app.openstove.data
+
+import android.content.Context
+import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/** Un relevé du poêle, enregistré sur le téléphone (le poêle ne garde aucun historique). */
+data class Sample(
+    val t: Long,
+    val room: Double,
+    val setpoint: Int,
+    val status: Int,
+    val power: Int,
+    val flue: Int,
+    val hours: Int,
+) {
+    /** En combustion (pas en veille, allumage ou nettoyage). */
+    val burning: Boolean get() = status == 4
+}
+
+/**
+ * Historique local : un relevé au plus toutes les 4 min (appli ouverte : toutes les 30 s ;
+ * appli fermée : surveillance toutes les 15 min). 90 jours conservés.
+ *
+ * Consommation : réglable dans l'appli (fiche technique du poêle), kg/h à la puissance mini (P1)
+ * et maxi (P4), interpolée entre les deux. Valeurs par défaut : Piazzetta P122 T TOP,
+ * 0,77 à 1,89 kg/h, réservoir 15,5 kg.
+ */
+object History {
+    private const val MIN_GAP_MS = 4 * 60_000L
+    private const val KEEP_DAYS = 90L
+    const val DEFAULT_TANK = 15.5f
+    const val DEFAULT_MIN = 0.77f
+    const val DEFAULT_MAX = 1.89f
+
+    /** Capacité du réservoir (kg) et consommation (kg/h) à P1 et P4 : relus au démarrage. */
+    var TANK_KG = DEFAULT_TANK.toDouble(); private set
+    private var kgMin = DEFAULT_MIN.toDouble()
+    private var kgMax = DEFAULT_MAX.toDouble()
+
+    fun init(ctx: Context) {
+        val p = prefs(ctx)
+        TANK_KG = p.getFloat("tank_kg", DEFAULT_TANK).toDouble()
+        kgMin = p.getFloat("rate_min", DEFAULT_MIN).toDouble()
+        kgMax = p.getFloat("rate_max", DEFAULT_MAX).toDouble()
+    }
+
+    fun saveProfile(ctx: Context, tank: Float, min: Float, max: Float) {
+        prefs(ctx).edit().putFloat("tank_kg", tank).putFloat("rate_min", min).putFloat("rate_max", max).apply()
+        init(ctx)
+    }
+
+    val profile: Triple<Double, Double, Double> get() = Triple(TANK_KG, kgMin, kgMax)
+
+    fun rate(power: Int): Double = kgMin + (kgMax - kgMin) * (power.coerceIn(1, 4) - 1) / 3.0
+
+    private fun file(ctx: Context) = File(ctx.filesDir, "history.csv")
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("pellets", Context.MODE_PRIVATE)
+    private val lock = Any()
+
+    fun record(ctx: Context, s: Stove, now: Long = System.currentTimeMillis()) = synchronized(lock) {
+        val p = prefs(ctx)
+        if (now - p.getLong("last_sample", 0L) < MIN_GAP_MS) return
+        p.edit().putLong("last_sample", now).apply()
+        val power = if (s.realPower in 1..5) s.realPower else s.power
+        file(ctx).appendText("$now;${s.roomTemp};${s.setpoint};${s.status};$power;${s.flueTemp};${s.hoursTotal ?: -1}\n")
+        // Nettoyage une fois par jour environ.
+        val today = LocalDate.now().toEpochDay()
+        if (p.getLong("pruned", 0L) != today) {
+            p.edit().putLong("pruned", today).apply()
+            val limit = now - KEEP_DAYS * 86_400_000L
+            val kept = load(ctx).filter { it.t >= limit }
+            file(ctx).writeText(kept.joinToString("") { x ->
+                "${x.t};${x.room};${x.setpoint};${x.status};${x.power};${x.flue};${x.hours}\n"
+            })
+        }
+    }
+
+    fun load(ctx: Context, since: Long = 0L): List<Sample> = synchronized(lock) {
+        val f = file(ctx)
+        if (!f.exists()) return emptyList()
+        f.readLines().mapNotNull { line ->
+            val c = line.split(';')
+            if (c.size < 7) return@mapNotNull null
+            runCatching {
+                Sample(c[0].toLong(), c[1].toDouble(), c[2].toInt(), c[3].toInt(), c[4].toInt(), c[5].toInt(), c[6].toInt())
+            }.getOrNull()
+        }.filter { it.t >= since }
+    }
+
+    /**
+     * Heures de combustion et kg brûlés entre [from] et [to].
+     * Écart court entre deux relevés (≤ 20 min) : l'état du premier vaut pour tout l'écart.
+     * Écart long (téléphone en veille profonde) : on se fie au compteur d'heures du poêle.
+     */
+    fun burned(samples: List<Sample>, from: Long, to: Long = Long.MAX_VALUE): Pair<Double, Double> {
+        var hours = 0.0
+        var kg = 0.0
+        for (i in 0 until samples.size - 1) {
+            val a = samples[i]
+            val b = samples[i + 1]
+            val start = maxOf(a.t, from)
+            val end = minOf(b.t, to)
+            if (end <= start) continue
+            val gap = (b.t - a.t).toDouble()
+            val share = (end - start) / gap
+            val h = if (gap <= 20 * 60_000) {
+                if (a.burning) gap / 3_600_000.0 else 0.0
+            } else if (a.hours >= 0 && b.hours >= a.hours) {
+                minOf((b.hours - a.hours).toDouble(), gap / 3_600_000.0)
+            } else 0.0
+            val power = if (a.burning) a.power else if (b.burning) b.power else a.power
+            hours += h * share
+            kg += h * share * rate(power)
+        }
+        return hours to kg
+    }
+
+    fun startOfDay(daysAgo: Long = 0): Long =
+        LocalDate.now().minusDays(daysAgo).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    fun dayOf(t: Long): LocalDate = Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()).toLocalDate()
+
+    // --- Remplissages ---
+
+    var Context.bagKg: Int
+        get() = prefs(this).getInt("bag_kg", 15)
+        set(v) { prefs(this).edit().putInt("bag_kg", v).apply() }
+
+    var Context.bagPrice: Float
+        get() = prefs(this).getFloat("bag_price", 0f)
+        set(v) { prefs(this).edit().putFloat("bag_price", v).apply() }
+
+    /** Dernier remplissage : (instant, kg dans le réservoir juste après). */
+    fun lastFill(ctx: Context): Pair<Long, Double>? {
+        val p = prefs(ctx)
+        val t = p.getLong("fill_at", 0L).takeIf { it > 0 } ?: return null
+        return t to p.getFloat("fill_kg", TANK_KG.toFloat()).toDouble()
+    }
+
+    /** Ajoute [kg] au réservoir (plafonné à sa capacité). */
+    fun addPellets(ctx: Context, kg: Double, now: Long = System.currentTimeMillis()) {
+        val current = remaining(ctx, load(ctx)) ?: 0.0
+        prefs(ctx).edit()
+            .putLong("fill_at", now)
+            .putFloat("fill_kg", minOf(TANK_KG, current + kg).toFloat())
+            .putInt("bags_total", prefs(ctx).getInt("bags_total", 0) + 1)
+            .putString("bag_log", (prefs(ctx).getString("bag_log", "") ?: "") + "$now:$kg,")
+            .apply()
+    }
+
+    /** Sacs versés depuis [since] (journal des remplissages). */
+    fun bagsSince(ctx: Context, since: Long): Double =
+        (prefs(ctx).getString("bag_log", "") ?: "").split(',').mapNotNull { e ->
+            val (t, kg) = e.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
+            if ((t.toLongOrNull() ?: 0L) >= since) kg.toDoubleOrNull() else null
+        }.sum() / ctx.bagKg
+
+    /** Granulés restants estimés, ou null tant qu'aucun remplissage n'a été noté. */
+    fun remaining(ctx: Context, samples: List<Sample>): Double? {
+        val (t, kg) = lastFill(ctx) ?: return null
+        return (kg - burned(samples, t).second).coerceAtLeast(0.0)
+    }
+}

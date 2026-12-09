@@ -1,0 +1,16 @@
+# Build
+build/
+app/build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# Machine locale et secrets : jamais dans le dépôt
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.env
+.idea/
+*.iml

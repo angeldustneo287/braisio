@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">OpenStove</string>
+    <string name="widget_desc">Température, état et consigne du poêle</string>
+</resources>

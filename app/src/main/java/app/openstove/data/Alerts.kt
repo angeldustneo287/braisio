@@ -1,5 +1,7 @@
 package app.openstove.data
 
+import app.openstove.tr
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -42,8 +44,8 @@ object Alerts {
         set(v) { prefs(this).edit().putBoolean("on_offline", v).apply() }
 
     fun createChannel(ctx: Context) {
-        val ch = NotificationChannel(CHANNEL, "Alertes du poêle", NotificationManager.IMPORTANCE_HIGH)
-            .apply { description = "Alarmes, granulés bas, poêle injoignable" }
+        val ch = NotificationChannel(CHANNEL, tr(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH)
+            .apply { description = tr(R.string.channel_desc) }
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
     }
 
@@ -73,15 +75,15 @@ object Alerts {
 
     private fun cancel(ctx: Context, id: Int) = NotificationManagerCompat.from(ctx).cancel(id)
 
-    fun timerDone(ctx: Context, text: String) = post(ctx, 5, "Minuteur", text)
+    fun timerDone(ctx: Context, text: String) = post(ctx, 5, tr(R.string.timer), text)
 
     /** Notification discrète exigée par Android < 12 pendant l'envoi du minuteur. */
     fun workingInfo(ctx: Context) = androidx.work.ForegroundInfo(
         6, NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle("Minuteur du poêle…").setPriority(NotificationCompat.PRIORITY_LOW).build(),
+            .setContentTitle(tr(R.string.timer_running)).setPriority(NotificationCompat.PRIORITY_LOW).build(),
     )
 
-    fun test(ctx: Context) = post(ctx, 99, "Notifications actives", "Tu seras prévenu ici en cas d'alarme ou de granulés bas.")
+    fun test(ctx: Context) = post(ctx, 99, tr(R.string.test_title), tr(R.string.test_text))
 
     /** Après une lecture réussie. */
     fun onReading(ctx: Context, s: Stove) {
@@ -99,7 +101,7 @@ object Alerts {
         } else if (alarm != sentAlarm && ctx.alarmOn) {
             val info = Alarms.info(alarm)
             val tip = info?.you?.firstOrNull()?.let { "\n→ $it" } ?: ""
-            post(ctx, ID_ALARM, "Alarme $alarm · ${info?.title ?: "poêle en alarme"}", (info?.what ?: "Le poêle s'est mis en alarme.") + tip)
+            post(ctx, ID_ALARM, tr(R.string.alarm_title, alarm, info?.title ?: tr(R.string.alarm_generic)), (info?.what ?: tr(R.string.alarm_text_generic)) + tip)
             p.edit().putString("alarm_sent", alarm).apply()
         }
         // Granulés
@@ -112,8 +114,8 @@ object Alerts {
         if (low == null) {
             if (sentLow != null) { p.edit().remove("pellets_sent").apply(); cancel(ctx, ID_PELLETS) }
         } else if (low != sentLow && ctx.pelletsOn) {
-            if (low == "vide") post(ctx, ID_PELLETS, "Plus de granulés", "Le réservoir est vide : remplis-le avant que le poêle ne s'éteigne.")
-            else post(ctx, ID_PELLETS, "Granulés en réserve", "Pense à remplir le réservoir du poêle.")
+            if (low == "vide") post(ctx, ID_PELLETS, tr(R.string.no_pellets_t), tr(R.string.no_pellets))
+            else post(ctx, ID_PELLETS, tr(R.string.reserve_t), tr(R.string.reserve))
             p.edit().putString("pellets_sent", low).apply()
         }
         runCatching { reminders(ctx, s) }
@@ -127,9 +129,8 @@ object Alerts {
         if (fill != null && ctx.pelletsOn && s.pellets == Pellets.OK) {
             val rem = History.remaining(ctx, History.load(ctx, fill.first - 3_600_000))
             if (rem != null && rem < 3.0 && p.getLong("tank_sent", 0L) != fill.first) {
-                post(ctx, 4, "Réservoir bientôt vide",
-                    "Il resterait environ ${"%.1f".format(java.util.Locale.getDefault(), rem)} kg de granulés (estimation). " +
-                        "Pense à ajouter un sac, puis touche « +1 sac versé » dans l'appli.")
+                post(ctx, 4, tr(R.string.tank_low_t),
+                    tr(R.string.tank_low, "%.1f".format(java.util.Locale.getDefault(), rem)))
                 p.edit().putLong("tank_sent", fill.first).apply()
             }
         }
@@ -139,9 +140,9 @@ object Alerts {
         if (svc != null && thr != null && thr > 0) {
             if (svc >= thr - 20) {
                 if (p.getInt("service_sent", -1) != thr && ctx.serviceOn) {
-                    post(ctx, 7, "Entretien du poêle",
-                        if (svc >= thr) "Le seuil d'entretien est atteint ($svc h / $thr h) : appelle le technicien pour le ramonage et la révision."
-                        else "Plus que ${thr - svc} h avant l'entretien ($svc h / $thr h) : pense à prendre rendez-vous avec le technicien.")
+                    post(ctx, 7, tr(R.string.service_t),
+                        if (svc >= thr) tr(R.string.service_due, svc, thr)
+                        else tr(R.string.service_soon, thr - svc, svc, thr))
                     p.edit().putInt("service_sent", thr).apply()
                 }
             } else if (p.contains("service_sent")) p.edit().remove("service_sent").apply()
@@ -154,7 +155,7 @@ object Alerts {
         val now = System.currentTimeMillis()
         val since = p.getLong("fail_since", 0L).takeIf { it > 0 } ?: now.also { p.edit().putLong("fail_since", it).apply() }
         if (now - since >= OFFLINE_AFTER_MS && !p.getBoolean("offline_sent", false) && ctx.offlineOn) {
-            post(ctx, ID_OFFLINE, "Poêle injoignable", "Impossible de joindre le poêle depuis plus d'une heure (coupure de courant, Wi-Fi ou serveur Piazzetta).")
+            post(ctx, ID_OFFLINE, tr(R.string.offline_t), tr(R.string.offline))
             p.edit().putBoolean("offline_sent", true).apply()
         }
     }

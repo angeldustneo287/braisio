@@ -1,5 +1,7 @@
 package app.openstove.ui
 
+import app.openstove.tr
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -44,7 +46,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     var accepted by remember { mutableStateOf(Session.disclaimerAccepted) }
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    val activity = androidx.activity.compose.LocalActivity.current
     if (!accepted) DisclaimerDialog(
         onAccept = { Session.disclaimerAccepted = true; accepted = true },
         onRefuse = { activity?.finish() },
@@ -56,7 +58,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         scope.launch {
             runCatching { Bridge.login(email.trim(), password, Session.appId) }
                 .onSuccess { onLoggedIn() }
-                .onFailure { error = it.message ?: "Connexion impossible" }
+                .onFailure { error = it.message ?: tr(R.string.login_failed) }
             busy = false
         }
     }
@@ -70,20 +72,20 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         Text(androidx.compose.ui.res.stringResource(R.string.app_name), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Connecte-toi avec le compte de l'appli officielle de ton poêle (MyPiazzetta)",
+            tr(R.string.login_hint),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
         Spacer(Modifier.height(32.dp))
         OutlinedTextField(
             email, { email = it }, Modifier.fillMaxWidth(),
-            label = { Text("E-mail") }, singleLine = true,
+            label = { Text(tr(R.string.email)) }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             password, { password = it }, Modifier.fillMaxWidth(),
-            label = { Text("Mot de passe") }, singleLine = true,
+            label = { Text(tr(R.string.password)) }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         )
@@ -94,7 +96,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Button(onClick = ::submit, enabled = !busy, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-            else Text("Se connecter", fontSize = 16.sp)
+            else Text(tr(R.string.login), fontSize = 16.sp)
         }
     }
 }

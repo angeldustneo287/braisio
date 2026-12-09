@@ -1,5 +1,8 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 import java.time.DayOfWeek
 import java.time.LocalDateTime
 
@@ -26,10 +29,10 @@ data class Program(
     fun hoursLabel() = if (start == EMPTY || stop == EMPTY) "—" else "${time(start)} – ${time(stop)}"
 
     fun daysLabel(): String = when (days and 0x7F) {
-        0 -> "aucun jour"
-        0x7F -> "tous les jours"
-        0x1F -> "du lundi au vendredi"
-        0x60 -> "le week-end"
+        0 -> tr(R.string.no_days)
+        0x7F -> tr(R.string.every_day)
+        0x1F -> tr(R.string.weekdays)
+        0x60 -> tr(R.string.weekend_l)
         else -> (0..6).filter { hasDay(it) }.joinToString(" ") { DAY_SHORT[it] }
     }
 
@@ -49,8 +52,14 @@ data class Program(
         const val EMPTY = 144
         /** Offset du registre « actif » de chaque programme ; -1 = programme absent sur ce poêle. */
         val BASES = intArrayOf(32828, 32848, 32856, 32864, 32872, 32880)
-        val DAY_SHORT = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
-        val DAY_LETTER = listOf("L", "M", "M", "J", "V", "S", "D")
+        /** Noms des jours dans la langue du téléphone (lundi = 0). */
+        val DAY_SHORT: List<String> get() = DayOfWeek.entries.map {
+            it.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()).trimEnd('.')
+                .replaceFirstChar { c -> c.uppercase() }
+        }
+        val DAY_LETTER: List<String> get() = DayOfWeek.entries.map {
+            it.getDisplayName(java.time.format.TextStyle.NARROW, java.util.Locale.getDefault()).uppercase()
+        }
 
         fun time(slot: Int): String = "%d:%02d".format(slot * 10 / 60, slot * 10 % 60)
 
@@ -93,8 +102,7 @@ data class Program(
             return programs.firstOrNull { it.enabled && !it.isEmpty && it.hasDay(d) && slot in it.start until it.stop }
         }
 
-        fun dayName(d: DayOfWeek): String = listOf(
-            "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
-        )[d.value - 1]
+        fun dayName(d: DayOfWeek): String =
+            d.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
     }
 }

@@ -1,5 +1,8 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -45,11 +48,11 @@ object Vacation {
         val restoreAt: Long get() = returnAt - preheatH * 3_600_000L
         val returnLabel: String get() = fmt(returnAt)
         val restoreLabel: String get() = fmt(restoreAt)
-        val modeLabel: String get() = if (frost) "hors-gel $frostTemp °C" else "poêle éteint"
+        val modeLabel: String get() = if (frost) tr(R.string.vac_frost_label, frostTemp) else tr(R.string.vac_off)
     }
 
     fun fmt(t: Long): String = Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault())
-        .format(DateTimeFormatter.ofPattern("EEE d MMM 'à' HH:mm", Locale.getDefault()))
+        .format(DateTimeFormatter.ofPattern(tr(R.string.vac_date_fmt), Locale.getDefault()))
 
     private val json = Json { ignoreUnknownKeys = true }
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("vacation", Context.MODE_PRIVATE)
@@ -145,15 +148,14 @@ class VacationWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         val ctx = applicationContext
         val st = Vacation.current(ctx) ?: return Result.success()
         return try {
-            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException("Aucun poêle")
+            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException(tr(R.string.no_stove))
             Vacation.restore(ctx, dev)
             runCatching { app.openstove.widget.WidgetState.push(ctx, Stove.from(Bridge.read(dev))) }
-            Alerts.timerDone(ctx, "Fin du mode absent : réglages remis" +
-                (if (st.relight) " et poêle rallumé" else "") + ". Bon retour !")
+            Alerts.timerDone(ctx, if (st.relight) tr(R.string.vac_done_relit) else tr(R.string.vac_done))
             Result.success()
         } catch (e: Exception) {
             if (runAttemptCount < 8) Result.retry() else {
-                Alerts.timerDone(ctx, "Le mode absent n'a pas pu remettre le poêle en route : ouvre l'appli.")
+                Alerts.timerDone(ctx, tr(R.string.vac_failed))
                 Result.success()
             }
         }

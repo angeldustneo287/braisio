@@ -1,5 +1,7 @@
 package app.openstove.widget
 
+import app.openstove.tr
+
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -21,8 +23,8 @@ class PoeleTile : TileService() {
         val p = getSharedPreferences("tile", MODE_PRIVATE)
         val temp = p.getString("temp", null)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_notif)
-        tile.label = temp?.let { "Poêle $it" } ?: getString(R.string.app_name)
-        if (Build.VERSION.SDK_INT >= 29) tile.subtitle = p.getString("sub", "Touchez pour ouvrir")
+        tile.label = temp?.let { tr(R.string.tile_label, it) } ?: getString(R.string.app_name)
+        if (Build.VERSION.SDK_INT >= 29) tile.subtitle = p.getString("sub", tr(R.string.tap_open))
         tile.state = if (p.getBoolean("heating", false)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.updateTile()
         // Rafraîchit en arrière-plan si la dernière lecture date de plus de 10 min.
@@ -45,7 +47,7 @@ class PoeleTile : TileService() {
         fun save(ctx: Context, s: Stove) {
             ctx.getSharedPreferences("tile", Context.MODE_PRIVATE).edit()
                 .putString("temp", "%.1f°".format(Locale.getDefault(), s.roomTemp))
-                .putString("sub", if (s.hasAlarm) "Alarme ${s.alarmLabel ?: ""}" else "${s.statusLabel} · consigne ${s.setpoint}°")
+                .putString("sub", if (s.hasAlarm) tr(R.string.st_alarm, s.alarmLabel ?: "") else tr(R.string.tile_sub, s.statusLabel, s.setpoint))
                 .putBoolean("heating", s.isHeating)
                 .putLong("at", System.currentTimeMillis())
                 .apply()

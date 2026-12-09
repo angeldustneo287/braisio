@@ -1,5 +1,8 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -58,11 +61,11 @@ object Bridge {
         get: Boolean = false,
         local: Boolean = false,
     ): JsonObject = withContext(Dispatchers.IO) {
-        val creds = Session.credentials ?: throw BridgeException("Non connecté", auth = true)
+        val creds = Session.credentials ?: throw BridgeException(tr(R.string.not_logged), auth = true)
         val method = if (get) "GET" else "POST"
         val body = if (get) null else buildJsonObject {
             payload?.forEach { (k, v) -> put(k, v) }
-            put("language", if (java.util.Locale.getDefault().language == "fr") "fr" else "en")
+            put("language", java.util.Locale.getDefault().language.takeIf { it in setOf("fr", "it", "es", "de", "pt") } ?: "en")
         }.toString().toRequestBody(JSON_TYPE)
         val req = Request.Builder().url(HOST)
             .header("CustomerCode", CUSTOMER_CODE)
@@ -80,11 +83,11 @@ object Bridge {
         http.newCall(req).execute().use { resp ->
             val text = resp.body?.string().orEmpty()
             val obj = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
-                ?: throw BridgeException("Réponse illisible du serveur (HTTP ${resp.code})")
+                ?: throw BridgeException(tr(R.string.bad_response, resp.code))
             if (resp.code == 401 || resp.code == 403) {
-                throw BridgeException(obj.err() ?: "Session expirée", auth = true)
+                throw BridgeException(obj.err() ?: tr(R.string.session_expired), auth = true)
             }
-            if (!resp.isSuccessful) throw BridgeException(obj.err() ?: "Erreur HTTP ${resp.code}")
+            if (!resp.isSuccessful) throw BridgeException(obj.err() ?: tr(R.string.http_error, resp.code))
             obj
         }
     }
@@ -113,10 +116,10 @@ object Bridge {
     }
 
     private fun loginError(code: String?) = when (code) {
-        null -> "Connexion refusée"
-        "INVALID_APP_ERROR" -> "Le serveur demande une version plus récente de l'appli officielle"
+        null -> tr(R.string.login_refused)
+        "INVALID_APP_ERROR" -> tr(R.string.need_newer_app)
         else -> if ("PASSWORD" in code || "CREDENTIAL" in code || "USER" in code)
-            "E-mail ou mot de passe incorrect" else "Connexion refusée ($code)"
+            tr(R.string.bad_credentials) else tr(R.string.login_refused_code, code)
     }
 
     /** Exécute [block] avec un jeton valide ; se reconnecte une fois si la session a expiré. */
@@ -134,7 +137,7 @@ object Bridge {
     }
 
     private suspend fun relogin() {
-        val c = Session.credentials ?: throw BridgeException("Non connecté", auth = true)
+        val c = Session.credentials ?: throw BridgeException(tr(R.string.not_logged), auth = true)
         login(c.email, c.password, c.appId)
     }
 
@@ -145,7 +148,7 @@ object Bridge {
                 idProduct = d.str("id_product").orEmpty(),
                 idDevice = d.str("id_device"),
                 serial = d.str("product_serial"),
-                name = d.str("name") ?: d.str("name_product") ?: "Poêle",
+                name = d.str("name") ?: d.str("name_product") ?: tr(R.string.stove),
             )
         }
     }
@@ -165,10 +168,10 @@ object Bridge {
             when (r.str("jobAnswerStatus")?.lowercase()) {
                 "completed" -> return r
                 "waiting", "missing job answer" -> delay(POLL_MS)
-                else -> throw BridgeException("Le poêle n'a pas répondu")
+                else -> throw BridgeException(tr(R.string.no_answer))
             }
         }
-        throw BridgeException("Le poêle ne répond pas (délai dépassé)")
+        throw BridgeException(tr(R.string.timeout))
     }
 
     /** Lit tous les registres : offset → valeur brute. Réessaie une fois si le poêle ne répond pas. */
@@ -183,9 +186,9 @@ object Bridge {
 
     private suspend fun readOnce(dev: DeviceIdent): Map<Int, Int> = authed {
         val r = call("deviceGetBufferReading", dev.payload(mapOf("BufferId" to JsonPrimitive(1))))
-        val id = r.str("idRequest") ?: throw BridgeException(r.err() ?: "Lecture refusée")
+        val id = r.str("idRequest") ?: throw BridgeException(r.err() ?: tr(R.string.read_refused))
         val data = waitJob(id)["jobAnswerData"]?.jsonObject
-            ?: throw BridgeException("Lecture vide")
+            ?: throw BridgeException(tr(R.string.read_empty))
         val items = data["Items"]!!.jsonArray.map { it.jsonPrimitive.intOrNull ?: 0 }
         val values = data["Values"]!!.jsonArray.map { it.jsonPrimitive.intOrNull ?: 0 }
         items.zip(values).toMap()
@@ -227,7 +230,7 @@ object Bridge {
             "Endianess" to arr { JsonPrimitive("L") },
             "BitData" to arr { JsonPrimitive(8) },
         )))
-        val id = r.str("idRequest") ?: throw BridgeException(r.err() ?: "Commande refusée")
+        val id = r.str("idRequest") ?: throw BridgeException(r.err() ?: tr(R.string.cmd_refused))
         waitJob(id)
         Unit
     }

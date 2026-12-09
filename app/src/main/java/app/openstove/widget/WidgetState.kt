@@ -1,5 +1,8 @@
 package app.openstove.widget
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -19,7 +22,7 @@ data class WidgetState(
     val roomTemp: Double? = null,
     val setpoint: Int? = null,
     val pending: Int? = null,
-    val headline: String = "Pas encore de données",
+    val headline: String = tr(R.string.no_data),
     val heating: Boolean = false,
     val on: Boolean = false,
     val alarm: String? = null,
@@ -48,7 +51,7 @@ data class WidgetState(
                 alarm = if (s.hasAlarm) (s.alarmLabel ?: "?") else null,
                 pelletsLow = s.pellets == Pellets.RESERVE || s.pellets == Pellets.EMPTY,
                 next = when {
-                    running != null -> "${running.label} jusqu'à ${Program.time(running.stop)}"
+                    running != null -> tr(R.string.until, running.label, Program.time(running.stop))
                     next != null -> "${next.first.label} ${Program.DAY_SHORT[next.second.dayOfWeek.value - 1].lowercase()} ${Program.time(next.first.start)}"
                     else -> null
                 },

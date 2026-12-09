@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -36,7 +39,7 @@ class StoveVM : ViewModel() {
         val s = stove ?: return
         val ctx = app.openstove.PoeleApp.ctx
         viewModelScope.launch {
-            guarded("Mode absent") {
+            guarded(tr(R.string.vacation_title)) {
                 app.openstove.data.Vacation.activate(ctx, d, s, frost, temp, returnAt, preheatH, relight)
                 vacation = app.openstove.data.Vacation.current(ctx)
                 show(Stove.from(Bridge.read(d)))
@@ -50,7 +53,7 @@ class StoveVM : ViewModel() {
         val d = device ?: return
         val ctx = app.openstove.PoeleApp.ctx
         viewModelScope.launch {
-            guarded("Retour de vacances") {
+            guarded(tr(R.string.vm_back)) {
                 app.openstove.data.Vacation.restore(ctx, d)
                 vacation = null
                 show(Stove.from(Bridge.read(d)))
@@ -91,7 +94,7 @@ class StoveVM : ViewModel() {
         viewModelScope.launch {
             guarded(if (silent) null else "") {
                 val d = device ?: Bridge.devices().firstOrNull()?.also { device = it }
-                    ?: throw BridgeException("Aucun poêle sur ce compte")
+                    ?: throw BridgeException(tr(R.string.no_stove_account))
                 show(Stove.from(Bridge.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
@@ -113,7 +116,7 @@ class StoveVM : ViewModel() {
 
     fun syncClockNow() {
         if (app.openstove.data.clockWrites(java.time.LocalDateTime.now()).isEmpty()) {
-            clockInfo = "Ce poêle ne permet pas le réglage de l'heure à distance"
+            clockInfo = tr(R.string.clock_unavailable)
             return
         }
         viewModelScope.launch { syncClock(auto = false) }
@@ -125,7 +128,7 @@ class StoveVM : ViewModel() {
         val ctx = app.openstove.PoeleApp.ctx
         viewModelScope.launch {
             var text: String? = null
-            guarded("Préparation du rapport") {
+            guarded(tr(R.string.preparing_report)) {
                 app.openstove.data.RegisterMap.refresh(ctx, d, force = true)
                 text = app.openstove.data.Report.build(ctx, Bridge.read(d))
             }
@@ -136,7 +139,7 @@ class StoveVM : ViewModel() {
     private suspend fun syncClock(auto: Boolean) {
         val d = device ?: return
         val before = stove?.clock
-        guarded("Mise à l'heure du poêle") {
+        guarded(tr(R.string.clock_sync)) {
             // Minute pleine suivante si on est en fin de minute : le poêle n'a pas de secondes.
             val now = java.time.LocalDateTime.now().let { if (it.second >= 45) it.plusMinutes(1) else it }
             Bridge.writeMany(d, app.openstove.data.clockWrites(now))
@@ -145,8 +148,8 @@ class StoveVM : ViewModel() {
         }
         if (error == null) {
             val fmt = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
-            clockInfo = (if (auto) "Horloge du poêle corrigée" else "Poêle mis à l'heure") +
-                (before?.let { " (il indiquait ${it.format(fmt)})" } ?: "")
+            clockInfo = (if (auto) tr(R.string.clock_fixed) else tr(R.string.clock_set)) +
+                (before?.let { " " + tr(R.string.clock_was, it.format(fmt)) } ?: "")
         }
     }
 
@@ -157,7 +160,7 @@ class StoveVM : ViewModel() {
         setpointJob?.cancel()
         setpointJob = viewModelScope.launch {
             delay(1200)
-            if (next != stove?.setpoint) write("Consigne $next °C", Reg.SETPOINT, next)
+            if (next != stove?.setpoint) write(tr(R.string.sending_setpoint, next), Reg.SETPOINT, next)
             pendingSetpoint = null
         }
     }
@@ -166,7 +169,7 @@ class StoveVM : ViewModel() {
     fun saveProgram(p: app.openstove.data.Program, onDone: (Boolean) -> Unit = {}) {
         val d = device ?: return
         viewModelScope.launch {
-            guarded("Enregistrement ${p.label}") {
+            guarded(tr(R.string.saving_prog, p.label)) {
                 Bridge.writeMany(d, p.writes())
                 show(Stove.from(Bridge.read(d)))
                 lastUpdate = System.currentTimeMillis()
@@ -175,25 +178,25 @@ class StoveVM : ViewModel() {
         }
     }
 
-    fun setLeftDuct(v: Int) = launchWrite("Sortie d'air gauche", Reg.SETPOINT_LEFT, v.coerceIn(7, 30))
+    fun setLeftDuct(v: Int) = launchWrite(tr(R.string.left_duct), Reg.SETPOINT_LEFT, v.coerceIn(7, 30))
 
     fun setEnergyStop(v: Int) =
-        launchWrite(if (v == 0) "Arrêt auto désactivé" else "Arrêt à +$v °C", Reg.ENERGY_STOP, v)
+        launchWrite(if (v == 0) tr(R.string.estop_off) else tr(R.string.estop_on, v), Reg.ENERGY_STOP, v)
 
     fun setEnergyStart(v: Int) =
-        launchWrite(if (v == 0) "Rallumage auto désactivé" else "Rallumage à −$v °C", Reg.ENERGY_START, v)
+        launchWrite(if (v == 0) tr(R.string.estart_off) else tr(R.string.estart_on, v), Reg.ENERGY_START, v)
 
     /** Lance le chargement de la vis (comme l'appli officielle : état actuel + durée). */
-    fun startAuger() = launchMany("Chargement de la vis") { s ->
+    fun startAuger() = launchMany(tr(R.string.auger_start_s)) { s ->
         listOf(Triple(Reg.AUGER_STATE, 255, s.augerState ?: 255), Triple(Reg.AUGER_LEFT, 255, s.augerTimer))
     }
 
-    fun stopAuger() = launchMany("Arrêt du chargement") {
+    fun stopAuger() = launchMany(tr(R.string.auger_stop_s)) {
         listOf(Triple(Reg.AUGER_STATE, 255, 1), Triple(Reg.AUGER_LEFT, 255, 0))
     }
 
     /** Brasier vidé après un chargement : le poêle peut redémarrer. */
-    fun brazierCleaned() = launchMany("Brasier vidé") {
+    fun brazierCleaned() = launchMany(tr(R.string.brazier_s)) {
         listOf(Triple(Reg.AUGER_STATE, 255, 255), Triple(Reg.AUGER_LEFT, 255, 0))
     }
 
@@ -209,10 +212,10 @@ class StoveVM : ViewModel() {
         }
     }
 
-    fun setPower(p: Int) = launchWrite("Puissance $p", Reg.POWER_SET, p)
+    fun setPower(p: Int) = launchWrite(tr(R.string.sending_power, p), Reg.POWER_SET, p)
 
     fun setOn(on: Boolean) = launchWrite(
-        if (on) "Allumage" else "Extinction", Reg.ON_OFF, if (on) Reg.ON else Reg.OFF,
+        if (on) tr(R.string.ignition) else tr(R.string.shutdown), Reg.ON_OFF, if (on) Reg.ON else Reg.OFF,
     )
 
     private fun launchWrite(label: String, offset: Int, value: Int) {
@@ -244,7 +247,7 @@ class StoveVM : ViewModel() {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            error = "Pas de connexion au serveur"
+            error = tr(R.string.no_connection)
         } finally {
             loading = false; sending = null
         }

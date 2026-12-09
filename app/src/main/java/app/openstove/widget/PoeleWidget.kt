@@ -1,5 +1,8 @@
 package app.openstove.widget
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -94,8 +97,8 @@ private fun accent(s: WidgetState) = when {
 }
 
 private fun status(s: WidgetState) = when {
-    s.alarm != null -> "Alarme ${s.alarm}"
-    s.busy -> "Envoi…"
+    s.alarm != null -> tr(R.string.st_alarm, s.alarm)
+    s.busy -> tr(R.string.sending)
     else -> s.headline
 }
 
@@ -121,7 +124,7 @@ private fun Small(s: WidgetState) = Shell {
         Spacer(GlanceModifier.defaultWeight())
         Text(temp(s), style = TextStyle(color = c(Color.White), fontSize = (34 * K).sp, fontWeight = FontWeight.Medium))
         val sp = s.pending ?: s.setpoint
-        Text(if (sp != null) "consigne $sp°" else "", style = TextStyle(color = c(Sky), fontSize = (12 * K).sp))
+        Text(if (sp != null) tr(R.string.setpoint_short, sp) else "", style = TextStyle(color = c(Sky), fontSize = (12 * K).sp))
     }
 }
 
@@ -150,7 +153,7 @@ private fun Footer(s: WidgetState) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val foot = listOfNotNull(
                 s.error,
-                if (s.pelletsLow) "granulés bas" else null,
+                if (s.pelletsLow) tr(R.string.pellets_low) else null,
                 s.next?.let { "⏱ $it" },
             ).joinToString(" · ").ifEmpty { androidx.glance.LocalContext.current.getString(app.openstove.R.string.app_name) }
             Text(foot, maxLines = 1, modifier = GlanceModifier.defaultWeight(),
@@ -210,7 +213,7 @@ private fun SetpointControls(s: WidgetState, key: Int = 40) {
         Column(GlanceModifier.width((52 * K).dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(sp?.let { "$it°" } ?: "—",
                 style = TextStyle(color = c(if (s.pending != null) Pale else Sky), fontSize = (24 * K).sp, fontWeight = FontWeight.Bold))
-            Text("consigne", style = TextStyle(color = c(Dim), fontSize = (10 * K).sp))
+            Text(tr(R.string.setpoint_word), style = TextStyle(color = c(Dim), fontSize = (10 * K).sp))
         }
         Spacer(GlanceModifier.width(4.dp))
         RoundKey("+", +1, key)

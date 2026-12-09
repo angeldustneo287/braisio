@@ -1,5 +1,8 @@
 package app.openstove.widget
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -22,11 +25,11 @@ import java.util.concurrent.TimeUnit
 class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         if (Session.credentials == null) {
-            WidgetState.update(applicationContext) { WidgetState(headline = "Ouvre l'appli pour te connecter") }
+            WidgetState.update(applicationContext) { WidgetState(headline = tr(R.string.open_to_login)) }
             return Result.success()
         }
         return try {
-            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException("Aucun poêle")
+            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException(tr(R.string.no_stove))
             val stove = Stove.from(Bridge.read(dev))
             WidgetState.push(applicationContext, stove)
             runCatching { app.openstove.data.History.record(applicationContext, stove) }
@@ -38,7 +41,7 @@ class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             if (e is BridgeException && e.auth) return Result.success()
             // Téléphone sans Internet : ce n'est pas le poêle qui est injoignable.
             if (phoneOnline()) app.openstove.data.Alerts.onFailure(applicationContext)
-            WidgetState.update(applicationContext) { it.copy(busy = false, error = "Hors ligne") }
+            WidgetState.update(applicationContext) { it.copy(busy = false, error = tr(R.string.offline_short)) }
             if (runAttemptCount < 2) Result.retry() else Result.success()
         }
     }
@@ -56,14 +59,14 @@ class SetpointWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         val target = inputData.getInt("target", -1)
         if (target !in 7..30) return Result.success()
         return try {
-            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException("Aucun poêle")
+            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException(tr(R.string.no_stove))
             WidgetState.update(applicationContext) { it.copy(busy = true, error = null) }
             Bridge.write(dev, Reg.SETPOINT, target)
             val s = Stove.from(Bridge.read(dev))
             WidgetState.update(applicationContext) { WidgetState.from(s) }
             Result.success()
         } catch (e: Exception) {
-            WidgetState.update(applicationContext) { it.copy(busy = false, pending = null, error = "Échec de l'envoi") }
+            WidgetState.update(applicationContext) { it.copy(busy = false, pending = null, error = tr(R.string.send_failed)) }
             Result.success()
         }
     }

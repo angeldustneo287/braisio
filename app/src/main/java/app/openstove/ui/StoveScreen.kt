@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
@@ -121,46 +124,46 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(vm.device?.name ?: "Poêle", fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                Text(vm.device?.name ?: tr(R.string.stove), fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     color = FlameSky)
                 UpdatedAgo(vm.lastUpdate)
             }
             IconButton(onClick = { vm.refresh() }) {
-                Icon(Icons.Default.Refresh, "Actualiser", tint = FlameSky)
+                Icon(Icons.Default.Refresh, tr(R.string.refresh), tint = FlameSky)
             }
             Box {
                 IconButton(onClick = { menu = true }) {
-                    Icon(Icons.Default.MoreVert, "Menu", tint = FlameSky)
+                    Icon(Icons.Default.MoreVert, tr(R.string.menu), tint = FlameSky)
                 }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(text = { Text("Plannings") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_plans)) }, onClick = {
                         menu = false; showPlans = true
                     })
-                    DropdownMenuItem(text = { Text("Mode absent / vacances") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_vacation)) }, onClick = {
                         menu = false; showVacation = true
                     })
-                    DropdownMenuItem(text = { Text("Historique & granulés") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_history)) }, onClick = {
                         menu = false; showHistory = true
                     })
-                    DropdownMenuItem(text = { Text("Notifications") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_notifs)) }, onClick = {
                         menu = false; showNotifs = true
                     })
-                    DropdownMenuItem(text = { Text("Mettre le poêle à l'heure") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_clock)) }, onClick = {
                         menu = false; vm.syncClockNow()
                     })
-                    DropdownMenuItem(text = { Text("Taille de l'affichage") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_scale)) }, onClick = {
                         menu = false; showScale = true
                     })
-                    DropdownMenuItem(text = { Text("Codes d'erreur") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_codes)) }, onClick = {
                         menu = false; showCodes = true
                     })
-                    DropdownMenuItem(text = { Text("Rapport technique (nouveau modèle)") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_report)) }, onClick = {
                         menu = false; vm.report { app.openstove.data.Report.share(ctx, it) }
                     })
-                    DropdownMenuItem(text = { Text("À propos") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_about)) }, onClick = {
                         menu = false; showAbout = true
                     })
-                    DropdownMenuItem(text = { Text("Se déconnecter") }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_logout)) }, onClick = {
                         menu = false; onLogout()
                     })
                 }
@@ -188,7 +191,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator(color = FlameBlue)
                         Spacer(Modifier.height(12.dp))
-                        Text("Je demande au poêle…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr(R.string.asking), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 else -> Dashboard(stove, vm, onPower = { confirmPower = it }, onPlans = { showPlans = true },
@@ -205,11 +208,11 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         AlertDialog(
             onDismissRequest = { showScale = false },
-            title = { Text("Taille de l'affichage") },
+            title = { Text(tr(R.string.menu_scale)) },
             text = {
                 Column {
                     listOf(
-                        1f to "Normal", 1.15f to "Grand", 1.3f to "Très grand",
+                        1f to tr(R.string.scale_normal), 1.15f to tr(R.string.scale_large), 1.3f to tr(R.string.scale_xlarge),
                     ).forEach { (v, name) ->
                         val sel = kotlin.math.abs(uiScale.value - v) < 0.01f
                         Row(
@@ -227,7 +230,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                         }
                     }
                     Spacer(Modifier.height(8.dp))
-                    Text("S'applique aussi au widget.", fontSize = 12.sp,
+                    Text(tr(R.string.scale_widget), fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
@@ -238,17 +241,16 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     confirmPower?.let { on ->
         AlertDialog(
             onDismissRequest = { confirmPower = null },
-            title = { Text(if (on) "Allumer le poêle ?" else "Éteindre le poêle ?") },
+            title = { Text(if (on) tr(R.string.confirm_on_title) else tr(R.string.confirm_off_title)) },
             text = {
-                Text(if (on) "L'allumage prend une dizaine de minutes."
-                else "Le poêle va faire son cycle d'extinction et de nettoyage.")
+                Text(if (on) tr(R.string.confirm_on_text) else tr(R.string.confirm_off_text))
             },
             confirmButton = {
                 TextButton(onClick = { vm.setOn(on); confirmPower = null }) {
-                    Text(if (on) "Allumer" else "Éteindre")
+                    Text(if (on) tr(R.string.turn_on) else tr(R.string.turn_off))
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmPower = null }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { confirmPower = null }) { Text(tr(R.string.cancel)) } },
         )
     }
 }
@@ -260,11 +262,11 @@ private fun UpdatedAgo(at: Long) {
     if (at == 0L) return
     val s = (now - at) / 1000
     val txt = when {
-        s < 15 -> "à l'instant"
-        s < 60 -> "il y a ${s} s"
-        else -> "il y a ${s / 60} min"
+        s < 15 -> tr(R.string.updated_now)
+        s < 60 -> tr(R.string.updated_s, s)
+        else -> tr(R.string.updated_min, s / 60)
     }
-    Text("Mis à jour $txt", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(txt, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -276,7 +278,7 @@ private fun Message(text: String, onRetry: () -> Unit) {
     ) {
         Text(text, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onRetry) { Text("Réessayer") }
+        Button(onClick = onRetry) { Text(tr(R.string.retry)) }
     }
 }
 
@@ -314,7 +316,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
                 Card(Modifier.padding(bottom = GAP)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Sortie d'air gauche", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                            Text(tr(R.string.left_duct), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                             Text("$left °C", fontSize = 20.sp, color = FlameSky)
                         }
                         RoundButton("−", enabled = !busy && left > 7) { vm.setLeftDuct(left - 1) }
@@ -329,8 +331,8 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
             val (pTxt, pCol) = when (s.pellets) {
                 Pellets.OK -> "OK" to Ok
-                Pellets.RESERVE -> "Réserve" to Ember
-                Pellets.EMPTY -> "Vide" to Danger
+                Pellets.RESERVE -> tr(R.string.pellets_reserve) to Ember
+                Pellets.EMPTY -> tr(R.string.pellets_empty) to Danger
                 Pellets.UNKNOWN -> "?" to FlamePale
             }
             val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -339,11 +341,11 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
             }
             val tileTxt = if (left != null && s.pellets != Pellets.EMPTY) "≈ ${"%.0f".format(left)} kg" else pTxt
             val tileCol = if (left != null && left < 3 && s.pellets == Pellets.OK) Ember else pCol
-            Tile("Granulés", tileTxt, tileCol, Modifier.weight(1f).clickable(onClick = onHistory))
-            Tile("Fumées", "${s.flueTemp}°", FlamePale, Modifier.weight(1f))
+            Tile(tr(R.string.pellets), tileTxt, tileCol, Modifier.weight(1f).clickable(onClick = onHistory))
+            Tile(tr(R.string.flue), "${s.flueTemp}°", FlamePale, Modifier.weight(1f))
             val svc = s.hoursService
             val thr = s.serviceThreshold
-            Tile("Entretien", if (svc != null && thr != null) "${svc}/${thr} h" else "—",
+            Tile(tr(R.string.service), if (svc != null && thr != null) "${svc}/${thr} h" else "—",
                 if (svc != null && thr != null && svc >= thr) Ember else FlamePale, Modifier.weight(1f))
         }
         Spacer(Modifier.height(GAP))
@@ -351,7 +353,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Plannings", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr(R.string.menu_plans), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         NextLine(s.programs, fontSize = 13)
                     }
                     Text("›", fontSize = 24.sp, color = FlameSky, modifier = Modifier.padding(start = 8.dp))
@@ -363,11 +365,10 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         AugerCard(s, busy, vm)
         when (s.powerState) {
             Power.OFF -> if (s.augerLoading || s.brazierToEmpty) Unit
-                else BigButton("Allumer", FlameBlue, busy) { onPower(true) }
-            Power.ON -> BigButton("Éteindre", Color(0xFF1C2A44), busy) { onPower(false) }
+                else BigButton(tr(R.string.turn_on), FlameBlue, busy) { onPower(true) }
+            Power.ON -> BigButton(tr(R.string.turn_off), Color(0xFF1C2A44), busy) { onPower(false) }
             Power.BUSY -> Text(
-                if (s.hasAlarm) "Le poêle est en alarme : vérifie-le avant de le relancer."
-                else "Patiente, le poêle termine son cycle.",
+                if (s.hasAlarm) tr(R.string.busy_alarm) else tr(R.string.busy_wait),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
             )
         }
@@ -375,7 +376,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         s.hoursTotal?.let {
             Spacer(Modifier.height(4.dp))
             val clock = s.clock?.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
-            Text("$it h de fonctionnement · ${s.statusLabel}" + (clock?.let { c -> " · horloge $c" } ?: ""),
+            Text(tr(R.string.footer_hours, it, s.statusLabel) + (clock?.let { c -> " · " + tr(R.string.footer_clock, c) } ?: ""),
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         vm.clockInfo?.let {
@@ -427,12 +428,12 @@ private fun TempDial(s: Stove, setpoint: Int) {
             drawCircle(Color.White, stroke * 0.55f, p)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Pièce", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(R.string.room), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 String.format(java.util.Locale.getDefault(), "%.1f°", s.roomTemp),
                 fontSize = 48.sp, fontWeight = FontWeight.Light, color = Color.White,
             )
-            Text("consigne $setpoint°", fontSize = 12.sp, color = FlameSky)
+            Text(tr(R.string.setpoint_short, setpoint), fontSize = 12.sp, color = FlameSky)
         }
     }
 }
@@ -452,7 +453,7 @@ private fun SetpointCard(value: Int, pending: Boolean, busy: Boolean, onBump: (I
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Consigne", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                Text(tr(R.string.setpoint), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                 Text("$value °C", fontSize = 26.sp, fontWeight = FontWeight.SemiBold,
                     color = if (pending) FlamePale else FlameSky)
             }
@@ -487,9 +488,9 @@ private fun EnergyCard(
     var open by remember { mutableStateOf(app.openstove.data.Session.energyOpen) }
     var help by remember { mutableStateOf(false) }
     val short = when {
-        stop == 0 -> "toujours allumé"
-        start == 0 -> "arrêt ${setpoint + stop}°"
-        else -> "arrêt ${setpoint + stop}° · rallumage ${setpoint - start}°"
+        stop == 0 -> tr(R.string.energy_always)
+        start == 0 -> tr(R.string.energy_stop_short, setpoint + stop)
+        else -> tr(R.string.energy_both_short, setpoint + stop, setpoint - start)
     }
     Card(Modifier.animateContentSize()) {
         Column {
@@ -499,7 +500,7 @@ private fun EnergyCard(
                 },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Économie d'énergie", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(R.string.energy_title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(8.dp))
                 Text(short, Modifier.weight(1f), fontSize = 13.sp, color = FlamePale, maxLines = 1,
                     textAlign = TextAlign.End)
@@ -508,33 +509,30 @@ private fun EnergyCard(
             if (open) {
                 Spacer(Modifier.height(6.dp))
                 val summary = when {
-                    stop == 0 -> "Le poêle ne s'éteint jamais seul : à $setpoint °C il passe en puissance 1 et garde une petite flamme."
-                    start == 0 -> "Il s'éteint à ${setpoint + stop} °C et ne se rallume pas tout seul."
-                    else -> "Il s'éteint à ${setpoint + stop} °C et se rallume à ${setpoint - start} °C."
+                    stop == 0 -> tr(R.string.energy_sum_never, setpoint)
+                    start == 0 -> tr(R.string.energy_sum_stop, setpoint + stop)
+                    else -> tr(R.string.energy_sum_both, setpoint + stop, setpoint - start)
                 }
                 Text(summary, fontSize = 14.sp, color = FlamePale)
-                Text(if (help) "Masquer l'explication" else "Comment ça marche ?", fontSize = 12.sp, color = FlameSky,
+                Text(if (help) tr(R.string.hide_help) else tr(R.string.how_works), fontSize = 12.sp, color = FlameSky,
                     modifier = Modifier.padding(top = 4.dp).clickable { help = !help })
                 if (help) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "À la consigne, le poêle baisse en puissance 1. Si la pièce continue de chauffer jusqu'au seuil " +
-                            "« Arrêt », il s'éteint et attend. Quand elle redescend au seuil « Rallumage », il se rallume " +
-                            "à ta puissance. Piazzetta conseille de couper l'arrêt (OFF) si le poêle s'éteint et se " +
-                            "rallume à moins de 90 minutes d'intervalle. Les plannings gardent la main sur les horaires.",
+                        tr(R.string.energy_help),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Spacer(Modifier.height(10.dp))
-                Text("Arrêt", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(R.string.energy_off_label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 Segments(listOf("OFF", "+1°", "+2°", "+3°"), stop, busy, onStop)
                 Spacer(Modifier.height(10.dp))
-                Text("Rallumage", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(R.string.energy_on_label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 Segments(listOf("OFF", "−1°", "−2°", "−3°"), start, busy, onStart, enabled = stop != 0)
                 if (stop == 0) {
-                    Text("Sans arrêt automatique, le rallumage ne sert pas.", fontSize = 12.sp,
+                    Text(tr(R.string.energy_no_restart), fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
                 }
             }
@@ -575,10 +573,10 @@ private fun PowerCard(s: Stove, busy: Boolean, onSet: (Int) -> Unit) {
     Card {
         Column {
             Row(verticalAlignment = Alignment.Bottom) {
-                Text("Puissance", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Text(tr(R.string.power), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp)
                 if (s.isHeating && s.realPower != s.power) {
-                    Text("réelle ${s.realPower}", fontSize = 12.sp, color = Ember)
+                    Text(tr(R.string.power_real, s.realPower), fontSize = 12.sp, color = Ember)
                 }
             }
             Spacer(Modifier.height(6.dp))
@@ -655,10 +653,10 @@ private fun NotificationsDialog(onClose: () -> Unit) {
         val allowed = allowed(ctx)
         AlertDialog(
             onDismissRequest = onClose,
-            title = { Text("Notifications") },
+            title = { Text(tr(R.string.menu_notifs)) },
             text = {
                 Column {
-                    Text("Le téléphone vérifie le poêle toutes les 15 minutes, même appli fermée.",
+                    Text(tr(R.string.notif_info),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(10.dp))
                     @Composable
@@ -669,20 +667,20 @@ private fun NotificationsDialog(onClose: () -> Unit) {
                                 colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = FlameBlue))
                         }
                     }
-                    line("Alarme du poêle", alarm) { alarm = it; ctx.alarmOn = it }
-                    line("Granulés bas / réservoir estimé", pellets) { pellets = it; ctx.pelletsOn = it }
-                    line("Entretien proche", service) { service = it; ctx.serviceOn = it }
-                    line("Poêle injoignable (1 h)", offline) { offline = it; ctx.offlineOn = it }
+                    line(tr(R.string.notif_alarm), alarm) { alarm = it; ctx.alarmOn = it }
+                    line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
+                    line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
+                    line(tr(R.string.notif_offline), offline) { offline = it; ctx.offlineOn = it }
                     if (!allowed) {
                         Spacer(Modifier.height(8.dp))
-                        Text("Les notifications sont bloquées pour cette appli : autorise-les dans les réglages Android.",
+                        Text(tr(R.string.notif_blocked),
                             fontSize = 13.sp, color = Ember)
                         TextButton(onClick = {
                             ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                 .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName))
-                        }) { Text("Ouvrir les réglages") }
+                        }) { Text(tr(R.string.open_settings)) }
                     } else {
-                        TextButton(onClick = { test(ctx) }) { Text("Envoyer une notification de test") }
+                        TextButton(onClick = { test(ctx) }) { Text(tr(R.string.notif_test_btn)) }
                     }
                 }
             },
@@ -700,8 +698,8 @@ private fun AugerCard(s: Stove, busy: Boolean, vm: StoveVM) {
         s.augerLoading -> Card(Modifier.padding(bottom = GAP)) {
             Column {
                 val secs = s.augerLeft * 4
-                Text("Chargement de la vis en cours…", fontSize = 15.sp, color = FlameSky)
-                Text("Environ ${secs / 60} min ${"%02d".format(secs % 60)} s restantes", fontSize = 13.sp,
+                Text(tr(R.string.auger_loading), fontSize = 15.sp, color = FlameSky)
+                Text(tr(R.string.auger_left, secs / 60, "%02d".format(secs % 60)), fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (s.augerTimer > 0) {
                     LinearProgressIndicator(
@@ -710,33 +708,31 @@ private fun AugerCard(s: Stove, busy: Boolean, vm: StoveVM) {
                         drawStopIndicator = {},
                     )
                 }
-                TextButton(onClick = vm::stopAuger, enabled = !busy) { Text("Arrêter le chargement", color = Danger) }
+                TextButton(onClick = vm::stopAuger, enabled = !busy) { Text(tr(R.string.auger_stop), color = Danger) }
             }
         }
         s.brazierToEmpty && s.status == 0 -> Card(Modifier.padding(bottom = GAP)) {
             Column {
-                Text("Vis chargée ✓", fontSize = 15.sp, color = Ok)
-                Text("Des granulés sont tombés dans le brasier : vide-le, puis confirme pour pouvoir rallumer.",
+                Text(tr(R.string.auger_done), fontSize = 15.sp, color = Ok)
+                Text(tr(R.string.auger_empty_brazier),
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                 Button(onClick = vm::brazierCleaned, enabled = !busy,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text("J'ai vidé le brasier") }
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.auger_cleaned)) }
             }
         }
         s.augerAvailable -> TextButton(onClick = { confirm = true }, enabled = !busy) {
-            Text("Charger la vis à granulés (après réservoir vide)", fontSize = 13.sp, color = FlameSky)
+            Text(tr(R.string.auger_start_link), fontSize = 13.sp, color = FlameSky)
         }
     }
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("Charger la vis ?") },
+            title = { Text(tr(R.string.auger_confirm_title)) },
             text = {
-                Text("À faire quand le réservoir a été complètement vide, avant de rallumer : la vis se " +
-                    "remplit de granulés (environ ${s.augerTimer * 4 / 60} min). Le poêle doit être éteint et froid. " +
-                    "Il faudra ensuite vider le brasier.")
+                Text(tr(R.string.auger_confirm_text, s.augerTimer * 4 / 60))
             },
-            confirmButton = { TextButton(onClick = { confirm = false; vm.startAuger() }) { Text("Lancer") } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Annuler") } },
+            confirmButton = { TextButton(onClick = { confirm = false; vm.startAuger() }) { Text(tr(R.string.start)) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(tr(R.string.cancel)) } },
         )
     }
 }
@@ -754,12 +750,12 @@ private fun TimerLine(s: Stove, busy: Boolean) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("⏱ ${p.label}", fontSize = 13.sp, color = FlameSky)
             TextButton(onClick = { app.openstove.widget.PowerTimer.cancel(ctx); pending = null }) {
-                Text("Annuler", fontSize = 13.sp, color = Danger)
+                Text(tr(R.string.cancel), fontSize = 13.sp, color = Danger)
             }
         }
     } else if (s.powerState != Power.BUSY) {
         TextButton(onClick = { dialog = true }, enabled = !busy) {
-            Text(if (s.powerState == Power.ON) "⏱ Éteindre plus tard…" else "⏱ Allumer plus tard…",
+            Text(if (s.powerState == Power.ON) tr(R.string.timer_off_later) else tr(R.string.timer_on_later),
                 fontSize = 13.sp, color = FlameSky)
         }
     }
@@ -787,23 +783,23 @@ private fun TimerDialog(on: Boolean, onDismiss: () -> Unit, onSet: (Long) -> Uni
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (on) "Allumer le poêle…" else "Éteindre le poêle…") },
+        title = { Text(if (on) tr(R.string.timer_on_title) else tr(R.string.timer_off_title)) },
         text = {
             Column {
-                val choices = listOf(30 to "dans 30 min", 60 to "dans 1 h", 120 to "dans 2 h", 180 to "dans 3 h")
+                val choices = listOf(30 to tr(R.string.in_30), 60 to tr(R.string.in_1h), 120 to tr(R.string.in_2h), 180 to tr(R.string.in_3h))
                 choices.forEach { (m, label) ->
                     TextButton(onClick = { onSet(inMinutes(m)) }, modifier = Modifier.fillMaxWidth()) {
                         Text(label, Modifier.fillMaxWidth(), fontSize = 16.sp)
                     }
                 }
                 TextButton(onClick = { pickTime() }, modifier = Modifier.fillMaxWidth()) {
-                    Text("à une heure précise…", Modifier.fillMaxWidth(), fontSize = 16.sp)
+                    Text(tr(R.string.at_time), Modifier.fillMaxWidth(), fontSize = 16.sp)
                 }
-                Text("Une seule fois. C'est ton téléphone qui enverra l'ordre : il lui faut Internet à ce moment-là.",
+                Text(tr(R.string.timer_note),
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 6.dp))
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Annuler") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }

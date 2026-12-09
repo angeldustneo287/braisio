@@ -1,5 +1,8 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 /**
  * Offsets des registres du poêle (cartes Micronova).
  *
@@ -158,19 +161,19 @@ data class Stove(
     val energyStart: Int? = null,
     val programs: List<Program> = emptyList(),
 ) {
-    val statusLabel: String get() = STATUS_FR[status] ?: "État $status"
+    val statusLabel: String get() = STATUS_KEYS[status]?.let { tr(it) } ?: tr(R.string.st_unknown, status)
 
     /** Phrase courte et humaine pour l'en-tête. */
     val headline: String
         get() = when (status) {
-            0 -> "Éteint"
-            1 -> "Vérification"
-            2, 3 -> "Allumage en cours"
-            4 -> "Chauffe"
-            5 -> "Nettoyage du brasier"
-            6 -> "Extinction en cours"
-            7 -> "En veille · température atteinte"
-            8, 9 -> "Alarme ${alarmLabel ?: ""}".trim()
+            0 -> tr(R.string.st_off)
+            1 -> tr(R.string.st_check)
+            2, 3 -> tr(R.string.st_igniting)
+            4 -> tr(R.string.st_heating)
+            5 -> tr(R.string.st_cleaning)
+            6 -> tr(R.string.st_stopping)
+            7 -> tr(R.string.st_standby)
+            8, 9 -> tr(R.string.st_alarm, alarmLabel ?: "").trim()
             else -> statusLabel
         }
 
@@ -194,13 +197,12 @@ data class Stove(
 
     val hasAlarm: Boolean get() = status == 8 || status == 9
 
-    val alarmLabel: String? get() = if (alarm == 0) null else ALARMS[alarm] ?: "code $alarm"
+    val alarmLabel: String? get() = if (alarm == 0) null else ALARMS[alarm] ?: tr(R.string.code, alarm)
 
     companion object {
-        private val STATUS_FR = mapOf(
-            0 to "Éteint", 1 to "Contrôle", 2 to "Allumage phase I", 3 to "Allumage phase II",
-            4 to "Travail", 5 to "Nettoyage brasier", 6 to "Nettoyage final", 7 to "Stand-by",
-            8 to "Alarme", 9 to "Mémoire alarme",
+        private val STATUS_KEYS = mapOf(
+            0 to R.string.sl_0, 1 to R.string.sl_1, 2 to R.string.sl_2, 3 to R.string.sl_3, 4 to R.string.sl_4,
+            5 to R.string.sl_5, 6 to R.string.sl_6, 7 to R.string.sl_7, 8 to R.string.sl_8, 9 to R.string.sl_9,
         )
         private val ALARMS = mapOf(
             1 to "E8", 2 to "E4", 4 to "E9", 8 to "E7", 16 to "E3", 32 to "E1", 48 to "E6",

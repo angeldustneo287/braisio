@@ -27,5 +27,12 @@ propriétaire. Propose-le d'abord dans un ticket.
 
 ## Code
 
-Kotlin, Jetpack Compose, Glance (widget), WorkManager. Interface en français pour l'instant ; les traductions
-(passage des textes dans `res/values*/strings.xml`) sont bienvenues.
+Kotlin, Jetpack Compose, Glance (widget), WorkManager.
+
+## Traductions
+
+Les textes sont dans `app/src/main/res/values*/strings.xml` (`values` = anglais, langue par défaut ;
+`values-fr`, `-it`, `-es`, `-de`, `-pt`). Pour une nouvelle langue : copier `values/strings.xml` dans
+`values-xx/`, traduire, et ajouter `xx` dans `res/xml/locales_config.xml`. Garder les `%1$s`, `%2$s`…
+Les listes des alarmes (`alarm_*_you`, `alarm_*_tech`) ont un élément par ligne (`\n`).
+Les traductions actuelles (sauf le français) ont été faites sans relecture native : corrections bienvenues.

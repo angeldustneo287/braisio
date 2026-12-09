@@ -27,6 +27,12 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.
 
+## Langues
+
+Français, English, Italiano, Español, Deutsch, Português. L'appli suit la langue du téléphone ; sur Android 13+,
+on peut aussi la choisir pour OpenStove seule (Paramètres → Applications → OpenStove → Langue).
+Traductions à relire ou nouvelles langues : voir [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Vie privée
 
 OpenStove ne collecte **aucune** donnée. Identifiants, historique et réglages restent sur le téléphone ; l'appli
@@ -60,6 +66,6 @@ keyPassword=...
 
 OpenStove is a free, unofficial Android app for connected pellet stoves. It currently supports Piazzetta stoves
 through the MyPiazzetta cloud (Agua IOT by Micronova). It reads each stove's register map from the cloud, so other
-models from the same platform should work; please send a technical report (app menu → *Rapport technique*) in a
-GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. The user
-interface is in French for now; translations are welcome. Licensed under GPL-3.0, without any warranty.
+models from the same platform should work; please send a technical report (app menu → *Technical report*) in a
+GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. Available in
+English, French, Italian, Spanish, German and Portuguese; corrections and new languages are welcome. Licensed under GPL-3.0, without any warranty.

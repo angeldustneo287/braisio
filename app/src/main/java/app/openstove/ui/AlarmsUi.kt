@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -53,12 +56,12 @@ fun AlarmCard(code: String?, memory: Boolean) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             CodeBadge(code ?: "?", Danger)
             Spacer(Modifier.width(12.dp))
-            Text(info?.title ?: "Alarme inconnue", fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
+            Text(info?.title ?: tr(R.string.unknown_alarm), fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
                 color = Color.White, modifier = Modifier.weight(1f))
         }
         if (memory) {
             Spacer(Modifier.height(6.dp))
-            Text("Alarme mémorisée : le poêle s'est arrêté à cause d'elle.", fontSize = 13.sp, color = Danger)
+            Text(tr(R.string.alarm_memory), fontSize = 13.sp, color = Danger)
         }
         if (info != null) AlarmDetails(info)
         Spacer(Modifier.height(12.dp))
@@ -72,13 +75,13 @@ private fun AlarmDetails(info: AlarmInfo) {
     Text(info.what, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
     if (info.you.isNotEmpty()) {
         Spacer(Modifier.height(12.dp))
-        Text("Ce que tu peux vérifier", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = FlameSky)
+        Text(tr(R.string.you_check), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = FlameSky)
         info.you.forEach { Bullet(it, FlameSky) }
     }
     if (info.tech.isNotEmpty()) {
         Spacer(Modifier.height(10.dp))
         Text(
-            if (info.you.isEmpty()) "À faire vérifier par un technicien" else "Si ça ne suffit pas : technicien",
+            if (info.you.isEmpty()) tr(R.string.tech_only) else tr(R.string.tech_else),
             fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Ember,
         )
         info.tech.forEach { Bullet(it, MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -110,9 +113,9 @@ fun AlarmsScreen(current: String?, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = FlameSky)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky)
             }
-            Text("Codes d'erreur", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            Text(tr(R.string.menu_codes), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         }
         LazyColumn(
             Modifier.fillMaxSize().padding(horizontal = 16.dp),
@@ -138,7 +141,7 @@ fun AlarmsScreen(current: String?, onBack: () -> Unit) {
                         CodeBadge(a.code, accent)
                         Spacer(Modifier.width(12.dp))
                         Text(a.title, color = Color.White, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                        if (!a.stops) Text("n'éteint pas", fontSize = 11.sp, color = Ok)
+                        if (!a.stops) Text(tr(R.string.no_stop), fontSize = 11.sp, color = Ok)
                     }
                     if (open) AlarmDetails(a)
                 }

@@ -1,5 +1,8 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -15,13 +18,13 @@ object Report {
         val version = runCatching {
             ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
         }.getOrNull() ?: "?"
-        appendLine("OpenStove $version — rapport technique")
+        appendLine("OpenStove $version — technical report")
         appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
-        appendLine("Modèle du poêle : (à compléter)")
-        appendLine("Puissance réelle → consommation constatée (kg/h), si connue : (à compléter)")
+        appendLine("Stove model: (please fill in)")
+        appendLine("Power level → measured consumption (kg/h), if known: (please fill in)")
         appendLine()
         val map = RegisterMap.entries(ctx)
-        appendLine("# Carte des registres (${map.size} entrées) : clé ; offset ; masque ; formule ; min..max ; valeur brute")
+        appendLine("# Register map (${map.size} entries): key;offset;mask;formula;min..max;raw value")
         map.sortedBy { it.key }.forEach { e ->
             appendLine("${e.key};${e.offset};${e.mask};${e.formula};${e.min}..${e.max};${values[e.offset] ?: ""}")
         }
@@ -29,7 +32,7 @@ object Report {
         val others = values.filterKeys { it !in known }.toSortedMap()
         if (others.isNotEmpty()) {
             appendLine()
-            appendLine("# Autres registres lus : offset ; valeur brute")
+            appendLine("# Other registers read: offset;raw value")
             others.forEach { (o, v) -> appendLine("$o;$v") }
         }
     }
@@ -37,9 +40,9 @@ object Report {
     fun share(ctx: Context, text: String) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "OpenStove — rapport technique")
+            putExtra(Intent.EXTRA_SUBJECT, "OpenStove — technical report")
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        ctx.startActivity(Intent.createChooser(send, "Partager le rapport").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        ctx.startActivity(Intent.createChooser(send, tr(R.string.share_report)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }

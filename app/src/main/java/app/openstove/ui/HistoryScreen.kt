@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -77,8 +80,8 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = FlameSky) }
-            Text("Historique & granulés", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky) }
+            Text(tr(R.string.menu_history), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             TankCard(vm, samples, onChanged = { version++ }, onSettings = { settings = true })
@@ -89,17 +92,16 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
                 .padding(14.dp)) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Température", Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
-                        Choice("24 h", days == 1) { days = 1 }
+                        Text(tr(R.string.temperature), Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
+                        Choice(tr(R.string.d24), days == 1) { days = 1 }
                         Spacer(Modifier.width(6.dp))
-                        Choice("7 j", days == 7) { days = 7 }
+                        Choice(tr(R.string.d7), days == 7) { days = 7 }
                     }
                     Spacer(Modifier.height(10.dp))
                     val from = System.currentTimeMillis() - days * 86_400_000L
                     val shown = samples.filter { it.t >= from }
                     if (shown.size < 2) {
-                        Text("Pas encore assez de relevés : l'historique se remplit tout seul " +
-                            "(toutes les 15 min, même appli fermée).",
+                        Text(tr(R.string.hist_empty),
                             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     } else {
                         TempChart(shown, from, days)
@@ -111,8 +113,7 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
             ConsumptionCard(samples)
             Spacer(Modifier.height(8.dp))
             val (tank, lo, hi) = History.profile
-            Text("Estimations : ${kg(lo)} kg/h (P1) à ${kg(hi)} kg/h (P4), réservoir ${kg(tank)} kg " +
-                "(réglables avec ⚙). Relevés enregistrés sur ce téléphone uniquement.",
+            Text(tr(R.string.estimates, kg(lo), kg(hi), kg(tank)),
                 fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 20.dp))
         }
@@ -145,18 +146,18 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
     Section {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Réservoir", Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
-                TextButton(onClick = onSettings) { Text("⚙ Réglages", fontSize = 13.sp) }
+                Text(tr(R.string.tank), Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
+                TextButton(onClick = onSettings) { Text(tr(R.string.settings_btn), fontSize = 13.sp) }
             }
             if (rem == null) {
-                Text("Indique quand tu remplis le réservoir : l'appli estimera ce qu'il reste.",
+                Text(tr(R.string.tank_hint),
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
-                Text("≈ ${kg(rem)} kg restants", fontSize = 24.sp, fontWeight = FontWeight.SemiBold,
+                Text(tr(R.string.remaining, kg(rem)), fontSize = 24.sp, fontWeight = FontWeight.SemiBold,
                     color = if (rem < 3) Ember else FlameSky)
                 val p = s?.power ?: 2
                 val h = rem / History.rate(p)
-                Text("soit environ ${"%.0f".format(h)} h de chauffe à la puissance $p",
+                Text(tr(R.string.hours_left, "%.0f".format(h), p),
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 LinearProgressIndicator(progress = { (rem / History.TANK_KG).toFloat().coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -164,9 +165,9 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { History.addPellets(ctx, ctx.bagKg.toDouble()); onChanged() },
-                    modifier = Modifier.weight(1f)) { Text("+1 sac versé") }
+                    modifier = Modifier.weight(1f)) { Text(tr(R.string.bag_added)) }
                 OutlinedButton(onClick = { History.addPellets(ctx, History.TANK_KG); onChanged() },
-                    modifier = Modifier.weight(1f)) { Text("Plein fait") }
+                    modifier = Modifier.weight(1f)) { Text(tr(R.string.full)) }
             }
         }
     }
@@ -182,7 +183,7 @@ private fun ConsumptionCard(samples: List<Sample>) {
     val first = samples.firstOrNull()?.t
     Section {
         Column {
-            Text("Consommation", fontSize = 15.sp, color = FlamePale)
+            Text(tr(R.string.consumption), fontSize = 15.sp, color = FlamePale)
             Spacer(Modifier.height(6.dp))
             @Composable
             fun line(label: String, v: Pair<Double, Double>) {
@@ -194,11 +195,11 @@ private fun ConsumptionCard(samples: List<Sample>) {
                         fontSize = 14.sp, color = FlameSky)
                 }
             }
-            line("Aujourd'hui", today)
-            line("7 derniers jours", week)
-            line("30 derniers jours", month)
+            line(tr(R.string.today_c), today)
+            line(tr(R.string.last7), week)
+            line(tr(R.string.last30), month)
             if (first != null && now - first < 6 * 86_400_000L) {
-                Text("Suivi commencé le ${History.dayOf(first).let { "${it.dayOfMonth}/${it.monthValue}" }}",
+                Text(tr(R.string.since, History.dayOf(first).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT))),
                     fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (week.second >= 0.05) {
@@ -300,11 +301,11 @@ private fun TempChart(samples: List<Sample>, from: Long, days: Int) {
 private fun Legend() {
     Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(14.dp).height(3.dp).background(FlameSky))
-        Text(" pièce   ", fontSize = 11.sp, color = FlamePale)
+        Text(" " + tr(R.string.legend_room) + "   ", fontSize = 11.sp, color = FlamePale)
         Box(Modifier.width(14.dp).height(2.dp).background(FlamePale.copy(alpha = 0.7f)))
-        Text(" consigne   ", fontSize = 11.sp, color = FlamePale)
+        Text(" " + tr(R.string.setpoint_word) + "   ", fontSize = 11.sp, color = FlamePale)
         Box(Modifier.width(14.dp).height(10.dp).background(Ember.copy(alpha = 0.3f)))
-        Text(" poêle en chauffe", fontSize = 11.sp, color = FlamePale)
+        Text(" " + tr(R.string.legend_heating), fontSize = 11.sp, color = FlamePale)
     }
 }
 
@@ -320,24 +321,24 @@ private fun BagSettings(onClose: () -> Unit) {
     fun dec(s: String) = s.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(5)
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("Granulés et poêle") },
+        title = { Text(tr(R.string.settings_title)) },
         text = {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
-                Text("Fiche technique du poêle (notice ou site du fabricant)", fontSize = 13.sp,
+                Text(tr(R.string.datasheet), fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedTextField(tank, { tank = dec(it) }, label = { Text("Capacité du réservoir (kg)") },
+                OutlinedTextField(tank, { tank = dec(it) }, label = { Text(tr(R.string.tank_cap)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
-                OutlinedTextField(lo, { lo = dec(it) }, label = { Text("Consommation puissance mini (kg/h)") },
+                OutlinedTextField(lo, { lo = dec(it) }, label = { Text(tr(R.string.cons_min)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
-                OutlinedTextField(hi, { hi = dec(it) }, label = { Text("Consommation puissance maxi (kg/h)") },
+                OutlinedTextField(hi, { hi = dec(it) }, label = { Text(tr(R.string.cons_max)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                 Spacer(Modifier.height(12.dp))
-                Text("Sacs", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedTextField(weight, { weight = it.filter(Char::isDigit).take(2) }, label = { Text("Poids d'un sac (kg)") },
+                Text(tr(R.string.bags), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedTextField(weight, { weight = it.filter(Char::isDigit).take(2) }, label = { Text(tr(R.string.bag_weight)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(price, { price = it.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6) },
-                    label = { Text("Prix d'un sac (€, facultatif)") },
+                    label = { Text(tr(R.string.bag_price)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
             }
         },
@@ -352,6 +353,6 @@ private fun BagSettings(onClose: () -> Unit) {
                 onClose()
             }) { Text("OK") }
         },
-        dismissButton = { TextButton(onClick = onClose) { Text("Annuler") } },
+        dismissButton = { TextButton(onClick = onClose) { Text(tr(R.string.cancel)) } },
     )
 }

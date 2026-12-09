@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.app.TimePickerDialog
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -67,9 +70,9 @@ fun PlansScreen(vm: StoveVM, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = FlameSky)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky)
             }
-            Text("Plannings", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            Text(tr(R.string.menu_plans), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         }
         Box(Modifier.fillMaxWidth().height(22.dp).padding(horizontal = 20.dp)) {
             vm.sending?.let {
@@ -88,15 +91,14 @@ fun PlansScreen(vm: StoveVM, onBack: () -> Unit) {
             }
             NextLine(programs)
             WeekView(programs) { editing = it }
-            Text("Programmes", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(R.string.programs), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             programs.forEach { p ->
                 ProgramRow(p, busy,
                     onToggle = { on -> vm.saveProgram(p.copy(enabled = on)) },
                     onClick = { editing = p })
             }
             Text(
-                "Le poêle s'allume à l'heure de début et s'éteint à l'heure de fin, les jours choisis, " +
-                    "avec la température et la puissance du programme. Tous les réglages se font par pas de 10 minutes.",
+                tr(R.string.plans_help),
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(16.dp))
@@ -122,19 +124,19 @@ fun NextLine(programs: List<Program>, fontSize: Int = 15) {
     val running = Program.running(programs)
     val next = Program.next(programs)
     val text = when {
-        running != null -> "En cours : ${running.label} jusqu'à ${Program.time(running.stop)} (${running.temp} °C)"
+        running != null -> tr(R.string.running, running.label, Program.time(running.stop), running.temp)
         next != null -> {
             val (p, at) = next
             val today = LocalDateTime.now().toLocalDate()
             val day = when (at.toLocalDate()) {
-                today -> "aujourd'hui"
-                today.plusDays(1) -> "demain"
+                today -> tr(R.string.today)
+                today.plusDays(1) -> tr(R.string.tomorrow)
                 else -> Program.dayName(at.dayOfWeek)
             }
-            "Prochain allumage : $day à ${Program.time(p.start)} (${p.label}, ${p.temp} °C)"
+            tr(R.string.next_on, day, Program.time(p.start), p.label, p.temp)
         }
-        programs.any { it.enabled && !it.isEmpty } -> "Aucun allumage prévu cette semaine"
-        else -> "Aucun planning actif : le poêle ne s'allume que quand tu le décides."
+        programs.any { it.enabled && !it.isEmpty } -> tr(R.string.none_week)
+        else -> tr(R.string.none_active)
     }
     Text(text, color = FlamePale, fontSize = fontSize.sp)
 }
@@ -206,11 +208,11 @@ private fun ProgramRow(p: Program, busy: Boolean, onToggle: (Boolean) -> Unit, o
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             if (p.isEmpty) {
-                Text("Vide", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)
-                Text("Touche pour le créer", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                Text(tr(R.string.pellets_empty), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)
+                Text(tr(R.string.tap_create), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
             } else {
                 Text(p.hoursLabel(), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-                Text("${p.daysLabel()} · ${p.temp} °C · puissance ${p.power}",
+                Text(tr(R.string.prog_line, p.daysLabel(), p.temp, p.power),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
         }
@@ -241,11 +243,11 @@ private fun ProgramEditor(
     }
     val valid = p.days != 0 && p.stop > p.start
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-        Text(if (fresh) "Nouveau programme ${p.label}" else "Programme ${p.label}",
+        Text(if (fresh) tr(R.string.new_prog, p.label) else tr(R.string.prog, p.label),
             fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         Spacer(Modifier.height(18.dp))
 
-        Label("Jours")
+        Label(tr(R.string.days))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (d in 0..6) {
                 val on = p.hasDay(d)
@@ -261,23 +263,23 @@ private fun ProgramEditor(
             }
         }
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            QuickDays("Semaine") { p = p.copy(days = 0x1F) }
-            QuickDays("Week-end") { p = p.copy(days = 0x60) }
-            QuickDays("Tous") { p = p.copy(days = 0x7F) }
+            QuickDays(tr(R.string.week)) { p = p.copy(days = 0x1F) }
+            QuickDays(tr(R.string.weekend)) { p = p.copy(days = 0x60) }
+            QuickDays(tr(R.string.all)) { p = p.copy(days = 0x7F) }
         }
 
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TimeField("Allumage", p.start, Modifier.weight(1f)) { p = p.copy(start = it) }
-            TimeField("Extinction", p.stop, Modifier.weight(1f)) { p = p.copy(stop = it) }
+            TimeField(tr(R.string.ignition), p.start, Modifier.weight(1f)) { p = p.copy(start = it) }
+            TimeField(tr(R.string.shutdown), p.stop, Modifier.weight(1f)) { p = p.copy(stop = it) }
         }
         if (p.stop <= p.start) {
-            Text("L'extinction doit être après l'allumage. Pour passer minuit, fais deux programmes.",
+            Text(tr(R.string.stop_after_start),
                 color = Ember, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
         }
 
         Spacer(Modifier.height(14.dp))
-        Label("Température")
+        Label(tr(R.string.temperature))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("${p.temp} °C", fontSize = 28.sp, color = FlameSky, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f))
@@ -287,7 +289,7 @@ private fun ProgramEditor(
         }
 
         Spacer(Modifier.height(14.dp))
-        Label("Puissance")
+        Label(tr(R.string.power))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             for (n in 1..4) {
                 val sel = n == p.power
@@ -302,7 +304,7 @@ private fun ProgramEditor(
 
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Programme actif", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
+            Text(tr(R.string.prog_active), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
             Switch(p.enabled, { p = p.copy(enabled = it) },
                 colors = SwitchDefaults.colors(checkedTrackColor = FlameBlue))
         }
@@ -311,11 +313,11 @@ private fun ProgramEditor(
         Button(
             onClick = { onSave(p) }, enabled = valid && !busy,
             modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp),
-        ) { Text(if (busy) "Envoi au poêle…" else "Enregistrer", fontSize = 16.sp) }
+        ) { Text(if (busy) tr(R.string.sending_stove) else tr(R.string.save), fontSize = 16.sp) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            if (!fresh) TextButton(onClick = onClear, enabled = !busy) { Text("Supprimer", color = Danger) }
+            if (!fresh) TextButton(onClick = onClear, enabled = !busy) { Text(tr(R.string.delete), color = Danger) }
             else Spacer(Modifier)
-            TextButton(onClick = onCancel) { Text("Annuler") }
+            TextButton(onClick = onCancel) { Text(tr(R.string.cancel)) }
         }
     }
 }

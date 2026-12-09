@@ -1,9 +1,12 @@
 package app.openstove.data
 
+import app.openstove.R
+import app.openstove.tr
+
 /**
  * Avertissements de sécurité, d'après la notice Piazzetta « Instructions de fonctionnement »
- * (DT2004540_H072436FR0_02, §11). « Toi » = ce que l'utilisateur peut vérifier lui-même ;
- * « Technicien » = opérations réservées au centre d'assistance (C.A.T.).
+ * (§11). `you` = ce que l'utilisateur peut vérifier lui-même ; `tech` = réservé au technicien.
+ * Textes traduits dans res/values-xx/strings.xml (listes : un élément par ligne).
  */
 data class AlarmInfo(
     val code: String,
@@ -15,129 +18,31 @@ data class AlarmInfo(
 )
 
 object Alarms {
-    private const val BRASERO = "Nettoie le brasier : il ne doit pas être bouché par des granulés ou des résidus"
-    private const val TANK = "Vérifie le réservoir : s'il est vide, remplis-le"
-    private const val PELLETS = "Vérifie tes granulés : type, taille et qualité conformes"
-    private const val BOARD = "Carte électronique défectueuse"
+    private fun lines(id: Int) = tr(id).split('\n').map { it.trim() }.filter { it.isNotEmpty() }
 
-    val all = listOf(
-        AlarmInfo(
-            "E1", "Pressostat déclenché",
-            "Le poêle détecte un manque de tirage (dépression insuffisante dans le foyer). " +
-                "Il coupe l'arrivée de granulés et s'éteint.",
-            true,
-            listOf(BRASERO, "Vérifie que la porte du foyer et le tiroir à cendres sont bien fermés"),
-            listOf("Conduit de fumée bouché ou trop long", "Joints de porte ou du conduit abîmés",
-                "Tuyau du capteur de dépression bouché ou cassé", "Extracteur de fumées défectueux",
-                "Moteur de la vis à granulés en panne", BOARD),
-        ),
-        AlarmInfo(
-            "E2", "Anomalie du pressostat à l'allumage",
-            "Le capteur de dépression a donné une valeur anormale au moment de l'allumage. " +
-                "Le poêle s'éteint.",
-            true,
-            listOf("Peut arriver par grand vent ou tirage de cheminée excessif : réessaie plus tard"),
-            listOf("Pressostat défectueux", "Tirage du conduit à contrôler",
-                "Moteur de la vis à granulés en panne"),
-        ),
-        AlarmInfo(
-            "E3", "Surchauffe du réservoir à granulés",
-            "La température du réservoir a dépassé le seuil de sécurité : le thermostat a coupé " +
-                "l'arrivée de granulés et le poêle s'éteint.",
-            true,
-            listOf(PELLETS,
-                "Si le poêle a un thermostat à réarmement manuel, il faut le réarmer (voir la notice, " +
-                    "« Dispositifs de sécurité »)"),
-            listOf("Conduit de fumée bouché", "Mauvaise ventilation autour du poêle (distances, aération)",
-                "Thermostat défectueux ou mal branché", BOARD),
-        ),
-        AlarmInfo(
-            "E4", "Fumées trop chaudes",
-            "La sonde des fumées a dépassé la limite de sécurité. Le poêle coupe les granulés et s'éteint.",
-            true,
-            listOf(PELLETS),
-            listOf("Conduit de fumée bouché", "Mauvaise ventilation ou évacuation trop longue",
-                "Sonde des fumées défectueuse ou mal branchée", "Paramétrage erroné", BOARD),
-        ),
-        AlarmInfo(
-            "E6", "Problème de vis à granulés",
-            "Une anomalie de la vis sans fin (cochlée) a été détectée pendant le chargement continu " +
-                "des granulés. Le poêle s'éteint.",
-            true,
-            emptyList(),
-            listOf("Vis de chargement à contrôler", "Paramétrage erroné", BOARD),
-        ),
-        AlarmInfo(
-            "E7", "Flamme éteinte (fumées trop froides)",
-            "La température des fumées est descendue sous le minimum de fonctionnement : " +
-                "le feu s'est éteint en cours de route. C'est presque toujours un manque de granulés.",
-            true,
-            listOf(TANK, PELLETS, BRASERO),
-            listOf(BOARD),
-        ),
-        AlarmInfo(
-            "E8", "Sonde des fumées en défaut",
-            "La sonde qui mesure la température des fumées ne répond plus correctement.",
-            true,
-            emptyList(),
-            listOf("Sonde des fumées défectueuse, débranchée ou mal branchée", BOARD),
-        ),
-        AlarmInfo(
-            "E9", "Échec d'allumage",
-            "Pendant l'allumage, le poêle n'a pas atteint la température voulue dans le temps prévu.",
-            true,
-            listOf(TANK, PELLETS,
-                "Si le réservoir était vide, la vis ne s'est peut-être pas remplie entièrement : " +
-                    "lance un « chargement vis » depuis le poêle",
-                BRASERO),
-            listOf("Bougie d'allumage défectueuse ou débranchée", BOARD),
-        ),
-        AlarmInfo(
-            "E10", "Sonde de température ambiante en défaut",
-            "La température de la pièce n'est plus lue. Le poêle ne s'arrête pas : il continue à " +
-                "la puissance choisie, mais ne tient plus compte de ta consigne.",
-            false,
-            listOf("Vérifie que la sonde d'ambiance est bien branchée à l'arrière du poêle"),
-            listOf("Sonde d'ambiance défectueuse", BOARD),
-        ),
-        AlarmInfo(
-            "E12", "Extracteur de fumées en défaut",
-            "Un dysfonctionnement de l'extracteur des fumées a été détecté. Le poêle s'éteint.",
-            true,
-            emptyList(),
-            listOf("Capteur de vitesse (encodeur) défectueux ou débranché", "Fusibles de protection", BOARD),
-        ),
-        AlarmInfo(
-            "E13", "Couvercle du réservoir resté ouvert",
-            "Le couvercle du réservoir est resté ouvert plus d'une minute pendant le fonctionnement " +
-                "ou le remplissage. Le poêle s'éteint.",
-            true,
-            listOf("Remplis le réservoir si besoin, puis referme bien le couvercle"),
-            listOf("Capteur du couvercle défectueux ou mal branché", BOARD),
-        ),
-        AlarmInfo(
-            "E14", "Température d'allumage non atteinte",
-            "Le poêle n'a pas atteint la température d'allumage dans le temps prévu.",
-            true,
-            listOf(TANK, PELLETS, BRASERO),
-            listOf(BOARD),
-        ),
-        AlarmInfo(
-            "E19", "Sécurité externe déclenchée",
-            "Une sécurité externe branchée sur le contact N.PEL / PELLET s'est déclenchée. " +
-                "Le poêle s'éteint.",
-            true,
-            emptyList(),
-            listOf("Intervention du technicien nécessaire"),
-        ),
-    )
+    private fun info(code: String, title: Int, what: Int, stops: Boolean, you: Int, tech: Int) =
+        AlarmInfo(code, tr(title), tr(what), stops, lines(you), lines(tech))
 
-    private val byCode = all.associateBy { it.code }
+    /** Relu à chaque appel : suit la langue du téléphone. */
+    val all: List<AlarmInfo>
+        get() = listOf(
+        info("E1", R.string.alarm_e1_title, R.string.alarm_e1_what, true, R.string.alarm_e1_you, R.string.alarm_e1_tech),
+        info("E2", R.string.alarm_e2_title, R.string.alarm_e2_what, true, R.string.alarm_e2_you, R.string.alarm_e2_tech),
+        info("E3", R.string.alarm_e3_title, R.string.alarm_e3_what, true, R.string.alarm_e3_you, R.string.alarm_e3_tech),
+        info("E4", R.string.alarm_e4_title, R.string.alarm_e4_what, true, R.string.alarm_e4_you, R.string.alarm_e4_tech),
+        info("E6", R.string.alarm_e6_title, R.string.alarm_e6_what, true, R.string.alarm_e6_you, R.string.alarm_e6_tech),
+        info("E7", R.string.alarm_e7_title, R.string.alarm_e7_what, true, R.string.alarm_e7_you, R.string.alarm_e7_tech),
+        info("E8", R.string.alarm_e8_title, R.string.alarm_e8_what, true, R.string.alarm_e8_you, R.string.alarm_e8_tech),
+        info("E9", R.string.alarm_e9_title, R.string.alarm_e9_what, true, R.string.alarm_e9_you, R.string.alarm_e9_tech),
+        info("E10", R.string.alarm_e10_title, R.string.alarm_e10_what, false, R.string.alarm_e10_you, R.string.alarm_e10_tech),
+        info("E12", R.string.alarm_e12_title, R.string.alarm_e12_what, true, R.string.alarm_e12_you, R.string.alarm_e12_tech),
+        info("E13", R.string.alarm_e13_title, R.string.alarm_e13_what, true, R.string.alarm_e13_you, R.string.alarm_e13_tech),
+        info("E14", R.string.alarm_e14_title, R.string.alarm_e14_what, true, R.string.alarm_e14_you, R.string.alarm_e14_tech),
+        info("E19", R.string.alarm_e19_title, R.string.alarm_e19_what, true, R.string.alarm_e19_you, R.string.alarm_e19_tech),
+        )
 
-    fun info(code: String?): AlarmInfo? = code?.let { byCode[it] }
+    fun info(code: String?): AlarmInfo? = code?.let { c -> all.firstOrNull { it.code == c } }
 
     /** Pour arrêter le bip : appuyer sur ON/OFF sur le poêle, une fois la cause identifiée. */
-    const val HOW_TO_CLEAR =
-        "Une fois la cause trouvée et corrigée, appuie sur ON/OFF sur le poêle : " +
-            "le bip s'arrête et l'alarme est acquittée. Tu pourras ensuite le rallumer."
+    val HOW_TO_CLEAR: String get() = tr(R.string.how_to_clear)
 }

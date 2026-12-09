@@ -1,5 +1,8 @@
 package app.openstove.widget
 
+import app.openstove.R
+import app.openstove.tr
+
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -33,7 +36,7 @@ object PowerTimer {
     data class Pending(val at: Long, val on: Boolean) {
         val time: String get() = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())
             .format(DateTimeFormatter.ofPattern("HH:mm"))
-        val label: String get() = (if (on) "Allumage" else "Extinction") + " prévu à $time"
+        val label: String get() = if (on) tr(R.string.timer_on_at, time) else tr(R.string.timer_off_at, time)
     }
 
     fun current(ctx: Context): Pending? {
@@ -98,17 +101,17 @@ class TimerWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
         val ctx = applicationContext
         val t = PowerTimer.current(ctx) ?: return Result.success()
         return try {
-            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException("Aucun poêle")
+            val dev = Bridge.devices().firstOrNull() ?: throw BridgeException(tr(R.string.no_stove))
             val before = Stove.from(Bridge.read(dev))
             val msg = when {
                 t.on && before.powerState == Power.OFF -> {
-                    Bridge.write(dev, Reg.ON_OFF, Reg.ON); "Le poêle s'allume (minuteur de ${t.time})."
+                    Bridge.write(dev, Reg.ON_OFF, Reg.ON); tr(R.string.timer_did_on, t.time)
                 }
                 !t.on && before.powerState == Power.ON -> {
-                    Bridge.write(dev, Reg.ON_OFF, Reg.OFF); "Le poêle s'éteint (minuteur de ${t.time})."
+                    Bridge.write(dev, Reg.ON_OFF, Reg.OFF); tr(R.string.timer_did_off, t.time)
                 }
-                t.on -> "Minuteur de ${t.time} : le poêle était déjà allumé ou occupé, rien à faire."
-                else -> "Minuteur de ${t.time} : le poêle était déjà éteint, rien à faire."
+                t.on -> tr(R.string.timer_noop_on, t.time)
+                else -> tr(R.string.timer_noop_off, t.time)
             }
             PowerTimer.clear(ctx)
             runCatching { WidgetState.push(ctx, Stove.from(Bridge.read(dev))) }
@@ -117,7 +120,7 @@ class TimerWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
         } catch (e: Exception) {
             if (runAttemptCount < 4) Result.retry() else {
                 PowerTimer.clear(ctx)
-                Alerts.timerDone(ctx, "Le minuteur de ${t.time} n'a pas pu joindre le poêle.")
+                Alerts.timerDone(ctx, tr(R.string.timer_failed, t.time))
                 Result.success()
             }
         }

@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import app.openstove.R
+import app.openstove.tr
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -77,32 +80,32 @@ fun VacationScreen(vm: StoveVM, onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = FlameSky) }
-            Text("Mode absent", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky) }
+            Text(tr(R.string.vacation_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Block("Pendant mon absence") {
-                Segments(listOf("Hors-gel", "Éteint"), if (frost) 0 else 1, busy, { frost = it == 0 })
+            Block(tr(R.string.while_away)) {
+                Segments(listOf(tr(R.string.frost), tr(R.string.st_off)), if (frost) 0 else 1, busy, { frost = it == 0 })
                 Spacer(Modifier.height(10.dp))
                 if (frost) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Garder au moins", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr(R.string.keep_at_least), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text("$frostTemp °C", fontSize = 24.sp, color = FlameSky, fontWeight = FontWeight.SemiBold)
                         }
                         SmallRound("−", frostTemp > 7) { frostTemp-- }
                         Spacer(Modifier.width(12.dp))
                         SmallRound("+", frostTemp < 16) { frostTemp++ }
                     }
-                    Text("Le poêle reste en veille et ne se rallume que si la maison descend sous cette température.",
+                    Text(tr(R.string.frost_help),
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
-                    Text("Le poêle est éteint jusqu'au retour.", fontSize = 13.sp,
+                    Text(tr(R.string.off_help), fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            Block("Retour") {
+            Block(tr(R.string.return_t)) {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
                     .background(FlameBlue.copy(alpha = 0.12f)).clickable(onClick = ::pickReturn)
                     .padding(12.dp)) {
@@ -110,36 +113,39 @@ fun VacationScreen(vm: StoveVM, onBack: () -> Unit) {
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Rallumer le poêle pour mon retour", Modifier.weight(1f), fontSize = 14.sp,
+                    Text(tr(R.string.relight), Modifier.weight(1f), fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.onSurface)
                     Switch(relight, { relight = it }, colors = SwitchDefaults.colors(checkedTrackColor = FlameBlue))
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Remettre en route", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(R.string.restart_when), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                Segments(listOf("à l'arrivée", "1 h avant", "2 h avant", "3 h avant"), preheat, busy, { preheat = it })
+                Segments(listOf(tr(R.string.on_arrival), tr(R.string.h_before, 1), tr(R.string.h_before, 2), tr(R.string.h_before, 3)), preheat, busy, { preheat = it })
             }
             val restoreAt = returnAt - preheat * 3_600_000L
             val ok = restoreAt > System.currentTimeMillis() + 10 * 60_000
             Text(buildString {
-                append("Maintenant : ")
-                if (activePlans > 0) append("$activePlans planning(s) suspendu(s), ")
-                append(if (frost) "consigne $frostTemp °C" else "poêle éteint")
-                append(".\n${Vacation.fmt(restoreAt).replaceFirstChar { it.uppercase() }} : ")
-                append("consigne ${s?.setpoint ?: "?"} °C")
-                if (activePlans > 0) append(", plannings")
-                append(" remis")
-                if (relight) append(", poêle rallumé")
+                val now = listOfNotNull(
+                    if (activePlans > 0) tr(R.string.vac_plans_suspended, activePlans) else null,
+                    if (frost) tr(R.string.vac_setpoint, frostTemp) else tr(R.string.vac_off),
+                ).joinToString(", ")
+                append(tr(R.string.vac_now, now))
+                val later = listOfNotNull(
+                    tr(R.string.vac_setpoint_back, s?.setpoint ?: "?"),
+                    if (activePlans > 0) tr(R.string.vac_plans_back) else null,
+                    if (relight) tr(R.string.vac_relit) else null,
+                ).joinToString(", ")
+                append("\n")
+                append(tr(R.string.vac_later_line, Vacation.fmt(restoreAt).replaceFirstChar { it.uppercase() }, later))
                 append(".")
             }, fontSize = 13.sp, color = FlamePale)
-            if (!ok) Text("Choisis un retour plus tard.", fontSize = 13.sp, color = Ember)
+            if (!ok) Text(tr(R.string.vac_pick_later), fontSize = 13.sp, color = Ember)
             Button(
                 onClick = { vm.startVacation(frost, frostTemp, returnAt, preheat, relight) { if (it) onBack() } },
                 enabled = ok && !busy && s != null,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text("Activer le mode absent", fontSize = 16.sp) }
-            Text("C'est ton téléphone qui remettra tout en route : il lui faut Internet à ce moment-là " +
-                "(sinon il réessaie, et tu peux toujours toucher « Je suis rentré »).",
+            ) { Text(tr(R.string.vac_activate), fontSize = 16.sp) }
+            Text(tr(R.string.vac_note),
                 fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 20.dp))
         }
@@ -173,13 +179,13 @@ fun VacationBanner(state: Vacation.State, busy: Boolean, onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp)
         .clip(RoundedCornerShape(16.dp)).background(FlameBlue.copy(alpha = 0.14f))
         .border(1.dp, FlameBlue, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 10.dp)) {
-        Text("🧳 Mode absent · ${state.modeLabel}", fontSize = 15.sp, color = FlameSky)
-        Text("Retour ${state.returnLabel}" +
-            (if (state.preheatH > 0 || state.relight) " · remise en route ${state.restoreLabel}" else ""),
+        Text("🧳 " + tr(R.string.vacation_title) + " · " + state.modeLabel, fontSize = 15.sp, color = FlameSky)
+        Text(tr(R.string.vac_return_label, state.returnLabel) +
+            (if (state.preheatH > 0 || state.relight) " · " + tr(R.string.vac_restore_label, state.restoreLabel) else ""),
             fontSize = 13.sp, color = FlamePale)
         Row {
             Spacer(Modifier.weight(1f))
-            androidx.compose.material3.TextButton(onClick = onBack, enabled = !busy) { Text("Je suis rentré") }
+            androidx.compose.material3.TextButton(onClick = onBack, enabled = !busy) { Text(tr(R.string.im_back)) }
         }
     }
 }

@@ -1,6 +1,8 @@
 package app.openstove
 
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -24,12 +26,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var scale by remember { mutableStateOf(Session.uiScale) }
+            var theme by remember { mutableStateOf(Session.theme) }
+            val dark = when (theme) { 1 -> false; 2 -> true; else -> androidx.compose.foundation.isSystemInDarkTheme() }
+            androidx.compose.runtime.LaunchedEffect(dark) {
+                // Icônes de la barre d'état lisibles sur le fond choisi, même si le téléphone est dans l'autre mode.
+                val t = android.graphics.Color.TRANSPARENT
+                val style = if (dark) androidx.activity.SystemBarStyle.dark(t) else androidx.activity.SystemBarStyle.light(t, t)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
             val base = LocalDensity.current
             val density = Density(base.density * scale, base.fontScale)
             CompositionLocalProvider(
                 LocalDensity provides density,
                 LocalUiScale provides UiScale(scale) { scale = it; Session.uiScale = it },
-            ) { PoeleTheme {
+                app.openstove.ui.LocalThemeChoice provides app.openstove.ui.ThemeChoice(theme) {
+                    theme = it; Session.theme = it
+                    // Le widget suit aussi le thème.
+                    lifecycleScope.launch { app.openstove.widget.WidgetState.update(this@MainActivity) { s -> s } }
+                },
+            ) { PoeleTheme(theme) {
                 var logged by remember { mutableStateOf(Session.credentials != null) }
                 if (logged) {
                     StoveScreen(onLogout = { Session.logout(); logged = false })

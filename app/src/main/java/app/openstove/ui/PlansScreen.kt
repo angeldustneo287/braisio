@@ -67,7 +67,7 @@ fun PlansScreen(vm: StoveVM, onBack: () -> Unit) {
     var editing by remember { mutableStateOf<Program?>(null) }
     val busy = vm.sending != null
 
-    Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky)
@@ -160,6 +160,7 @@ private fun WeekView(programs: List<Program>, onTap: (Program) -> Unit) {
                     textAlign = if (i == 4) TextAlign.End else TextAlign.Start)
             }
         }
+        val pal = LocalPalette.current
         for (d in 0..6) {
             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(Program.DAY_SHORT[d], Modifier.width(40.dp), fontSize = 12.sp,
@@ -168,20 +169,20 @@ private fun WeekView(programs: List<Program>, onTap: (Program) -> Unit) {
                 val blocks = programs.filter { !it.isEmpty && it.hasDay(d) }
                 Canvas(Modifier.weight(1f).height(18.dp)) {
                     val w = size.width
-                    drawRoundRect(Color(0xFF111A2B), cornerRadius = CornerRadius(6f, 6f))
-                    for (q in 1..3) drawLine(Color(0xFF1C2A44), Offset(w * q / 4, 0f), Offset(w * q / 4, size.height))
+                    drawRoundRect(pal.track, cornerRadius = CornerRadius(6f, 6f))
+                    for (q in 1..3) drawLine(pal.grid, Offset(w * q / 4, 0f), Offset(w * q / 4, size.height))
                     blocks.forEach { p ->
                         val x0 = w * p.start / 144f
                         val x1 = w * p.stop.coerceAtLeast(p.start + 1) / 144f
                         drawRoundRect(
-                            if (p.enabled) FlameBlue else Color(0xFF2A3A55),
+                            if (p.enabled) pal.blue else pal.muted,
                             Offset(x0, 0f), Size(x1 - x0, size.height), CornerRadius(6f, 6f),
                         )
                     }
                     if (d == today) {
                         val now = LocalDateTime.now()
                         val x = w * (now.hour * 60 + now.minute) / 1440f
-                        drawLine(Color.White, Offset(x, -2f), Offset(x, size.height + 2f), 3f)
+                        drawLine(pal.marker, Offset(x, -2f), Offset(x, size.height + 2f), 3f)
                     }
                 }
             }
@@ -204,14 +205,14 @@ private fun ProgramRow(p: Program, busy: Boolean, onToggle: (Boolean) -> Unit, o
             Modifier.size(38.dp).clip(CircleShape)
                 .background(if (p.enabled && !p.isEmpty) FlameBlue else MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
-        ) { Text(p.label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
+        ) { Text(p.label, color = if (p.enabled && !p.isEmpty) Color.White else FlameSky, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             if (p.isEmpty) {
                 Text(tr(R.string.pellets_empty), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)
                 Text(tr(R.string.tap_create), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
             } else {
-                Text(p.hoursLabel(), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                Text(p.hoursLabel(), color = Ink, fontSize = 17.sp, fontWeight = FontWeight.Medium)
                 Text(tr(R.string.prog_line, p.daysLabel(), p.temp, p.power),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
@@ -348,7 +349,7 @@ private fun TimeField(label: String, slot: Int, modifier: Modifier, onPick: (Int
             .padding(12.dp),
     ) {
         Text(label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(Program.time(slot), fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Medium)
+        Text(Program.time(slot), fontSize = 26.sp, color = Ink, fontWeight = FontWeight.Medium)
     }
 }
 

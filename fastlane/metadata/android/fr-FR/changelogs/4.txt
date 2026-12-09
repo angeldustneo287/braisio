@@ -1,0 +1,1 @@
+Nouveau thème clair : menu ⋮ → Affichage → Thème (comme le téléphone, clair ou sombre). Le widget d'écran d'accueil suit aussi le thème.

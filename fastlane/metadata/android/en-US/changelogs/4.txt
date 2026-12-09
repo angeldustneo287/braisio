@@ -1,0 +1,1 @@
+New light theme: menu ⋮ → Display → Theme (same as phone, light or dark). The home-screen widget follows the theme too.

@@ -1,0 +1,1 @@
+Nuevo tema claro: menú ⋮ → Pantalla → Tema (como el teléfono, claro u oscuro). El widget también sigue el tema.

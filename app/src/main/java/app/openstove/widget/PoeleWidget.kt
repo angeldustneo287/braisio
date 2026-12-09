@@ -48,16 +48,25 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val Bg = Color(0xFF05080F)
-private val Blue = Color(0xFF3B82F6)
-private val Sky = Color(0xFF60A5FA)
-private val Pale = Color(0xFF93C5FD)
-private val Dim = Color(0xFF6B7F9E)
-private val Ember = Color(0xFFFF8A3D)
-private val Red = Color(0xFFFF6B6B)
-private val Chip = Color(0xFF111A2B)
+/** Couleur du widget en sombre et en clair. */
+private class Tone(val dark: Color, val light: Color)
 
-private fun c(color: Color) = ColorProvider(color)
+private val Bg = Tone(Color(0xFF05080F), Color(0xFFFFFFFF))
+private val Blue = Tone(Color(0xFF3B82F6), Color(0xFF2563EB))
+private val Sky = Tone(Color(0xFF60A5FA), Color(0xFF1D4ED8))
+private val Pale = Tone(Color(0xFF93C5FD), Color(0xFF3F5F8F))
+private val Dim = Tone(Color(0xFF6B7F9E), Color(0xFF6B7A90))
+private val Ember = Tone(Color(0xFFFF8A3D), Color(0xFFEA580C))
+private val Red = Tone(Color(0xFFFF6B6B), Color(0xFFDC2626))
+private val Chip = Tone(Color(0xFF111A2B), Color(0xFFE1E9F5))
+private val InkT = Tone(Color.White, Color(0xFF0F1B2D))
+
+/** Suit le thème choisi dans l'appli ; « comme le téléphone » = bascule jour/nuit d'Android. */
+private fun c(t: Tone): ColorProvider = when (app.openstove.data.Session.theme) {
+    1 -> ColorProvider(t.light)
+    2 -> ColorProvider(t.dark)
+    else -> androidx.glance.color.ColorProvider(day = t.light, night = t.dark)
+}
 
 /** Facteur de taille choisi dans l'appli. */
 private val K: Float get() = app.openstove.data.Session.uiScale
@@ -122,7 +131,7 @@ private fun Small(s: WidgetState) = Shell {
             Text(status(s), maxLines = 1, style = TextStyle(color = c(Pale), fontSize = (11 * K).sp))
         }
         Spacer(GlanceModifier.defaultWeight())
-        Text(temp(s), style = TextStyle(color = c(Color.White), fontSize = (34 * K).sp, fontWeight = FontWeight.Medium))
+        Text(temp(s), style = TextStyle(color = c(InkT), fontSize = (34 * K).sp, fontWeight = FontWeight.Medium))
         val sp = s.pending ?: s.setpoint
         Text(if (sp != null) tr(R.string.setpoint_short, sp) else "", style = TextStyle(color = c(Sky), fontSize = (12 * K).sp))
     }
@@ -139,7 +148,7 @@ private fun Wide(s: WidgetState) = Shell {
                     Text(status(s), maxLines = 1, style = TextStyle(color = c(Pale), fontSize = (12 * K).sp))
                 }
                 Text(temp(s), maxLines = 1,
-                    style = TextStyle(color = c(Color.White), fontSize = (34 * K).sp, fontWeight = FontWeight.Medium))
+                    style = TextStyle(color = c(InkT), fontSize = (34 * K).sp, fontWeight = FontWeight.Medium))
             }
             Spacer(GlanceModifier.width(16.dp))
             SetpointControls(s)
@@ -179,7 +188,7 @@ private fun RowLayout(s: WidgetState) = Shell {
                 Text(status(s), maxLines = 1, style = TextStyle(color = c(Pale), fontSize = (10 * K).sp))
             }
             Text(temp(s), maxLines = 1,
-                style = TextStyle(color = c(Color.White), fontSize = (26 * K).sp, fontWeight = FontWeight.Medium))
+                style = TextStyle(color = c(InkT), fontSize = (26 * K).sp, fontWeight = FontWeight.Medium))
         }
         Spacer(GlanceModifier.width(14.dp))
         SetpointControls(s, key = 34)
@@ -196,7 +205,7 @@ private fun Tall(s: WidgetState) = Shell {
             Text(status(s), maxLines = 1, style = TextStyle(color = c(Pale), fontSize = (12 * K).sp))
         }
         Spacer(GlanceModifier.defaultWeight())
-        Text(temp(s), style = TextStyle(color = c(Color.White), fontSize = (42 * K).sp, fontWeight = FontWeight.Medium))
+        Text(temp(s), style = TextStyle(color = c(InkT), fontSize = (42 * K).sp, fontWeight = FontWeight.Medium))
         Spacer(GlanceModifier.defaultWeight())
         SetpointControls(s, key = 44)
         Spacer(GlanceModifier.height(8.dp))

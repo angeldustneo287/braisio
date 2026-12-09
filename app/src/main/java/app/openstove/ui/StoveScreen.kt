@@ -151,7 +151,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     DropdownMenuItem(text = { Text(tr(R.string.menu_clock)) }, onClick = {
                         menu = false; vm.syncClockNow()
                     })
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_scale)) }, onClick = {
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_display)) }, onClick = {
                         menu = false; showScale = true
                     })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_codes)) }, onClick = {
@@ -208,9 +208,28 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         AlertDialog(
             onDismissRequest = { showScale = false },
-            title = { Text(tr(R.string.menu_scale)) },
+            title = { Text(tr(R.string.menu_display)) },
             text = {
                 Column {
+                    val themeChoice = app.openstove.ui.LocalThemeChoice.current
+                    Text(tr(R.string.theme_title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(4.dp))
+                    listOf(0 to tr(R.string.theme_auto), 1 to tr(R.string.theme_light), 2 to tr(R.string.theme_dark)).forEach { (v, name) ->
+                        val sel = themeChoice.value == v
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                                .clickable { themeChoice.set(v) }
+                                .background(if (sel) FlameBlue.copy(alpha = 0.18f) else Color.Transparent)
+                                .padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(name, Modifier.weight(1f), color = if (sel) FlameSky else MaterialTheme.colorScheme.onSurface)
+                            if (sel) Text("✓", color = FlameSky)
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text(tr(R.string.size_title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(4.dp))
                     listOf(
                         1f to tr(R.string.scale_normal), 1.15f to tr(R.string.scale_large), 1.3f to tr(R.string.scale_xlarge),
                     ).forEach { (v, name) ->
@@ -366,7 +385,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         when (s.powerState) {
             Power.OFF -> if (s.augerLoading || s.brazierToEmpty) Unit
                 else BigButton(tr(R.string.turn_on), FlameBlue, busy) { onPower(true) }
-            Power.ON -> BigButton(tr(R.string.turn_off), Color(0xFF1C2A44), busy) { onPower(false) }
+            Power.ON -> BigButton(tr(R.string.turn_off), LocalPalette.current.offButton, busy, LocalPalette.current.onOffButton) { onPower(false) }
             Power.BUSY -> Text(
                 if (s.hasAlarm) tr(R.string.busy_alarm) else tr(R.string.busy_wait),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
@@ -397,13 +416,15 @@ private fun TempDial(s: Stove, setpoint: Int) {
             s.hasAlarm -> Danger
             s.isHeating -> Ember
             s.powerState == Power.ON -> FlameBlue
-            else -> Color(0xFF2A3A55)
+            else -> LocalPalette.current.muted
         }, label = "glow",
     )
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         0.55f, 1f, infiniteRepeatable(tween(1600), RepeatMode.Reverse), label = "p",
     )
     val alpha = if (s.isHeating) pulse else 0.8f
+    val pal = LocalPalette.current
+    val blue = pal.blue
     Box(Modifier.size(190.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val stroke = 11.dp.toPx()
@@ -416,22 +437,22 @@ private fun TempDial(s: Stove, setpoint: Int) {
             val sweepAll = 270f
             val tl = Offset(center.x - r, center.y - r)
             val sz = androidx.compose.ui.geometry.Size(r * 2, r * 2)
-            drawArc(Color(0xFF152036), start, sweepAll, false, tl, sz, style = Stroke(stroke, cap = StrokeCap.Round))
+            drawArc(pal.track, start, sweepAll, false, tl, sz, style = Stroke(stroke, cap = StrokeCap.Round))
             val frac = ((s.roomTemp - 7) / (30 - 7)).toFloat().coerceIn(0f, 1f)
             drawArc(
-                Brush.sweepGradient(listOf(FlameBlue, glow, FlameBlue), center),
+                Brush.sweepGradient(listOf(blue, glow, blue), center),
                 start, sweepAll * frac, false, tl, sz, style = Stroke(stroke, cap = StrokeCap.Round),
             )
             // Repère de la consigne
             val a = Math.toRadians((start + sweepAll * ((setpoint - 7) / 23f)).toDouble())
             val p = Offset(center.x + r * Math.cos(a).toFloat(), center.y + r * Math.sin(a).toFloat())
-            drawCircle(Color.White, stroke * 0.55f, p)
+            drawCircle(pal.marker, stroke * 0.55f, p)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(tr(R.string.room), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 String.format(java.util.Locale.getDefault(), "%.1f°", s.roomTemp),
-                fontSize = 48.sp, fontWeight = FontWeight.Light, color = Color.White,
+                fontSize = 48.sp, fontWeight = FontWeight.Light, color = Ink,
             )
             Text(tr(R.string.setpoint_short, setpoint), fontSize = 12.sp, color = FlameSky)
         }
@@ -550,7 +571,7 @@ internal fun Segments(labels: List<String>, selected: Int, busy: Boolean, onSet:
                     .background(
                         when {
                             sel && enabled -> FlameBlue
-                            sel -> Color(0xFF2A3A55)
+                            sel -> LocalPalette.current.muted
                             else -> MaterialTheme.colorScheme.surfaceContainerHighest
                         },
                     )
@@ -614,12 +635,12 @@ private fun Tile(title: String, value: String, color: Color, modifier: Modifier)
 }
 
 @Composable
-private fun BigButton(label: String, color: Color, busy: Boolean, onClick: () -> Unit) {
+private fun BigButton(label: String, color: Color, busy: Boolean, content: Color = Color.White, onClick: () -> Unit) {
     Button(
         onClick = onClick, enabled = !busy,
         modifier = Modifier.fillMaxWidth().height(48.dp),
         shape = RoundedCornerShape(18.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = content),
         border = BorderStroke(1.dp, FlameBlue),
     ) { Text(label, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
 }

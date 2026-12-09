@@ -301,6 +301,12 @@
     <string name="guide_t3">Toujours bloqué : dans MyPiazzetta, « Supprimer poêle », vide le cache de l\'appli et recommence. En dernier recours, réinitialise le module : bouton RESET 5 secondes, puis coupe son alimentation 30 secondes.</string>
     <string name="guide_store">Ouvrir MyPiazzetta (Play Store)</string>
     <string name="guide_t4">Autre méthode, si ta box a un bouton WPS : appuie sur la touche RESET du module jusqu\'à ce que tous ses voyants clignotent, puis appuie sur le bouton WPS de la box.</string>
+    <string name="menu_display">Affichage</string>
+    <string name="theme_title">Thème</string>
+    <string name="theme_auto">Comme le téléphone</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="size_title">Taille</string>
     <string name="alarm_e1_title">Pressostat déclenché</string>
     <string name="alarm_e1_what">Le poêle détecte un manque de tirage (dépression insuffisante dans le foyer). Il coupe l\'arrivée de granulés et s\'éteint.</string>
     <string name="alarm_e1_you">Nettoie le brasier : il ne doit pas être bouché par des granulés ou des résidus\nVérifie que la porte du foyer et le tiroir à cendres sont bien fermés</string>

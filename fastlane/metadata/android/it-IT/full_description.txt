@@ -9,6 +9,7 @@ OpenStove è un'app libera e gratuita per gestire le stufe a pellet connesse, in
 <li>Storico e stima del consumo di pellet</li>
 <li>Notifiche di allarme con spiegazione dei codici di errore e cosa controllare</li>
 <li>Widget per la schermata Home e riquadro nelle impostazioni rapide</li>
+<li>Tema chiaro o scuro (o come il telefono), dimensione regolabile</li>
 <li>Sincronizzazione dell'orologio della stufa</li>
 <li>Guida passo passo per configurare la stufa in MyPiazzetta (Bluetooth / Wi-Fi)</li>
 <li>Italiano, inglese, francese, spagnolo, tedesco, portoghese</li>

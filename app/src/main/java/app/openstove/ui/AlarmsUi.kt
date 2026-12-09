@@ -57,7 +57,7 @@ fun AlarmCard(code: String?, memory: Boolean) {
             CodeBadge(code ?: "?", Danger)
             Spacer(Modifier.width(12.dp))
             Text(info?.title ?: tr(R.string.unknown_alarm), fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
-                color = Color.White, modifier = Modifier.weight(1f))
+                color = Ink, modifier = Modifier.weight(1f))
         }
         if (memory) {
             Spacer(Modifier.height(6.dp))
@@ -110,7 +110,7 @@ private fun CodeBadge(code: String, color: Color) {
 @Composable
 fun AlarmsScreen(current: String?, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
-    Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky)
@@ -140,7 +140,7 @@ fun AlarmsScreen(current: String?, onBack: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CodeBadge(a.code, accent)
                         Spacer(Modifier.width(12.dp))
-                        Text(a.title, color = Color.White, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                        Text(a.title, color = Ink, fontSize = 16.sp, modifier = Modifier.weight(1f))
                         if (!a.stops) Text(tr(R.string.no_stop), fontSize = 11.sp, color = Ok)
                     }
                     if (open) AlarmDetails(a)

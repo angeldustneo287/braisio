@@ -9,6 +9,7 @@ OpenStove is a free, open-source app to control connected pellet stoves, as an a
 <li>Pellet consumption history and tank estimate</li>
 <li>Alarm notifications with plain-language explanations of error codes and what to check</li>
 <li>Home-screen widget and quick-settings tile</li>
+<li>Light or dark theme (or same as phone), adjustable display size</li>
 <li>Stove clock sync</li>
 <li>Step-by-step guide to set up the stove in MyPiazzetta (Bluetooth / Wi-Fi)</li>
 <li>English, French, Italian, Spanish, German, Portuguese</li>

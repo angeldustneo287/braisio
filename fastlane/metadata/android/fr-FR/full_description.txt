@@ -9,6 +9,7 @@ OpenStove est une application libre et gratuite pour piloter un poêle à granul
 <li>Historique et estimation de la consommation de granulés</li>
 <li>Notifications d'alarme avec explication des codes d'erreur et quoi vérifier</li>
 <li>Widget d'écran d'accueil et raccourci dans les réglages rapides</li>
+<li>Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable</li>
 <li>Mise à l'heure de l'horloge du poêle</li>
 <li>Guide pas à pas pour installer le poêle dans MyPiazzetta (Bluetooth / Wi-Fi)</li>
 <li>Français, anglais, italien, espagnol, allemand, portugais</li>

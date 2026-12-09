@@ -9,6 +9,7 @@ OpenStove ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, a
 <li>Verlauf und Schätzung des Pelletverbrauchs</li>
 <li>Alarm-Benachrichtigungen mit verständlicher Erklärung der Fehlercodes und was zu prüfen ist</li>
 <li>Startbildschirm-Widget und Schnelleinstellungs-Kachel</li>
+<li>Helles oder dunkles Design (oder wie das Handy), einstellbare Anzeigegröße</li>
 <li>Uhrzeit des Ofens synchronisieren</li>
 <li>Schritt-für-Schritt-Anleitung zur Einrichtung des Ofens in MyPiazzetta (Bluetooth / WLAN)</li>
 <li>Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch</li>

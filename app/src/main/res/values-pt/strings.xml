@@ -301,6 +301,12 @@
     <string name="guide_t3">Continua bloqueado: na MyPiazzetta use «Eliminar salamandra», limpe a cache da app e recomece. Em último caso, reinicie o módulo: botão RESET durante 5 segundos e depois desligue a alimentação 30 segundos.</string>
     <string name="guide_store">Abrir MyPiazzetta (Play Store)</string>
     <string name="guide_t4">Outro método, se o router tiver botão WPS: carregue na tecla RESET do módulo até todos os LED piscarem e depois carregue no botão WPS do router.</string>
+    <string name="menu_display">Ecrã</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_auto">Como o telemóvel</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="size_title">Tamanho</string>
     <string name="alarm_e1_title">Pressostato acionado</string>
     <string name="alarm_e1_what">A salamandra deteta falta de tiragem (depressão insuficiente na fornalha). Corta a entrada de pellets e desliga-se.</string>
     <string name="alarm_e1_you">Limpe o cadinho: não pode estar obstruído por pellets ou resíduos\nVerifique se a porta da fornalha e a gaveta das cinzas estão bem fechadas</string>

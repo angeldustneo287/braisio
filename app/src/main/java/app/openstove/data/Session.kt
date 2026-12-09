@@ -40,6 +40,11 @@ object Session {
         get() = prefs.getFloat("ui_scale", 1f)
         set(v) { prefs.edit().putFloat("ui_scale", v).apply() }
 
+    /** Thème : 0 = comme le téléphone, 1 = clair, 2 = sombre. */
+    var theme: Int
+        get() = prefs.getInt("theme", 0)
+        set(v) { prefs.edit().putInt("theme", v).apply() }
+
     /** Carte « Économie d'énergie » dépliée sur l'écran principal (repliée par défaut). */
     var energyOpen: Boolean
         get() = prefs.getBoolean("energy_open", false)

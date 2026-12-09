@@ -302,6 +302,12 @@
     <string name="guide_t3">Still stuck: in MyPiazzetta use “Delete stove”, clear the app\'s cache and start again. As a last resort, reset the module: hold the RESET button for 5 seconds, then cut its power for 30 seconds.</string>
     <string name="guide_store">Open MyPiazzetta (Play Store)</string>
     <string name="guide_t4">Another way, if your router has a WPS button: press the module\'s RESET key until all its lights blink, then press the router\'s WPS button.</string>
+    <string name="menu_display">Display</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_auto">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="size_title">Size</string>
     <string name="alarm_e1_title">Pressure switch tripped</string>
     <string name="alarm_e1_what">The stove detects a lack of draught (insufficient negative pressure in the firebox). It stops the pellet feed and shuts down.</string>
     <string name="alarm_e1_you">Clean the burn pot: it must not be clogged with pellets or residue\nCheck that the firebox door and the ash drawer are properly closed</string>

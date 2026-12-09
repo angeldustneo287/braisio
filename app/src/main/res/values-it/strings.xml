@@ -301,6 +301,12 @@
     <string name="guide_t3">Ancora bloccato: in MyPiazzetta usa «Cancella stufa», svuota la cache dell\'app e ricomincia. Come ultima risorsa, resetta il modulo: tasto RESET per 5 secondi, poi togli l\'alimentazione per 30 secondi.</string>
     <string name="guide_store">Apri MyPiazzetta (Play Store)</string>
     <string name="guide_t4">Un altro metodo, se il router ha un tasto WPS: premi il tasto RESET del modulo finché tutti i LED lampeggiano, poi premi il tasto WPS del router.</string>
+    <string name="menu_display">Visualizzazione</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_auto">Come il telefono</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="size_title">Dimensione</string>
     <string name="alarm_e1_title">Pressostato intervenuto</string>
     <string name="alarm_e1_what">La stufa rileva un tiraggio insufficiente (depressione insufficiente nel focolare). Interrompe l\'alimentazione del pellet e si spegne.</string>
     <string name="alarm_e1_you">Pulisci il braciere: non deve essere ostruito da pellet o residui\nControlla che la porta del focolare e il cassetto cenere siano ben chiusi</string>

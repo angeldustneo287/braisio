@@ -301,6 +301,12 @@
     <string name="guide_t3">Immer noch Probleme: In MyPiazzetta „Ofen löschen“ wählen, den App-Cache leeren und neu beginnen. Als letzter Ausweg das Modul zurücksetzen: RESET-Taste 5 Sekunden halten, dann 30 Sekunden vom Strom trennen.</string>
     <string name="guide_store">MyPiazzetta öffnen (Play Store)</string>
     <string name="guide_t4">Andere Möglichkeit, wenn dein Router eine WPS-Taste hat: Drück die RESET-Taste am Modul, bis alle LEDs blinken, und dann die WPS-Taste am Router.</string>
+    <string name="menu_display">Anzeige</string>
+    <string name="theme_title">Design</string>
+    <string name="theme_auto">Wie das Handy</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="size_title">Größe</string>
     <string name="alarm_e1_title">Druckwächter ausgelöst</string>
     <string name="alarm_e1_what">Der Ofen erkennt zu wenig Zug (zu geringer Unterdruck im Brennraum). Er stoppt die Pelletzufuhr und schaltet ab.</string>
     <string name="alarm_e1_you">Reinige die Brennschale: Sie darf nicht durch Pellets oder Rückstände verstopft sein\nPrüfe, ob Brennraumtür und Aschelade richtig geschlossen sind</string>

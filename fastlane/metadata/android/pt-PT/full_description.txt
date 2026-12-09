@@ -9,6 +9,7 @@ O OpenStove é uma app livre e gratuita para controlar salamandras a pellets lig
 <li>Histórico e estimativa do consumo de pellets</li>
 <li>Notificações de alarme com explicação dos códigos de erro e o que verificar</li>
 <li>Widget do ecrã inicial e mosaico nas definições rápidas</li>
+<li>Tema claro ou escuro (ou como o telemóvel), tamanho ajustável</li>
 <li>Acerto do relógio da salamandra</li>
 <li>Guia passo a passo para configurar a salamandra na MyPiazzetta (Bluetooth / Wi-Fi)</li>
 <li>Português, inglês, francês, italiano, espanhol, alemão</li>

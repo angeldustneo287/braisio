@@ -242,6 +242,9 @@ private fun TempChart(samples: List<Sample>, from: Long, days: Int) {
     val hi = kotlin.math.ceil(temps.max() + 0.5)
     val grid = MaterialTheme.colorScheme.outlineVariant
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
+    val ember = Ember
+    val pale = FlamePale
+    val sky = FlameSky
     Row {
         Column(Modifier.height(186.dp).padding(bottom = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Text("${hi.toInt()}°", fontSize = 10.sp, color = FlamePale)
@@ -257,7 +260,7 @@ private fun TempChart(samples: List<Sample>, from: Long, days: Int) {
                 val a = samples[i]
                 val b = samples[i + 1]
                 if (a.burning && b.t - a.t < 3_600_000) {
-                    drawRect(Ember.copy(alpha = 0.16f), Offset(x(a.t), 0f), Size(x(b.t) - x(a.t), plotH))
+                    drawRect(ember.copy(alpha = 0.16f), Offset(x(a.t), 0f), Size(x(b.t) - x(a.t), plotH))
                 }
             }
             // Repères : chaque 6 h (24 h) ou chaque jour (7 j)
@@ -286,13 +289,13 @@ private fun TempChart(samples: List<Sample>, from: Long, days: Int) {
                 if (i == 0) sp.moveTo(x(s.t), y(s.setpoint.toDouble()))
                 else { sp.lineTo(x(s.t), y(samples[i - 1].setpoint.toDouble())); sp.lineTo(x(s.t), y(s.setpoint.toDouble())) }
             }
-            drawPath(sp, FlamePale.copy(alpha = 0.7f), style = Stroke(2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
+            drawPath(sp, pale.copy(alpha = 0.7f), style = Stroke(2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
             // Température de la pièce (coupée s'il manque plus de 2 h de relevés)
             val tp = Path()
             samples.forEachIndexed { i, s ->
                 if (i == 0 || s.t - samples[i - 1].t > 2 * 3_600_000) tp.moveTo(x(s.t), y(s.room)) else tp.lineTo(x(s.t), y(s.room))
             }
-            drawPath(tp, FlameSky, style = Stroke(5f))
+            drawPath(tp, sky, style = Stroke(5f))
         }
     }
 }

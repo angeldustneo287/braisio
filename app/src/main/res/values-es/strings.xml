@@ -301,6 +301,12 @@
     <string name="guide_t3">¿Sigue sin funcionar? En MyPiazzetta usa «Eliminar estufa», borra la caché de la app y empieza de nuevo. Como último recurso, reinicia el módulo: botón RESET 5 segundos y luego quítale la corriente 30 segundos.</string>
     <string name="guide_store">Abrir MyPiazzetta (Play Store)</string>
     <string name="guide_t4">Otro método, si tu router tiene botón WPS: pulsa la tecla RESET del módulo hasta que parpadeen todos sus LED y luego pulsa el botón WPS del router.</string>
+    <string name="menu_display">Pantalla</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_auto">Como el teléfono</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="size_title">Tamaño</string>
     <string name="alarm_e1_title">Presostato activado</string>
     <string name="alarm_e1_what">La estufa detecta falta de tiro (depresión insuficiente en el hogar). Corta la entrada de pellets y se apaga.</string>
     <string name="alarm_e1_you">Limpia el brasero: no debe estar obstruido por pellets o residuos\nComprueba que la puerta del hogar y el cajón de cenizas estén bien cerrados</string>

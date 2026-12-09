@@ -45,7 +45,7 @@ OpenStove utilise le compte de l'appli officielle **MyPiazzetta**. Créer le com
 « Pas encore de compte ? » sur l'écran de connexion).
 
 **Avant de commencer**
-- Mets-toi à côté du poêle, branché et sous tension. Aucun bouton à presser sur le poêle.
+- Mets-toi à côté du poêle, branché et sous tension (voyant POWER du module allumé). Pas besoin d'appuyer sur un bouton.
 - Active le Bluetooth et la localisation du téléphone, et accepte les autorisations demandées par MyPiazzetta
   (appareils à proximité, localisation) : Android en a besoin pour trouver le poêle.
 - Prépare le nom et le mot de passe de ton Wi-Fi et le numéro de série du poêle (étiquette du poêle ou du module Wi-Fi).
@@ -54,16 +54,27 @@ OpenStove utilise le compte de l'appli officielle **MyPiazzetta**. Créer le com
 1. Crée ton compte (e-mail et mot de passe) et accepte les conditions.
 2. Saisis le code à 6 chiffres reçu par e-mail (regarde aussi dans les spams).
 3. Ajoute ton poêle : numéro de série, ou QR code de l'étiquette du module.
-4. Bluetooth : l'appli se connecte au module du poêle (nom commençant par T009). Reste près du poêle.
-5. Wi-Fi : choisis le réseau de ta maison et tape son mot de passe ; le module l'utilise pour aller sur Internet.
-6. Quand le poêle apparaît dans MyPiazzetta, connecte-toi à OpenStove avec le même e-mail et mot de passe.
+4. Connecte le téléphone au module du poêle (nom commençant par `T009_`, le nom exact est affiché dans MyPiazzetta),
+   au choix :
+   - **en Bluetooth**, dans les réglages Bluetooth du téléphone ;
+   - **en Wi-Fi**, au réseau `T009_…` créé par le module, dans les réglages Wi-Fi du téléphone.
+5. Reviens dans MyPiazzetta, choisis le Wi-Fi de ta maison, tape son mot de passe et appuie sur « Connect ».
+   Patiente quelques minutes : c'est réussi quand les voyants BLE, WI-FI et SERVER du module restent allumés sans clignoter.
+6. Si tu es passé par le réseau `T009_`, reconnecte le téléphone à ton Wi-Fi habituel. Quand le poêle apparaît dans
+   MyPiazzetta, connecte-toi à OpenStove avec le même e-mail et mot de passe.
 
 **Bon à savoir**
-- « Navel » est simplement le nom du module Wi-Fi/Bluetooth du poêle. Le poêle crée aussi son propre réseau Wi-Fi
-  (T009…) : inutile de s'y connecter, c'est une solution de secours pour la configuration.
-- Si le Wi-Fi ne passe pas : vérifie le mot de passe, la portée, et choisis le réseau 2,4 GHz si ta box en a deux.
+- « Navel » est le nom du module Wi-Fi/Bluetooth du poêle (fabriqué par Micronova), pas un mode. Son Bluetooth et son
+  réseau Wi-Fi portent le même nom `T009_…` : ce sont deux façons équivalentes de le configurer.
+- Autre méthode, si ta box a un bouton WPS : appuie sur la touche RESET du module jusqu'à ce que tous ses voyants
+  clignotent, puis sur le bouton WPS de la box.
+- Si le Wi-Fi ne passe pas : vérifie le mot de passe (majuscules, caractères spéciaux), la portée, et essaie le réseau
+  2,4 GHz si ta box en a deux.
 - Toujours bloqué : « Supprimer poêle » dans MyPiazzetta, vide le cache de l'appli et recommence. En dernier recours,
   réinitialise le module (bouton RESET 5 s, puis coupe son alimentation 30 s).
+
+Sources : [manuel MyPiazzetta](https://www.hwam.dk/pub/media/hwam/manuals/Piazzetta/MyPiazzetta-permium-infinity.pdf)
+(§ 5.3) et [notice d'installation du kit Wi-Fi](https://www.cheminees-seguin.com/wp-content/uploads/2025/03/Notice-dinstallation-KIT-WIFI-MYPIAZZETTA.pdf) (WPS).
 
 ## Langues
 
@@ -96,7 +107,8 @@ from *Assets*, open it and allow installation from your browser, then log in wit
 Updates install the same way and keep your settings. Building from source: see [CONTRIBUTING.md](CONTRIBUTING.md#compiler).
 
 **First setup:** the account and the stove are set up once in the official MyPiazzetta app: create the account,
-enter the 6-digit code from the email, add the stove (serial number or QR code), let the app connect to the stove
-over Bluetooth (module name starting with T009, stay close, allow nearby devices and location), then give it your
-home Wi-Fi (2.4 GHz if your router has two networks). Then log in to OpenStove with the same credentials. The app
+enter the 6-digit code from the email, add the stove (serial number or QR code), connect the phone to the stove's module (name starting with T009_),
+either over Bluetooth in the phone's Bluetooth settings or to the module's T009_ Wi-Fi network (allow nearby devices
+and location), then pick your home Wi-Fi in the app (BLE, WI-FI and SERVER lights steady = done; try 2.4 GHz if your
+router has two networks; WPS also works). Then log in to OpenStove with the same credentials. The app
 shows this guide too ("No account yet?" on the login screen). Licensed under GPL-3.0, without any warranty.

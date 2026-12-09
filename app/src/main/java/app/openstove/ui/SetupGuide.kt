@@ -64,7 +64,7 @@ fun SetupGuide(onBack: () -> Unit) {
                 }
             }, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text(tr(R.string.guide_store), fontSize = 16.sp) }
             Section(tr(R.string.guide_tips))
-            listOf(R.string.guide_t1, R.string.guide_t2, R.string.guide_t3).forEach { Item("•", tr(it)) }
+            listOf(R.string.guide_t1, R.string.guide_t4, R.string.guide_t2, R.string.guide_t3).forEach { Item("•", tr(it)) }
             Spacer(Modifier.height(24.dp))
         }
     }

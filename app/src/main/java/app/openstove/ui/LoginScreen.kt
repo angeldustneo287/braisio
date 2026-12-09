@@ -45,6 +45,11 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    var guide by remember { mutableStateOf(false) }
+    if (guide) {
+        SetupGuide(onBack = { guide = false })
+        return
+    }
     var accepted by remember { mutableStateOf(Session.disclaimerAccepted) }
     val activity = androidx.activity.compose.LocalActivity.current
     if (!accepted) DisclaimerDialog(
@@ -97,6 +102,10 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         Button(onClick = ::submit, enabled = !busy, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
             else Text(tr(R.string.login), fontSize = 16.sp)
+        }
+        Spacer(Modifier.height(8.dp))
+        androidx.compose.material3.TextButton(onClick = { guide = true }) {
+            Text(tr(R.string.login_no_account), color = FlameSky, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

@@ -1,0 +1,1 @@
+Correção: ponto duplicado no resumo do modo ausência. Ficha da app (descrições e capturas) para F-Droid.

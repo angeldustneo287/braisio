@@ -1,0 +1,1 @@
+Fix: duplicated full stop in the away-mode summary. Store listing (descriptions and screenshots) for F-Droid.

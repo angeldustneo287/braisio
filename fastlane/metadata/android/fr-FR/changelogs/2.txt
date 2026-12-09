@@ -1,0 +1,1 @@
+Guide d'installation corrigé d'après le manuel officiel : méthodes Bluetooth ou Wi-Fi (réseau T009_), voyants du module, méthode WPS.

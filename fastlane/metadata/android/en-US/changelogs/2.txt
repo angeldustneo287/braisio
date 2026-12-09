@@ -1,0 +1,1 @@
+Setup guide corrected according to the official manual: Bluetooth or Wi-Fi (T009_ network) methods, module lights, WPS method.

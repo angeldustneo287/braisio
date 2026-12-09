@@ -1,0 +1,24 @@
+OpenStove est une application libre et gratuite pour piloter un poêle à granulés connecté, en remplacement de l'appli officielle. Elle fonctionne avec les poêles Piazzetta du service MyPiazzetta (plateforme Agua IOT de Micronova) : connecte-toi avec ton compte MyPiazzetta habituel.
+
+<b>Fonctions</b>
+<ul>
+<li>Tableau de bord clair : température de la pièce, consigne, puissance, ventilation, fumées, entretien</li>
+<li>Allumer / éteindre, ou éteindre plus tard avec une minuterie</li>
+<li>Plannings de la semaine avec vue d'ensemble</li>
+<li>Mode absent : hors-gel pendant ton absence, chauffage rétabli avant ton retour</li>
+<li>Historique et estimation de la consommation de granulés</li>
+<li>Notifications d'alarme avec explication des codes d'erreur et quoi vérifier</li>
+<li>Widget d'écran d'accueil et raccourci dans les réglages rapides</li>
+<li>Mise à l'heure de l'horloge du poêle</li>
+<li>Guide pas à pas pour installer le poêle dans MyPiazzetta (Bluetooth / Wi-Fi)</li>
+<li>Français, anglais, italien, espagnol, allemand, portugais</li>
+</ul>
+
+<b>Poêles pris en charge</b>
+Testée au quotidien sur un Piazzetta P122 T TOP. L'appli télécharge la carte des registres de chaque poêle : les autres modèles de la même plateforme devraient fonctionner. Si le tien se comporte bizarrement, le menu « Rapport technique (nouveau modèle) » exporte un rapport anonyme pour aider à l'ajouter.
+
+<b>Vie privée</b>
+Pas de pub, pas de pistage, aucune donnée collectée. Tes identifiants et ton historique restent sur ton téléphone ; l'appli ne parle qu'au serveur du fabricant.
+
+<b>Remarque</b>
+Projet non officiel, sans lien avec Piazzetta ou Micronova. Il dépend du service en ligne du fabricant, qui peut changer à tout moment.

@@ -137,7 +137,6 @@ fun VacationScreen(vm: StoveVM, onBack: () -> Unit) {
                 ).joinToString(", ")
                 append("\n")
                 append(tr(R.string.vac_later_line, Vacation.fmt(restoreAt).replaceFirstChar { it.uppercase() }, later))
-                append(".")
             }, fontSize = 13.sp, color = FlamePale)
             if (!ok) Text(tr(R.string.vac_pick_later), fontSize = 13.sp, color = Ember)
             Button(

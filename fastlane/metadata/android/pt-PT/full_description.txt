@@ -1,0 +1,24 @@
+O OpenStove é uma app livre e gratuita para controlar salamandras a pellets ligadas, como alternativa à app oficial. Funciona com as salamandras Piazzetta do serviço MyPiazzetta (plataforma Agua IOT da Micronova): inicie sessão com a sua conta MyPiazzetta.
+
+<b>Funcionalidades</b>
+<ul>
+<li>Painel claro: temperatura ambiente, temperatura definida, potência, ventilação, fumos, manutenção</li>
+<li>Ligar / desligar, ou desligar mais tarde com temporizador</li>
+<li>Programas semanais com vista geral</li>
+<li>Modo ausência: proteção antigelo enquanto está fora, aquecimento reposto antes do regresso</li>
+<li>Histórico e estimativa do consumo de pellets</li>
+<li>Notificações de alarme com explicação dos códigos de erro e o que verificar</li>
+<li>Widget do ecrã inicial e mosaico nas definições rápidas</li>
+<li>Acerto do relógio da salamandra</li>
+<li>Guia passo a passo para configurar a salamandra na MyPiazzetta (Bluetooth / Wi-Fi)</li>
+<li>Português, inglês, francês, italiano, espanhol, alemão</li>
+</ul>
+
+<b>Salamandras compatíveis</b>
+Testada diariamente numa Piazzetta P122 T TOP. A app descarrega o mapa de registos de cada salamandra, por isso outros modelos da mesma plataforma devem funcionar. Se a sua se comportar de forma estranha, o menu «Relatório técnico (novo modelo)» exporta um relatório anónimo para ajudar a adicioná-la.
+
+<b>Privacidade</b>
+Sem anúncios, sem rastreio, sem recolha de dados. As credenciais e o histórico ficam no telemóvel; a app só comunica com o servidor do fabricante.
+
+<b>Nota</b>
+Projeto não oficial, sem ligação à Piazzetta ou à Micronova. Depende do serviço na nuvem do fabricante, que pode mudar a qualquer momento.

@@ -1,0 +1,1 @@
+Correctif : point en double dans le résumé du mode absent. Fiche de l'appli (descriptions et captures) pour F-Droid.

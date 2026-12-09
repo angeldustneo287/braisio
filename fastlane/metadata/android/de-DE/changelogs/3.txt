@@ -1,0 +1,1 @@
+Korrektur: doppelter Punkt in der Zusammenfassung des Abwesenheitsmodus. App-Eintrag (Beschreibungen und Screenshots) für F-Droid.

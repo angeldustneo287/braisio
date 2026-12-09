@@ -1,0 +1,1 @@
+Correzione: punto doppio nel riepilogo della modalità assenza. Scheda dell'app (descrizioni e schermate) per F-Droid.

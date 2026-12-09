@@ -1,0 +1,24 @@
+OpenStove ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, als Alternative zur offiziellen App. Sie funktioniert mit Piazzetta-Öfen des Dienstes MyPiazzetta (Agua-IOT-Plattform von Micronova): Melde dich mit deinem bestehenden MyPiazzetta-Konto an.
+
+<b>Funktionen</b>
+<ul>
+<li>Übersichtliches Dashboard: Raumtemperatur, Solltemperatur, Leistung, Gebläse, Abgas, Wartung</li>
+<li>Ein / Aus, oder später ausschalten mit Timer</li>
+<li>Wochenprogramme mit Wochenübersicht</li>
+<li>Abwesenheitsmodus: Frostschutz während du weg bist, Heizung vor deiner Rückkehr wiederhergestellt</li>
+<li>Verlauf und Schätzung des Pelletverbrauchs</li>
+<li>Alarm-Benachrichtigungen mit verständlicher Erklärung der Fehlercodes und was zu prüfen ist</li>
+<li>Startbildschirm-Widget und Schnelleinstellungs-Kachel</li>
+<li>Uhrzeit des Ofens synchronisieren</li>
+<li>Schritt-für-Schritt-Anleitung zur Einrichtung des Ofens in MyPiazzetta (Bluetooth / WLAN)</li>
+<li>Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch</li>
+</ul>
+
+<b>Unterstützte Öfen</b>
+Täglich getestet mit einem Piazzetta P122 T TOP. Die App lädt die Registerkarte jedes Ofens herunter, daher sollten andere Modelle derselben Plattform funktionieren. Verhält sich deiner seltsam, exportiert das Menü „Technischer Bericht (neues Modell)“ einen anonymisierten Bericht, um ihn hinzuzufügen.
+
+<b>Datenschutz</b>
+Keine Werbung, kein Tracking, keine Datenerhebung. Zugangsdaten und Verlauf bleiben auf deinem Handy; die App kommuniziert nur mit dem Server des Herstellers.
+
+<b>Hinweis</b>
+Inoffizielles Projekt, nicht mit Piazzetta oder Micronova verbunden. Es hängt vom Cloud-Dienst des Herstellers ab, der sich jederzeit ändern kann.

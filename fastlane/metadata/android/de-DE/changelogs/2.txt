@@ -1,0 +1,1 @@
+Einrichtungsanleitung laut offiziellem Handbuch korrigiert: Bluetooth- oder WLAN-Methode (Netz T009_), Modul-LEDs, WPS-Methode.

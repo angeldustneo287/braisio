@@ -36,3 +36,21 @@ Les textes sont dans `app/src/main/res/values*/strings.xml` (`values` = anglais,
 `values-xx/`, traduire, et ajouter `xx` dans `res/xml/locales_config.xml`. Garder les `%1$s`, `%2$s`…
 Les listes des alarmes (`alarm_*_you`, `alarm_*_tech`) ont un élément par ligne (`\n`).
 Les traductions actuelles (sauf le français) ont été faites sans relecture native : corrections bienvenues.
+
+## Compiler
+
+Prérequis : JDK 17 ou plus, SDK Android (API 35).
+
+```sh
+./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease        # APK non signé sans keystore.properties
+```
+
+Pour signer la version publiée, créer `keystore.properties` à la racine (jamais commité) :
+
+```properties
+storeFile=/chemin/vers/openstove.jks
+storePassword=...
+keyAlias=openstove
+keyPassword=...
+```

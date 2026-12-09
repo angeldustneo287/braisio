@@ -7,6 +7,17 @@ Application Android libre pour piloter un poêle à granulés connecté, en remp
 > ou un autre fabricant. Les marques citées appartiennent à leurs propriétaires et indiquent seulement la
 > compatibilité. Le fabricant peut modifier ou bloquer son service à tout moment.
 
+## Installer
+
+1. Sur ton téléphone Android (8.0 ou plus récent), ouvre la page
+   **[Releases](https://github.com/angeldustneo287/openstove/releases/latest)** et télécharge
+   `OpenStove-x.y.z.apk` (dans « Assets »).
+2. Ouvre le fichier téléchargé. Android demande d'autoriser l'installation depuis ton navigateur
+   (ou ton gestionnaire de fichiers) : accepte, puis touche **Installer**.
+3. Connecte-toi avec ton compte **MyPiazzetta**. Pas encore de compte ? Voir [Premier démarrage](#premier-démarrage--compte-et-poêle).
+
+Pour mettre à jour, télécharge et installe le nouvel APK de la même façon : tes réglages sont conservés.
+
 ## Poêles pris en charge
 
 | Fabricant | Service | Modèles testés | État |
@@ -65,24 +76,6 @@ Traductions à relire ou nouvelles langues : voir [CONTRIBUTING.md](CONTRIBUTING
 OpenStove ne collecte **aucune** donnée. Identifiants, historique et réglages restent sur le téléphone ; l'appli
 ne parle qu'au serveur du fabricant, comme l'appli officielle. Détails : [PRIVACY.md](PRIVACY.md).
 
-## Compiler
-
-Prérequis : JDK 17 ou plus, SDK Android (API 35).
-
-```sh
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease        # APK non signé sans keystore.properties
-```
-
-Pour signer la version publiée, créer `keystore.properties` à la racine (jamais commité) :
-
-```properties
-storeFile=/chemin/vers/openstove.jks
-storePassword=...
-keyAlias=openstove
-keyPassword=...
-```
-
 ## Licence
 
 [GPL-3.0](LICENSE). Fourni sans aucune garantie. Respecte toujours la notice de ton poêle.
@@ -96,6 +89,11 @@ through the MyPiazzetta cloud (Agua IOT by Micronova). It reads each stove's reg
 models from the same platform should work; please send a technical report (app menu → *Technical report*) in a
 GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. Available in
 English, French, Italian, Spanish, German and Portuguese; corrections and new languages are welcome.
+
+**Install:** on your Android phone (8.0+), open the
+[latest release](https://github.com/angeldustneo287/openstove/releases/latest), download `OpenStove-x.y.z.apk`
+from *Assets*, open it and allow installation from your browser, then log in with your MyPiazzetta account.
+Updates install the same way and keep your settings. Building from source: see [CONTRIBUTING.md](CONTRIBUTING.md#compiler).
 
 **First setup:** the account and the stove are set up once in the official MyPiazzetta app: create the account,
 enter the 6-digit code from the email, add the stove (serial number or QR code), let the app connect to the stove

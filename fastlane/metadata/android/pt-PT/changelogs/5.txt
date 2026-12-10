@@ -1,0 +1,1 @@
+Removida a notificação «salamandra inacessível»: em segundo plano o Android corta muitas vezes a Internet às apps para poupar bateria, o que dava falsos alertas. A app e o widget continuam a mostrar «offline» quando a salamandra não responde.

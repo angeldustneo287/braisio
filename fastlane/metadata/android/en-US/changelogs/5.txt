@@ -1,0 +1,1 @@
+Removed the “stove unreachable” notification: in the background Android often cuts apps off the Internet to save battery, which caused false alerts. The app and widget still show “offline” when the stove doesn't answer.

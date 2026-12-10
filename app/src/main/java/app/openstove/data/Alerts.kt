@@ -18,15 +18,19 @@ import app.openstove.R
 
 /**
  * Notifications envoyées par la surveillance en arrière-plan (toutes les 15 min) :
- * alarme, granulés bas, poêle injoignable. Chaque événement n'est notifié qu'une fois,
+ * alarme, granulés bas, entretien. Chaque événement n'est notifié qu'une fois,
  * jusqu'à ce que la situation redevienne normale.
+ *
+ * Pas de notification « poêle injoignable » : en arrière-plan, Android coupe souvent Internet
+ * aux applis pour économiser la batterie, ce qui donnait de fausses alertes. L'appli et le
+ * widget affichent « hors ligne » quand le poêle ne répond pas.
  */
 object Alerts {
     private const val CHANNEL = "alertes"
     private const val ID_ALARM = 1
     private const val ID_PELLETS = 2
-    private const val ID_OFFLINE = 3
-    private const val OFFLINE_AFTER_MS = 60 * 60 * 1000L
+    /** Ancienne notification « poêle injoignable » (supprimée en 0.2.1), à effacer si elle traîne. */
+    private const val ID_OFFLINE_OLD = 3
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("alerts", Context.MODE_PRIVATE)
 
@@ -39,9 +43,6 @@ object Alerts {
     var Context.serviceOn: Boolean
         get() = prefs(this).getBoolean("on_service", true)
         set(v) { prefs(this).edit().putBoolean("on_service", v).apply() }
-    var Context.offlineOn: Boolean
-        get() = prefs(this).getBoolean("on_offline", true)
-        set(v) { prefs(this).edit().putBoolean("on_offline", v).apply() }
 
     fun createChannel(ctx: Context) {
         val ch = NotificationChannel(CHANNEL, tr(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH)
@@ -88,10 +89,10 @@ object Alerts {
     /** Après une lecture réussie. */
     fun onReading(ctx: Context, s: Stove) {
         val p = prefs(ctx)
-        // Retour en ligne
-        p.edit().remove("fail_since").apply()
-        if (p.getBoolean("offline_sent", false)) {
-            p.edit().putBoolean("offline_sent", false).apply(); cancel(ctx, ID_OFFLINE)
+        // Nettoyage de l'ancienne alerte « injoignable »
+        if (p.contains("fail_since") || p.contains("offline_sent") || p.contains("on_offline")) {
+            p.edit().remove("fail_since").remove("offline_sent").remove("on_offline").apply()
+            cancel(ctx, ID_OFFLINE_OLD)
         }
         // Alarme
         val alarm = if (s.hasAlarm) s.alarmLabel ?: "?" else null
@@ -146,17 +147,6 @@ object Alerts {
                     p.edit().putInt("service_sent", thr).apply()
                 }
             } else if (p.contains("service_sent")) p.edit().remove("service_sent").apply()
-        }
-    }
-
-    /** Après un échec de lecture (réseau, serveur, poêle). */
-    fun onFailure(ctx: Context) {
-        val p = prefs(ctx)
-        val now = System.currentTimeMillis()
-        val since = p.getLong("fail_since", 0L).takeIf { it > 0 } ?: now.also { p.edit().putLong("fail_since", it).apply() }
-        if (now - since >= OFFLINE_AFTER_MS && !p.getBoolean("offline_sent", false) && ctx.offlineOn) {
-            post(ctx, ID_OFFLINE, tr(R.string.offline_t), tr(R.string.offline))
-            p.edit().putBoolean("offline_sent", true).apply()
         }
     }
 }

@@ -63,7 +63,6 @@
     <string name="notif_alarm">Alarme da salamandra</string>
     <string name="notif_pellets">Pellets baixos / depósito estimado</string>
     <string name="notif_service">Manutenção próxima</string>
-    <string name="notif_offline">Salamandra inacessível (1 h)</string>
     <string name="notif_blocked">As notificações estão bloqueadas para esta app: permita-as nas definições do Android.</string>
     <string name="open_settings">Abrir definições</string>
     <string name="notif_test_btn">Enviar uma notificação de teste</string>
@@ -211,7 +210,7 @@
     <string name="quit">Sair</string>
     <string name="share_report">Partilhar o relatório</string>
     <string name="channel_name">Alertas da salamandra</string>
-    <string name="channel_desc">Alarmes, pellets baixos, salamandra inacessível</string>
+    <string name="channel_desc">Alarmes, pellets baixos, manutenção</string>
     <string name="timer">Temporizador</string>
     <string name="timer_running">Temporizador da salamandra…</string>
     <string name="test_title">Notificações ativas</string>
@@ -228,8 +227,6 @@
     <string name="service_t">Manutenção da salamandra</string>
     <string name="service_due">O limiar de manutenção foi atingido (%1$s h / %2$s h): chame o técnico para a limpeza e revisão.</string>
     <string name="service_soon">Faltam apenas %1$s h para a manutenção (%2$s h / %3$s h): lembre-se de marcar o técnico.</string>
-    <string name="offline_t">Salamandra inacessível</string>
-    <string name="offline">Não é possível contactar a salamandra há mais de uma hora (falha de energia, Wi-Fi ou servidor do fabricante).</string>
     <string name="st_off">Desligada</string>
     <string name="st_check">Verificação</string>
     <string name="st_igniting">A acender</string>

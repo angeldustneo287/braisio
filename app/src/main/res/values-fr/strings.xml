@@ -63,7 +63,6 @@
     <string name="notif_alarm">Alarme du poêle</string>
     <string name="notif_pellets">Granulés bas / réservoir estimé</string>
     <string name="notif_service">Entretien proche</string>
-    <string name="notif_offline">Poêle injoignable (1 h)</string>
     <string name="notif_blocked">Les notifications sont bloquées pour cette appli : autorise-les dans les réglages Android.</string>
     <string name="open_settings">Ouvrir les réglages</string>
     <string name="notif_test_btn">Envoyer une notification de test</string>
@@ -211,7 +210,7 @@
     <string name="quit">Quitter</string>
     <string name="share_report">Partager le rapport</string>
     <string name="channel_name">Alertes du poêle</string>
-    <string name="channel_desc">Alarmes, granulés bas, poêle injoignable</string>
+    <string name="channel_desc">Alarmes, granulés bas, entretien</string>
     <string name="timer">Minuteur</string>
     <string name="timer_running">Minuteur du poêle…</string>
     <string name="test_title">Notifications actives</string>
@@ -228,8 +227,6 @@
     <string name="service_t">Entretien du poêle</string>
     <string name="service_due">Le seuil d\'entretien est atteint (%1$s h / %2$s h) : appelle le technicien pour le ramonage et la révision.</string>
     <string name="service_soon">Plus que %1$s h avant l\'entretien (%2$s h / %3$s h) : pense à prendre rendez-vous avec le technicien.</string>
-    <string name="offline_t">Poêle injoignable</string>
-    <string name="offline">Impossible de joindre le poêle depuis plus d\'une heure (coupure de courant, Wi-Fi ou serveur du fabricant).</string>
     <string name="st_off">Éteint</string>
     <string name="st_check">Vérification</string>
     <string name="st_igniting">Allumage en cours</string>

@@ -34,7 +34,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Plannings P1 à P6, économie d'énergie (arrêt / rallumage automatiques).
 - Mode absent / vacances : hors-gel ou arrêt, retour programmé avec préchauffage.
 - Historique des températures et estimation de la consommation de granulés (réservoir, coût).
-- Notifications : alarme, réserve de granulés, entretien, poêle injoignable.
+- Notifications : alarme, réserve de granulés, entretien.
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable.
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.

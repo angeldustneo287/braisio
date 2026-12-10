@@ -63,7 +63,6 @@
     <string name="notif_alarm">Alarma de la estufa</string>
     <string name="notif_pellets">Pellets bajos / depósito estimado</string>
     <string name="notif_service">Mantenimiento próximo</string>
-    <string name="notif_offline">Estufa inaccesible (1 h)</string>
     <string name="notif_blocked">Las notificaciones están bloqueadas para esta app: permítelas en los ajustes de Android.</string>
     <string name="open_settings">Abrir ajustes</string>
     <string name="notif_test_btn">Enviar una notificación de prueba</string>
@@ -211,7 +210,7 @@
     <string name="quit">Salir</string>
     <string name="share_report">Compartir el informe</string>
     <string name="channel_name">Alertas de la estufa</string>
-    <string name="channel_desc">Alarmas, pellets bajos, estufa inaccesible</string>
+    <string name="channel_desc">Alarmas, pellets bajos, mantenimiento</string>
     <string name="timer">Temporizador</string>
     <string name="timer_running">Temporizador de la estufa…</string>
     <string name="test_title">Notificaciones activas</string>
@@ -228,8 +227,6 @@
     <string name="service_t">Mantenimiento de la estufa</string>
     <string name="service_due">Se ha alcanzado el umbral de mantenimiento (%1$s h / %2$s h): llama al técnico para la limpieza y la revisión.</string>
     <string name="service_soon">Solo quedan %1$s h para el mantenimiento (%2$s h / %3$s h): acuérdate de pedir cita al técnico.</string>
-    <string name="offline_t">Estufa inaccesible</string>
-    <string name="offline">No se puede contactar con la estufa desde hace más de una hora (corte de luz, Wi-Fi o servidor del fabricante).</string>
     <string name="st_off">Apagada</string>
     <string name="st_check">Comprobación</string>
     <string name="st_igniting">Encendiendo</string>

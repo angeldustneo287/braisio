@@ -1,0 +1,1 @@
+Eliminada la notificación «estufa inaccesible»: en segundo plano Android suele cortar Internet a las apps para ahorrar batería, lo que daba falsas alertas. La app y el widget siguen mostrando «sin conexión» cuando la estufa no responde.

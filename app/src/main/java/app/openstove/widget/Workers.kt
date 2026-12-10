@@ -39,18 +39,10 @@ class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             Result.success()
         } catch (e: Exception) {
             if (e is BridgeException && e.auth) return Result.success()
-            // Téléphone sans Internet : ce n'est pas le poêle qui est injoignable.
-            if (phoneOnline()) app.openstove.data.Alerts.onFailure(applicationContext)
             WidgetState.update(applicationContext) { it.copy(busy = false, error = tr(R.string.offline_short)) }
             if (runAttemptCount < 2) Result.retry() else Result.success()
         }
     }
-}
-
-private fun CoroutineWorker.phoneOnline(): Boolean {
-    val cm = applicationContext.getSystemService(android.net.ConnectivityManager::class.java)
-    val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-    return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 }
 
 /** Envoie la consigne choisie sur le widget (après une courte pause, pour regrouper les appuis). */

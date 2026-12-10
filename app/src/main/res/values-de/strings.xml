@@ -63,7 +63,6 @@
     <string name="notif_alarm">Ofenalarm</string>
     <string name="notif_pellets">Wenig Pellets / geschätzter Tank</string>
     <string name="notif_service">Wartung bald fällig</string>
-    <string name="notif_offline">Ofen nicht erreichbar (1 h)</string>
     <string name="notif_blocked">Benachrichtigungen sind für diese App blockiert: erlaube sie in den Android-Einstellungen.</string>
     <string name="open_settings">Einstellungen öffnen</string>
     <string name="notif_test_btn">Testbenachrichtigung senden</string>
@@ -211,7 +210,7 @@
     <string name="quit">Beenden</string>
     <string name="share_report">Bericht teilen</string>
     <string name="channel_name">Ofen-Warnungen</string>
-    <string name="channel_desc">Alarme, wenig Pellets, Ofen nicht erreichbar</string>
+    <string name="channel_desc">Alarme, wenig Pellets, Wartung</string>
     <string name="timer">Timer</string>
     <string name="timer_running">Ofen-Timer…</string>
     <string name="test_title">Benachrichtigungen aktiv</string>
@@ -228,8 +227,6 @@
     <string name="service_t">Ofenwartung</string>
     <string name="service_due">Die Wartungsschwelle ist erreicht (%1$s h / %2$s h): Ruf den Techniker für Reinigung und Wartung.</string>
     <string name="service_soon">Nur noch %1$s h bis zur Wartung (%2$s h / %3$s h): Denk an einen Termin mit dem Techniker.</string>
-    <string name="offline_t">Ofen nicht erreichbar</string>
-    <string name="offline">Der Ofen ist seit über einer Stunde nicht erreichbar (Stromausfall, WLAN oder Herstellerserver).</string>
     <string name="st_off">Aus</string>
     <string name="st_check">Prüfung</string>
     <string name="st_igniting">Zündung läuft</string>

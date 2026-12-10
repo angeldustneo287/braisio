@@ -1,0 +1,1 @@
+Suppression de la notification « poêle injoignable » : en arrière-plan, Android coupe souvent Internet aux applis pour économiser la batterie, ce qui donnait de fausses alertes. L'appli et le widget affichent toujours « hors ligne » quand le poêle ne répond pas.

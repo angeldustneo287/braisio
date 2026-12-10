@@ -669,7 +669,6 @@ private fun NotificationsDialog(onClose: () -> Unit) {
     with(app.openstove.data.Alerts) {
         var alarm by remember { mutableStateOf(ctx.alarmOn) }
         var pellets by remember { mutableStateOf(ctx.pelletsOn) }
-        var offline by remember { mutableStateOf(ctx.offlineOn) }
         var service by remember { mutableStateOf(ctx.serviceOn) }
         val allowed = allowed(ctx)
         AlertDialog(
@@ -691,7 +690,6 @@ private fun NotificationsDialog(onClose: () -> Unit) {
                     line(tr(R.string.notif_alarm), alarm) { alarm = it; ctx.alarmOn = it }
                     line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
                     line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
-                    line(tr(R.string.notif_offline), offline) { offline = it; ctx.offlineOn = it }
                     if (!allowed) {
                         Spacer(Modifier.height(8.dp))
                         Text(tr(R.string.notif_blocked),

@@ -1,0 +1,1 @@
+Rimossa la notifica «stufa non raggiungibile»: in background Android spesso toglie Internet alle app per risparmiare batteria, causando falsi allarmi. L'app e il widget mostrano comunque «offline» quando la stufa non risponde.

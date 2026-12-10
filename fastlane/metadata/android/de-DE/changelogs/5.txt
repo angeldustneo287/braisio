@@ -1,0 +1,1 @@
+Benachrichtigung „Ofen nicht erreichbar“ entfernt: Im Hintergrund trennt Android Apps oft vom Internet, um Akku zu sparen, was zu Fehlalarmen führte. App und Widget zeigen weiterhin „offline“, wenn der Ofen nicht antwortet.

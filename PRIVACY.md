@@ -28,7 +28,7 @@ envoyé automatiquement : tu choisis de le partager (par exemple dans un ticket 
 ## Permissions
 
 - Internet : joindre le serveur du fabricant.
-- Notifications : alertes (alarme, granulés, entretien, poêle injoignable).
+- Notifications : alertes (alarme, granulés, entretien).
 - Alarmes exactes et démarrage du téléphone : minuteur et mode absent à l'heure prévue.
 
 ## Contact

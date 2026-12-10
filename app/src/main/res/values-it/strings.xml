@@ -63,7 +63,6 @@
     <string name="notif_alarm">Allarme della stufa</string>
     <string name="notif_pellets">Pellet in esaurimento / serbatoio stimato</string>
     <string name="notif_service">Manutenzione vicina</string>
-    <string name="notif_offline">Stufa non raggiungibile (1 h)</string>
     <string name="notif_blocked">Le notifiche sono bloccate per questa app: consentile nelle impostazioni di Android.</string>
     <string name="open_settings">Apri impostazioni</string>
     <string name="notif_test_btn">Invia una notifica di prova</string>
@@ -211,7 +210,7 @@
     <string name="quit">Esci</string>
     <string name="share_report">Condividi il report</string>
     <string name="channel_name">Avvisi della stufa</string>
-    <string name="channel_desc">Allarmi, pellet in esaurimento, stufa non raggiungibile</string>
+    <string name="channel_desc">Allarmi, pellet in esaurimento, manutenzione</string>
     <string name="timer">Timer</string>
     <string name="timer_running">Timer della stufa…</string>
     <string name="test_title">Notifiche attive</string>
@@ -228,8 +227,6 @@
     <string name="service_t">Manutenzione della stufa</string>
     <string name="service_due">La soglia di manutenzione è stata raggiunta (%1$s h / %2$s h): chiama il tecnico per la pulizia e la revisione.</string>
     <string name="service_soon">Mancano solo %1$s h alla manutenzione (%2$s h / %3$s h): ricordati di prenotare il tecnico.</string>
-    <string name="offline_t">Stufa non raggiungibile</string>
-    <string name="offline">Impossibile raggiungere la stufa da più di un\'ora (interruzione di corrente, Wi-Fi o server del produttore).</string>
     <string name="st_off">Spenta</string>
     <string name="st_check">Controllo</string>
     <string name="st_igniting">Accensione in corso</string>

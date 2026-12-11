@@ -129,7 +129,9 @@ object Vacation {
 
     /** Lance le retour en arrière-plan (alarme, ou surveillance si l'alarme a été manquée). */
     fun enqueueRestore(ctx: Context) {
+        // Tâche « urgente » : Android la lance tout de suite, même en économie de batterie / Doze.
         val req = OneTimeWorkRequestBuilder<VacationWorker>()
+            .setExpedited(androidx.work.OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setBackoffCriteria(BackoffPolicy.LINEAR, 5, TimeUnit.MINUTES)
             .build()
@@ -144,6 +146,8 @@ class VacationReceiver : BroadcastReceiver() {
 }
 
 class VacationWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun getForegroundInfo() = Alerts.workingInfo(applicationContext)
+
     override suspend fun doWork(): Result {
         val ctx = applicationContext
         val st = Vacation.current(ctx) ?: return Result.success()

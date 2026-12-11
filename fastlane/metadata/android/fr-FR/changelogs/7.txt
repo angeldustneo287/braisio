@@ -1,0 +1,1 @@
+Mode absent : le retour est maintenant une tâche urgente, qu'Android lance à l'heure même en économie de batterie. Si Braisio est limitée par l'optimisation de batterie, l'écran du mode absent affiche un avertissement et un bouton « Autoriser en arrière-plan ».

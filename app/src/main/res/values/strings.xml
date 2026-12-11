@@ -183,6 +183,8 @@
     <string name="vac_pick_later">Pick a later return time.</string>
     <string name="vac_activate">Turn on away mode</string>
     <string name="vac_note">Your phone will restore everything, so it needs Internet access at that moment (otherwise it retries, and you can always tap “I\'m back”).</string>
+    <string name="vac_battery">In battery saver mode, Android may delay the return. To be safe, let Braisio run in the background without restriction.</string>
+    <string name="battery_allow">Allow in background</string>
     <string name="vac_return_label">Return %1$s</string>
     <string name="vac_restore_label">restart %1$s</string>
     <string name="im_back">I\'m back</string>

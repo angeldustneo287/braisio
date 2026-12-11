@@ -1,0 +1,1 @@
+Modo ausencia: la vuelta es ahora una tarea urgente, que Android inicia a tiempo incluso con el ahorro de batería. Si Braisio está limitada por la optimización de batería, la pantalla muestra un aviso y un botón «Permitir en segundo plano».

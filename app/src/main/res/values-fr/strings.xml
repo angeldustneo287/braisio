@@ -182,6 +182,8 @@
     <string name="vac_pick_later">Choisis un retour plus tard.</string>
     <string name="vac_activate">Activer le mode absent</string>
     <string name="vac_note">C\'est ton téléphone qui remettra tout en route : il lui faut Internet à ce moment-là (sinon il réessaie, et tu peux toujours toucher « Je suis rentré »).</string>
+    <string name="vac_battery">En économie de batterie, Android peut retarder le retour. Pour plus de sûreté, autorise Braisio à fonctionner en arrière-plan sans restriction.</string>
+    <string name="battery_allow">Autoriser en arrière-plan</string>
     <string name="vac_return_label">Retour %1$s</string>
     <string name="vac_restore_label">remise en route %1$s</string>
     <string name="im_back">Je suis rentré</string>

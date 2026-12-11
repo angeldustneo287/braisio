@@ -1,0 +1,1 @@
+Modo ausência: o regresso é agora uma tarefa urgente, que o Android inicia a horas mesmo na poupança de bateria. Se o Braisio estiver limitado pela otimização da bateria, o ecrã mostra um aviso e o botão «Permitir em segundo plano».

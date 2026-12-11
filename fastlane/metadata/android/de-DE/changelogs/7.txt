@@ -1,0 +1,1 @@
+Abwesenheitsmodus: Die Rückkehr läuft jetzt als dringende Aufgabe, die Android auch im Energiesparmodus pünktlich startet. Ist Braisio durch die Akku-Optimierung eingeschränkt, zeigt der Bildschirm einen Hinweis und die Schaltfläche „Im Hintergrund erlauben“.

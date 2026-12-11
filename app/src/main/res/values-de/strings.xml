@@ -182,6 +182,8 @@
     <string name="vac_pick_later">Wähle eine spätere Rückkehr.</string>
     <string name="vac_activate">Abwesenheit aktivieren</string>
     <string name="vac_note">Dein Handy stellt alles wieder her und braucht dann Internet (sonst versucht es erneut, und du kannst jederzeit „Ich bin zurück“ tippen).</string>
+    <string name="vac_battery">Im Energiesparmodus kann Android die Rückkehr verzögern. Zur Sicherheit erlaube Braisio, im Hintergrund ohne Einschränkung zu laufen.</string>
+    <string name="battery_allow">Im Hintergrund erlauben</string>
     <string name="vac_return_label">Rückkehr %1$s</string>
     <string name="vac_restore_label">Neustart %1$s</string>
     <string name="im_back">Ich bin zurück</string>

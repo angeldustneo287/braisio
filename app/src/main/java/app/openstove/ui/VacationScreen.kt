@@ -145,8 +145,9 @@ fun VacationScreen(vm: StoveVM, onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().height(48.dp),
             ) { Text(tr(R.string.vac_activate), fontSize = 16.sp) }
             Text(tr(R.string.vac_note),
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 20.dp))
+                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            BatteryHint()
+            Spacer(Modifier.height(20.dp))
         }
     }
 }
@@ -187,4 +188,29 @@ fun VacationBanner(state: Vacation.State, busy: Boolean, onBack: () -> Unit) {
             androidx.compose.material3.TextButton(onClick = onBack, enabled = !busy) { Text(tr(R.string.im_back)) }
         }
     }
+}
+
+/**
+ * Le retour du mode absent est lancé par le téléphone : en économie de batterie, Android peut le
+ * retarder. Propose de retirer la restriction de batterie (bouton masqué si c'est déjà fait).
+ */
+@Composable
+internal fun BatteryHint() {
+    val ctx = LocalContext.current
+    val pm = ctx.getSystemService(android.os.PowerManager::class.java)
+    var free by remember { mutableStateOf(pm.isIgnoringBatteryOptimizations(ctx.packageName)) }
+    // Relu au retour des réglages d'Android
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        free = pm.isIgnoringBatteryOptimizations(ctx.packageName)
+        onPauseOrDispose { }
+    }
+    if (free) return
+    Spacer(Modifier.height(8.dp))
+    Text(tr(R.string.vac_battery), fontSize = 11.sp, color = Ember)
+    androidx.compose.material3.TextButton(onClick = {
+        val pkg = android.net.Uri.parse("package:" + ctx.packageName)
+        val ask = android.content.Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
+        val details = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)
+        runCatching { ctx.startActivity(ask) }.onFailure { runCatching { ctx.startActivity(details) } }
+    }) { Text(tr(R.string.battery_allow), color = FlameSky) }
 }

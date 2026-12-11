@@ -182,6 +182,8 @@
     <string name="vac_pick_later">Elige una vuelta más tarde.</string>
     <string name="vac_activate">Activar el modo ausente</string>
     <string name="vac_note">Será tu teléfono quien lo restablezca todo: necesitará Internet en ese momento (si no, lo reintenta, y siempre puedes tocar «Ya he vuelto»).</string>
+    <string name="vac_battery">Con el ahorro de batería, Android puede retrasar la vuelta. Para más seguridad, permite que Braisio funcione en segundo plano sin restricciones.</string>
+    <string name="battery_allow">Permitir en segundo plano</string>
     <string name="vac_return_label">Vuelta %1$s</string>
     <string name="vac_restore_label">reactivación %1$s</string>
     <string name="im_back">Ya he vuelto</string>

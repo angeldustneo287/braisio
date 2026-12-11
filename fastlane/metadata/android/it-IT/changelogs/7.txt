@@ -1,0 +1,1 @@
+Modalità assenza: il rientro ora è un'attività urgente, che Android avvia in orario anche con il risparmio energetico. Se Braisio è limitata dall'ottimizzazione della batteria, la schermata mostra un avviso e un pulsante «Consenti in background».

@@ -1,0 +1,1 @@
+Away mode: the return now runs as an urgent task, so Android starts it on time even in battery saver mode. If Braisio is restricted by battery optimization, the away screen shows a warning and an “Allow in background” button.

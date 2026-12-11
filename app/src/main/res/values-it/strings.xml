@@ -182,6 +182,8 @@
     <string name="vac_pick_later">Scegli un rientro più tardi.</string>
     <string name="vac_activate">Attiva la modalità assenza</string>
     <string name="vac_note">Sarà il telefono a ripristinare tutto: in quel momento serve Internet (altrimenti riprova, e puoi sempre toccare «Sono tornato»).</string>
+    <string name="vac_battery">Con il risparmio energetico, Android può ritardare il rientro. Per sicurezza, consenti a Braisio di funzionare in background senza restrizioni.</string>
+    <string name="battery_allow">Consenti in background</string>
     <string name="vac_return_label">Rientro %1$s</string>
     <string name="vac_restore_label">riattivazione %1$s</string>
     <string name="im_back">Sono tornato</string>

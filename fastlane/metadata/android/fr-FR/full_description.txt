@@ -1,4 +1,4 @@
-OpenStove est une application libre et gratuite pour piloter un poêle à granulés connecté, en remplacement de l'appli officielle. Elle fonctionne avec les poêles Piazzetta du service MyPiazzetta (plateforme Agua IOT de Micronova) : connecte-toi avec ton compte MyPiazzetta habituel.
+Braisio est une application libre et gratuite pour piloter un poêle à granulés connecté, en remplacement de l'appli officielle. Elle fonctionne avec les poêles Piazzetta du service MyPiazzetta (plateforme Agua IOT de Micronova) : connecte-toi avec ton compte MyPiazzetta habituel.
 
 <b>Fonctions</b>
 <ul>

@@ -28,6 +28,8 @@ class StoveVM : ViewModel() {
     var error by mutableStateOf<String?>(null); private set
     var needLogin by mutableStateOf(false); private set
     var lastUpdate by mutableStateOf(0L); private set
+    /** Dernière lecture échouée : affiché « Hors ligne » en haut de l'écran (pas de bandeau, pas de notification). */
+    var offline by mutableStateOf(false); private set
 
 
     /** Mode absent en cours (relu à chaque actualisation : il peut se terminer en arrière-plan). */
@@ -238,16 +240,22 @@ class StoveVM : ViewModel() {
             "" -> loading = true
             else -> sending = label
         }
+        // Une simple lecture qui échoue alors que l'écran a déjà des données : l'indicateur
+        // « Hors ligne » suffit. Le bandeau reste pour les commandes et le premier chargement.
+        val quiet = (label == null || label == "") && stove != null
         try {
             block()
             error = null
+            offline = false
         } catch (e: BridgeException) {
             if (e.auth) needLogin = true
-            error = e.message
+            if (!e.auth && (label == null || label == "")) offline = true
+            if (e.auth || !quiet) error = e.message
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            error = tr(R.string.no_connection)
+            offline = true
+            if (!quiet) error = tr(R.string.no_connection)
         } finally {
             loading = false; sending = null
         }

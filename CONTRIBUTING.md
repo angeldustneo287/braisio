@@ -2,7 +2,7 @@
 
 ## Poêle Piazzetta (ou autre poêle du service MyPiazzetta)
 
-1. Installe OpenStove et connecte-toi avec ton compte MyPiazzetta.
+1. Installe Braisio et connecte-toi avec ton compte MyPiazzetta.
 2. Vérifie le tableau de bord : température, consigne, puissance, état. Note ce qui est faux ou absent.
 3. Menu ⋮ → **Rapport technique (nouveau modèle)** → partage-le (le texte est anonyme : voir PRIVACY.md).
 4. Ouvre un ticket avec le rapport, le **modèle exact** du poêle et, si tu les connais, la consommation
@@ -49,8 +49,8 @@ Prérequis : JDK 17 ou plus, SDK Android (API 35).
 Pour signer la version publiée, créer `keystore.properties` à la racine (jamais commité) :
 
 ```properties
-storeFile=/chemin/vers/openstove.jks
+storeFile=/chemin/vers/braisio.jks
 storePassword=...
-keyAlias=openstove
+keyAlias=braisio
 keyPassword=...
 ```

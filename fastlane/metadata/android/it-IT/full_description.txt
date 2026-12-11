@@ -1,4 +1,4 @@
-OpenStove è un'app libera e gratuita per gestire le stufe a pellet connesse, in alternativa all'app ufficiale. Funziona con le stufe Piazzetta del servizio MyPiazzetta (piattaforma Agua IOT di Micronova): accedi con il tuo account MyPiazzetta.
+Braisio è un'app libera e gratuita per gestire le stufe a pellet connesse, in alternativa all'app ufficiale. Funziona con le stufe Piazzetta del servizio MyPiazzetta (piattaforma Agua IOT di Micronova): accedi con il tuo account MyPiazzetta.
 
 <b>Funzioni</b>
 <ul>

@@ -202,7 +202,7 @@
     <string name="email">E-mail</string>
     <string name="password">Password</string>
     <string name="login">Accedi</string>
-    <string name="disclaimer">OpenStove è un\'app libera e non ufficiale. Non è sviluppata, approvata né supportata da Piazzetta, Micronova o altri produttori; i marchi citati appartengono ai rispettivi proprietari e indicano solo la compatibilità.\n\nUsa lo stesso servizio online dell\'app ufficiale. Il produttore può modificarlo o bloccarne l\'accesso in qualsiasi momento.\n\nLe tue credenziali e il tuo storico restano su questo telefono: vengono inviati solo al server del produttore, come con l\'app ufficiale. OpenStove non raccoglie alcun dato.\n\nFornita senza alcuna garanzia (licenza GPL-3.0). Rispetta sempre il manuale della stufa: non riaccendere mai con il braciere pieno o caldo, e fai eseguire la manutenzione.</string>
+    <string name="disclaimer">Braisio è un\'app libera e non ufficiale. Non è sviluppata, approvata né supportata da Piazzetta, Micronova o altri produttori; i marchi citati appartengono ai rispettivi proprietari e indicano solo la compatibilità.\n\nUsa lo stesso servizio online dell\'app ufficiale. Il produttore può modificarlo o bloccarne l\'accesso in qualsiasi momento.\n\nLe tue credenziali e il tuo storico restano su questo telefono: vengono inviati solo al server del produttore, come con l\'app ufficiale. Braisio non raccoglie alcun dato.\n\nFornita senza alcuna garanzia (licenza GPL-3.0). Rispetta sempre il manuale della stufa: non riaccendere mai con il braciere pieno o caldo, e fai eseguire la manutenzione.</string>
     <string name="source_help">Codice sorgente, aiuto e nuovi modelli:</string>
     <string name="source_code">Codice sorgente</string>
     <string name="before_start">Prima di iniziare</string>
@@ -269,6 +269,7 @@
     <string name="until">%1$s fino alle %2$s</string>
     <string name="open_to_login">Apri l\'app per accedere</string>
     <string name="offline_short">Offline</string>
+    <string name="status_online">Online</string>
     <string name="send_failed">Invio non riuscito</string>
     <string name="timer_on_at">Accensione prevista alle %1$s</string>
     <string name="timer_off_at">Spegnimento previsto alle %1$s</string>
@@ -280,7 +281,7 @@
     <string name="widget_desc">Temperatura, stato e impostazione della stufa</string>
     <string name="login_no_account">Non hai ancora un account? Guida all\'installazione</string>
     <string name="guide_title">Configurare la stufa</string>
-    <string name="guide_intro">OpenStove usa l\'account dell\'app ufficiale MyPiazzetta. La creazione dell\'account e l\'aggiunta della stufa si fanno una sola volta, in MyPiazzetta. Dopo puoi fare tutto da OpenStove.</string>
+    <string name="guide_intro">Braisio usa l\'account dell\'app ufficiale MyPiazzetta. La creazione dell\'account e l\'aggiunta della stufa si fanno una sola volta, in MyPiazzetta. Dopo puoi fare tutto da Braisio.</string>
     <string name="guide_before">Prima di iniziare</string>
     <string name="guide_b1">Mettiti vicino alla stufa, collegata e alimentata (LED POWER del modulo acceso). Nessun pulsante da premere.</string>
     <string name="guide_b2">Attiva Bluetooth e localizzazione sul telefono e accetta i permessi richiesti da MyPiazzetta (dispositivi nelle vicinanze, posizione): Android ne ha bisogno per trovare la stufa.</string>

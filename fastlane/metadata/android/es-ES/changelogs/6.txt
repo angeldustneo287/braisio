@@ -1,0 +1,1 @@
+OpenStove ahora se llama Braisio. Estado de la conexión arriba de la pantalla: «● En línea · actualizado ahora» o «○ Sin conexión · actualizado hace 12 min», en lugar del aviso rojo.

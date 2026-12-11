@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpenStove"
+rootProject.name = "Braisio"
 include(":app")

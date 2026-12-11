@@ -19,7 +19,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-const val SOURCE_URL = "https://github.com/angeldustneo287/openstove"
+const val SOURCE_URL = "https://github.com/angeldustneo287/braisio"
 
 /** Texte affiché au premier lancement et dans « À propos ». */
 val DISCLAIMER: String get() = tr(R.string.disclaimer)
@@ -31,7 +31,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
     val version = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("OpenStove ${version.orEmpty()}") },
+        title = { Text("Braisio ${version.orEmpty()}") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(DISCLAIMER, fontSize = 14.sp)

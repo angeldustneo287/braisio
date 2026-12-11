@@ -1,0 +1,1 @@
+OpenStove is now called Braisio. Connection status shown at the top of the screen: “● Online · updated just now” or “○ Offline · updated 12 min ago”, instead of a red banner.

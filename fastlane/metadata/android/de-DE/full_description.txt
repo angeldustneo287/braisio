@@ -1,4 +1,4 @@
-OpenStove ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, als Alternative zur offiziellen App. Sie funktioniert mit Piazzetta-Öfen des Dienstes MyPiazzetta (Agua-IOT-Plattform von Micronova): Melde dich mit deinem bestehenden MyPiazzetta-Konto an.
+Braisio ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, als Alternative zur offiziellen App. Sie funktioniert mit Piazzetta-Öfen des Dienstes MyPiazzetta (Agua-IOT-Plattform von Micronova): Melde dich mit deinem bestehenden MyPiazzetta-Konto an.
 
 <b>Funktionen</b>
 <ul>

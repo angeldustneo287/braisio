@@ -18,7 +18,7 @@ object Report {
         val version = runCatching {
             ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
         }.getOrNull() ?: "?"
-        appendLine("OpenStove $version — technical report")
+        appendLine("Braisio $version — technical report")
         appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         appendLine("Stove model: (please fill in)")
         appendLine("Power level → measured consumption (kg/h), if known: (please fill in)")
@@ -40,7 +40,7 @@ object Report {
     fun share(ctx: Context, text: String) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "OpenStove — technical report")
+            putExtra(Intent.EXTRA_SUBJECT, "Braisio — technical report")
             putExtra(Intent.EXTRA_TEXT, text)
         }
         ctx.startActivity(Intent.createChooser(send, tr(R.string.share_report)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

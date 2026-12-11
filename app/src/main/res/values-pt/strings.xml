@@ -202,7 +202,7 @@
     <string name="email">E-mail</string>
     <string name="password">Palavra-passe</string>
     <string name="login">Iniciar sessão</string>
-    <string name="disclaimer">OpenStove é uma app livre e não oficial. Não é desenvolvida, aprovada nem apoiada pela Piazzetta, Micronova ou outro fabricante; as marcas citadas pertencem aos seus proprietários e servem apenas para indicar compatibilidade.\n\nUsa o mesmo serviço online que a app oficial. O fabricante pode alterá-lo ou bloquear o acesso a qualquer momento.\n\nAs suas credenciais e o seu histórico ficam neste telemóvel: só são enviados para o servidor do fabricante, como na app oficial. O OpenStove não recolhe nenhum dado.\n\nFornecida sem qualquer garantia (licença GPL-3.0). Respeite sempre o manual da salamandra: nunca volte a ligar com o cadinho cheio ou quente, e faça a manutenção do aparelho.</string>
+    <string name="disclaimer">Braisio é uma app livre e não oficial. Não é desenvolvida, aprovada nem apoiada pela Piazzetta, Micronova ou outro fabricante; as marcas citadas pertencem aos seus proprietários e servem apenas para indicar compatibilidade.\n\nUsa o mesmo serviço online que a app oficial. O fabricante pode alterá-lo ou bloquear o acesso a qualquer momento.\n\nAs suas credenciais e o seu histórico ficam neste telemóvel: só são enviados para o servidor do fabricante, como na app oficial. O Braisio não recolhe nenhum dado.\n\nFornecida sem qualquer garantia (licença GPL-3.0). Respeite sempre o manual da salamandra: nunca volte a ligar com o cadinho cheio ou quente, e faça a manutenção do aparelho.</string>
     <string name="source_help">Código-fonte, ajuda e novos modelos:</string>
     <string name="source_code">Código-fonte</string>
     <string name="before_start">Antes de começar</string>
@@ -269,6 +269,7 @@
     <string name="until">%1$s até às %2$s</string>
     <string name="open_to_login">Abra a app para iniciar sessão</string>
     <string name="offline_short">Offline</string>
+    <string name="status_online">Online</string>
     <string name="send_failed">Falha no envio</string>
     <string name="timer_on_at">Ligar previsto às %1$s</string>
     <string name="timer_off_at">Desligar previsto às %1$s</string>
@@ -280,7 +281,7 @@
     <string name="widget_desc">Temperatura, estado e alvo da salamandra</string>
     <string name="login_no_account">Ainda não tem conta? Guia de instalação</string>
     <string name="guide_title">Configurar a salamandra</string>
-    <string name="guide_intro">O OpenStove usa a conta da app oficial MyPiazzetta. A criação da conta e a adição da salamandra fazem-se uma única vez, na MyPiazzetta. Depois, pode fazer tudo no OpenStove.</string>
+    <string name="guide_intro">O Braisio usa a conta da app oficial MyPiazzetta. A criação da conta e a adição da salamandra fazem-se uma única vez, na MyPiazzetta. Depois, pode fazer tudo no Braisio.</string>
     <string name="guide_before">Antes de começar</string>
     <string name="guide_b1">Fique ao lado da salamandra, ligada à corrente (LED POWER do módulo aceso). Não é preciso carregar em nenhum botão.</string>
     <string name="guide_b2">Ative o Bluetooth e a localização do telemóvel e aceite as permissões que a MyPiazzetta pede (dispositivos próximos, localização): o Android precisa delas para encontrar a salamandra.</string>

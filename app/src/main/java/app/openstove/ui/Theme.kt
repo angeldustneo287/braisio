@@ -14,7 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Palette OpenStove : accents bleus, en sombre (fond noir) ou en clair (fond blanc).
+ * Palette Braisio : accents bleus, en sombre (fond noir) ou en clair (fond blanc).
  * Les couleurs qui changent avec le thème se lisent via [LocalPalette] (getters @Composable) ;
  * dans un Canvas, les lire avant le bloc de dessin.
  */

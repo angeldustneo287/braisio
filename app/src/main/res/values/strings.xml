@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">OpenStove</string>
+    <string name="app_name" translatable="false">Braisio</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="stove">Stove</string>
@@ -203,7 +203,7 @@
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="login">Log in</string>
-    <string name="disclaimer">OpenStove is a free and unofficial app. It is not developed, endorsed or supported by Piazzetta, Micronova or any other manufacturer; the brands mentioned belong to their owners and only indicate compatibility.\n\nIt uses the same online service as the official app. The manufacturer may change it or block access at any time.\n\nYour credentials and history stay on this phone: they are only sent to the manufacturer\'s server, as with the official app. OpenStove collects no data.\n\nProvided without any warranty (GPL-3.0 license). Always follow your stove\'s manual: never relight a full or hot burn pot, and have the appliance serviced.</string>
+    <string name="disclaimer">Braisio is a free and unofficial app. It is not developed, endorsed or supported by Piazzetta, Micronova or any other manufacturer; the brands mentioned belong to their owners and only indicate compatibility.\n\nIt uses the same online service as the official app. The manufacturer may change it or block access at any time.\n\nYour credentials and history stay on this phone: they are only sent to the manufacturer\'s server, as with the official app. Braisio collects no data.\n\nProvided without any warranty (GPL-3.0 license). Always follow your stove\'s manual: never relight a full or hot burn pot, and have the appliance serviced.</string>
     <string name="source_help">Source code, help and new models:</string>
     <string name="source_code">Source code</string>
     <string name="before_start">Before you start</string>
@@ -270,6 +270,7 @@
     <string name="until">%1$s until %2$s</string>
     <string name="open_to_login">Open the app to log in</string>
     <string name="offline_short">Offline</string>
+    <string name="status_online">Online</string>
     <string name="send_failed">Sending failed</string>
     <string name="timer_on_at">Turning on at %1$s</string>
     <string name="timer_off_at">Turning off at %1$s</string>
@@ -281,7 +282,7 @@
     <string name="widget_desc">Stove temperature, status and target</string>
     <string name="login_no_account">No account yet? Setup guide</string>
     <string name="guide_title">Setting up your stove</string>
-    <string name="guide_intro">OpenStove uses the account of the official MyPiazzetta app. Creating the account and adding the stove is done only once, in MyPiazzetta. After that, you can do everything from OpenStove.</string>
+    <string name="guide_intro">Braisio uses the account of the official MyPiazzetta app. Creating the account and adding the stove is done only once, in MyPiazzetta. After that, you can do everything from Braisio.</string>
     <string name="guide_before">Before you start</string>
     <string name="guide_b1">Stand next to the stove, plugged in and powered (POWER light on the module is on). No button to press.</string>
     <string name="guide_b2">Turn on Bluetooth and location on the phone, and accept the permissions MyPiazzetta asks for (nearby devices, location): Android needs them to find the stove.</string>

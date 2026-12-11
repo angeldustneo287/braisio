@@ -126,7 +126,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
             Column(Modifier.weight(1f)) {
                 Text(vm.device?.name ?: tr(R.string.stove), fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     color = FlameSky)
-                UpdatedAgo(vm.lastUpdate)
+                UpdatedAgo(vm.lastUpdate, vm.offline)
             }
             IconButton(onClick = { vm.refresh() }) {
                 Icon(Icons.Default.Refresh, tr(R.string.refresh), tint = FlameSky)
@@ -275,17 +275,32 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
 }
 
 @Composable
-private fun UpdatedAgo(at: Long) {
+private fun UpdatedAgo(at: Long, offline: Boolean) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(at) { while (true) { now = System.currentTimeMillis(); delay(10_000) } }
-    if (at == 0L) return
+    if (at == 0L && !offline) return
     val s = (now - at) / 1000
-    val txt = when {
+    val ago = when {
+        at == 0L -> null
         s < 15 -> tr(R.string.updated_now)
         s < 60 -> tr(R.string.updated_s, s)
         else -> tr(R.string.updated_min, s / 60)
     }
-    Text(txt, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // « ● En ligne · mis à jour à l'instant » / « ○ Hors ligne · mis à jour il y a 12 min »
+    val dot = if (offline) Ember else Ok
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).clip(CircleShape)
+            .then(if (offline) Modifier.border(1.5.dp, dot, CircleShape) else Modifier.background(dot)))
+        Spacer(Modifier.width(6.dp))
+        Text(
+            buildString {
+                append(if (offline) tr(R.string.offline_short) else tr(R.string.status_online))
+                if (ago != null) append(" · ").append(ago.replaceFirstChar { it.lowercase() })
+            },
+            fontSize = 12.sp,
+            color = if (offline) Ember else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 @Composable

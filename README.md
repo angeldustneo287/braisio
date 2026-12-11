@@ -1,17 +1,19 @@
-# OpenStove
+# Braisio
 
 Application Android libre pour piloter un poêle à granulés connecté, en remplacement de l'appli officielle.
 *Free Android app to control connected pellet stoves — see [English](#english) below.*
 
-> **Projet non officiel.** OpenStove n'est ni développé, ni approuvé, ni soutenu par Piazzetta, Micronova
+*Anciennement « OpenStove » (jusqu'à la version 0.2.1) — formerly OpenStove.*
+
+> **Projet non officiel.** Braisio n'est ni développé, ni approuvé, ni soutenu par Piazzetta, Micronova
 > ou un autre fabricant. Les marques citées appartiennent à leurs propriétaires et indiquent seulement la
 > compatibilité. Le fabricant peut modifier ou bloquer son service à tout moment.
 
 ## Installer
 
 1. Sur ton téléphone Android (8.0 ou plus récent), ouvre la page
-   **[Releases](https://github.com/angeldustneo287/openstove/releases/latest)** et télécharge
-   `OpenStove-x.y.z.apk` (dans « Assets »).
+   **[Releases](https://github.com/angeldustneo287/braisio/releases/latest)** et télécharge
+   `Braisio-x.y.z.apk` (dans « Assets »).
 2. Ouvre le fichier téléchargé. Android demande d'autoriser l'installation depuis ton navigateur
    (ou ton gestionnaire de fichiers) : accepte, puis touche **Installer**.
 3. Connecte-toi avec ton compte **MyPiazzetta**. Pas encore de compte ? Voir [Premier démarrage](#premier-démarrage--compte-et-poêle).
@@ -41,7 +43,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 
 ## Premier démarrage : compte et poêle
 
-OpenStove utilise le compte de l'appli officielle **MyPiazzetta**. Créer le compte et ajouter le poêle se fait
+Braisio utilise le compte de l'appli officielle **MyPiazzetta**. Créer le compte et ajouter le poêle se fait
 **une seule fois**, dans MyPiazzetta (le fabricant l'explique mal, d'où ce guide, aussi disponible dans l'appli :
 « Pas encore de compte ? » sur l'écran de connexion).
 
@@ -62,7 +64,7 @@ OpenStove utilise le compte de l'appli officielle **MyPiazzetta**. Créer le com
 5. Reviens dans MyPiazzetta, choisis le Wi-Fi de ta maison, tape son mot de passe et appuie sur « Connect ».
    Patiente quelques minutes : c'est réussi quand les voyants BLE, WI-FI et SERVER du module restent allumés sans clignoter.
 6. Si tu es passé par le réseau `T009_`, reconnecte le téléphone à ton Wi-Fi habituel. Quand le poêle apparaît dans
-   MyPiazzetta, connecte-toi à OpenStove avec le même e-mail et mot de passe.
+   MyPiazzetta, connecte-toi à Braisio avec le même e-mail et mot de passe.
 
 **Bon à savoir**
 - « Navel » est le nom du module Wi-Fi/Bluetooth du poêle (fabriqué par Micronova), pas un mode. Son Bluetooth et son
@@ -80,12 +82,12 @@ Sources : [manuel MyPiazzetta](https://www.hwam.dk/pub/media/hwam/manuals/Piazze
 ## Langues
 
 Français, English, Italiano, Español, Deutsch, Português. L'appli suit la langue du téléphone ; sur Android 13+,
-on peut aussi la choisir pour OpenStove seule (Paramètres → Applications → OpenStove → Langue).
+on peut aussi la choisir pour Braisio seule (Paramètres → Applications → Braisio → Langue).
 Traductions à relire ou nouvelles langues : voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Vie privée
 
-OpenStove ne collecte **aucune** donnée. Identifiants, historique et réglages restent sur le téléphone ; l'appli
+Braisio ne collecte **aucune** donnée. Identifiants, historique et réglages restent sur le téléphone ; l'appli
 ne parle qu'au serveur du fabricant, comme l'appli officielle. Détails : [PRIVACY.md](PRIVACY.md).
 
 ## Licence
@@ -96,14 +98,14 @@ ne parle qu'au serveur du fabricant, comme l'appli officielle. Détails : [PRIVA
 
 ## English
 
-OpenStove is a free, unofficial Android app for connected pellet stoves. It currently supports Piazzetta stoves
+Braisio is a free, unofficial Android app for connected pellet stoves. It currently supports Piazzetta stoves
 through the MyPiazzetta cloud (Agua IOT by Micronova). It reads each stove's register map from the cloud, so other
 models from the same platform should work; please send a technical report (app menu → *Technical report*) in a
 GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. Available in
 English, French, Italian, Spanish, German and Portuguese; corrections and new languages are welcome.
 
 **Install:** on your Android phone (8.0+), open the
-[latest release](https://github.com/angeldustneo287/openstove/releases/latest), download `OpenStove-x.y.z.apk`
+[latest release](https://github.com/angeldustneo287/braisio/releases/latest), download `Braisio-x.y.z.apk`
 from *Assets*, open it and allow installation from your browser, then log in with your MyPiazzetta account.
 Updates install the same way and keep your settings. Building from source: see [CONTRIBUTING.md](CONTRIBUTING.md#compiler).
 
@@ -111,5 +113,5 @@ Updates install the same way and keep your settings. Building from source: see [
 enter the 6-digit code from the email, add the stove (serial number or QR code), connect the phone to the stove's module (name starting with T009_),
 either over Bluetooth in the phone's Bluetooth settings or to the module's T009_ Wi-Fi network (allow nearby devices
 and location), then pick your home Wi-Fi in the app (BLE, WI-FI and SERVER lights steady = done; try 2.4 GHz if your
-router has two networks; WPS also works). Then log in to OpenStove with the same credentials. The app
+router has two networks; WPS also works). Then log in to Braisio with the same credentials. The app
 shows this guide too ("No account yet?" on the login screen). Licensed under GPL-3.0, without any warranty.

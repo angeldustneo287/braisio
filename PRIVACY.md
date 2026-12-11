@@ -1,9 +1,9 @@
-# Politique de confidentialité — OpenStove
+# Politique de confidentialité — Braisio
 
 *Dernière mise à jour : décembre 2026*
 
-OpenStove ne collecte, ne stocke sur un serveur, ne vend et ne partage **aucune donnée personnelle**.
-Il n'y a ni compte OpenStove, ni publicité, ni statistiques d'utilisation, ni traceur.
+Braisio ne collecte, ne stocke sur un serveur, ne vend et ne partage **aucune donnée personnelle**.
+Il n'y a ni compte Braisio, ni publicité, ni statistiques d'utilisation, ni traceur.
 
 ## Ce qui reste sur ton téléphone
 

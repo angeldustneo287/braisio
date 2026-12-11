@@ -1,4 +1,4 @@
-OpenStove es una app libre y gratuita para controlar estufas de pellets conectadas, como alternativa a la app oficial. Funciona con las estufas Piazzetta del servicio MyPiazzetta (plataforma Agua IOT de Micronova): inicia sesión con tu cuenta MyPiazzetta.
+Braisio es una app libre y gratuita para controlar estufas de pellets conectadas, como alternativa a la app oficial. Funciona con las estufas Piazzetta del servicio MyPiazzetta (plataforma Agua IOT de Micronova): inicia sesión con tu cuenta MyPiazzetta.
 
 <b>Funciones</b>
 <ul>

@@ -202,7 +202,7 @@
     <string name="email">E-Mail</string>
     <string name="password">Passwort</string>
     <string name="login">Anmelden</string>
-    <string name="disclaimer">OpenStove ist eine freie, inoffizielle App. Sie wird weder von Piazzetta, Micronova noch einem anderen Hersteller entwickelt, genehmigt oder unterstützt; die genannten Marken gehören ihren Inhabern und zeigen nur die Kompatibilität an.\n\nSie nutzt denselben Online-Dienst wie die offizielle App. Der Hersteller kann ihn jederzeit ändern oder den Zugang sperren.\n\nDeine Zugangsdaten und dein Verlauf bleiben auf diesem Handy: Sie werden nur an den Server des Herstellers gesendet, wie bei der offiziellen App. OpenStove sammelt keine Daten.\n\nOhne jede Gewährleistung (Lizenz GPL-3.0). Halte dich immer an die Anleitung deines Ofens: Niemals mit voller oder heißer Brennschale neu zünden, und lass das Gerät warten.</string>
+    <string name="disclaimer">Braisio ist eine freie, inoffizielle App. Sie wird weder von Piazzetta, Micronova noch einem anderen Hersteller entwickelt, genehmigt oder unterstützt; die genannten Marken gehören ihren Inhabern und zeigen nur die Kompatibilität an.\n\nSie nutzt denselben Online-Dienst wie die offizielle App. Der Hersteller kann ihn jederzeit ändern oder den Zugang sperren.\n\nDeine Zugangsdaten und dein Verlauf bleiben auf diesem Handy: Sie werden nur an den Server des Herstellers gesendet, wie bei der offiziellen App. Braisio sammelt keine Daten.\n\nOhne jede Gewährleistung (Lizenz GPL-3.0). Halte dich immer an die Anleitung deines Ofens: Niemals mit voller oder heißer Brennschale neu zünden, und lass das Gerät warten.</string>
     <string name="source_help">Quellcode, Hilfe und neue Modelle:</string>
     <string name="source_code">Quellcode</string>
     <string name="before_start">Bevor du beginnst</string>
@@ -269,6 +269,7 @@
     <string name="until">%1$s bis %2$s</string>
     <string name="open_to_login">Öffne die App zum Anmelden</string>
     <string name="offline_short">Offline</string>
+    <string name="status_online">Online</string>
     <string name="send_failed">Senden fehlgeschlagen</string>
     <string name="timer_on_at">Einschalten um %1$s</string>
     <string name="timer_off_at">Ausschalten um %1$s</string>
@@ -280,7 +281,7 @@
     <string name="widget_desc">Temperatur, Zustand und Sollwert des Ofens</string>
     <string name="login_no_account">Noch kein Konto? Einrichtungsanleitung</string>
     <string name="guide_title">Ofen einrichten</string>
-    <string name="guide_intro">OpenStove nutzt das Konto der offiziellen App MyPiazzetta. Konto anlegen und Ofen hinzufügen musst du nur einmal, in MyPiazzetta. Danach geht alles in OpenStove.</string>
+    <string name="guide_intro">Braisio nutzt das Konto der offiziellen App MyPiazzetta. Konto anlegen und Ofen hinzufügen musst du nur einmal, in MyPiazzetta. Danach geht alles in Braisio.</string>
     <string name="guide_before">Bevor du beginnst</string>
     <string name="guide_b1">Stell dich neben den Ofen, eingesteckt und mit Strom versorgt (LED POWER am Modul leuchtet). Du musst keine Taste drücken.</string>
     <string name="guide_b2">Schalte Bluetooth und Standort am Handy ein und erlaube, was MyPiazzetta anfragt (Geräte in der Nähe, Standort): Android braucht das, um den Ofen zu finden.</string>

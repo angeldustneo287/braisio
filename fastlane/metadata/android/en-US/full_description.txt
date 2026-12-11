@@ -1,4 +1,4 @@
-OpenStove is a free, open-source app to control connected pellet stoves, as an alternative to the official app. It works with Piazzetta stoves using the MyPiazzetta service (Agua IOT platform by Micronova): log in with your existing MyPiazzetta account.
+Braisio is a free, open-source app to control connected pellet stoves, as an alternative to the official app. It works with Piazzetta stoves using the MyPiazzetta service (Agua IOT platform by Micronova): log in with your existing MyPiazzetta account.
 
 <b>Features</b>
 <ul>

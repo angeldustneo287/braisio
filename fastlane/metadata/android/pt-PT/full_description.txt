@@ -1,4 +1,4 @@
-O OpenStove é uma app livre e gratuita para controlar salamandras a pellets ligadas, como alternativa à app oficial. Funciona com as salamandras Piazzetta do serviço MyPiazzetta (plataforma Agua IOT da Micronova): inicie sessão com a sua conta MyPiazzetta.
+O Braisio é uma app livre e gratuita para controlar salamandras a pellets ligadas, como alternativa à app oficial. Funciona com as salamandras Piazzetta do serviço MyPiazzetta (plataforma Agua IOT da Micronova): inicie sessão com a sua conta MyPiazzetta.
 
 <b>Funcionalidades</b>
 <ul>

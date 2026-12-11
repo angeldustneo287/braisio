@@ -202,7 +202,7 @@
     <string name="email">E-mail</string>
     <string name="password">Mot de passe</string>
     <string name="login">Se connecter</string>
-    <string name="disclaimer">OpenStove est une application libre et non officielle. Elle n\'est ni développée, ni approuvée, ni soutenue par Piazzetta, Micronova ou un autre fabricant ; les marques citées appartiennent à leurs propriétaires et servent seulement à indiquer la compatibilité.\n\nElle utilise le même service en ligne que l\'application officielle. Le fabricant peut le modifier ou en bloquer l\'accès à tout moment.\n\nTes identifiants et ton historique restent sur ce téléphone : ils ne sont envoyés qu\'au serveur du fabricant, comme avec l\'appli officielle. OpenStove ne collecte aucune donnée.\n\nFournie sans aucune garantie (licence GPL-3.0). Respecte toujours la notice de ton poêle : ne rallume jamais un brasier plein ou chaud, et fais entretenir l\'appareil.</string>
+    <string name="disclaimer">Braisio est une application libre et non officielle. Elle n\'est ni développée, ni approuvée, ni soutenue par Piazzetta, Micronova ou un autre fabricant ; les marques citées appartiennent à leurs propriétaires et servent seulement à indiquer la compatibilité.\n\nElle utilise le même service en ligne que l\'application officielle. Le fabricant peut le modifier ou en bloquer l\'accès à tout moment.\n\nTes identifiants et ton historique restent sur ce téléphone : ils ne sont envoyés qu\'au serveur du fabricant, comme avec l\'appli officielle. Braisio ne collecte aucune donnée.\n\nFournie sans aucune garantie (licence GPL-3.0). Respecte toujours la notice de ton poêle : ne rallume jamais un brasier plein ou chaud, et fais entretenir l\'appareil.</string>
     <string name="source_help">Code source, aide et nouveaux modèles :</string>
     <string name="source_code">Code source</string>
     <string name="before_start">Avant de commencer</string>
@@ -269,6 +269,7 @@
     <string name="until">%1$s jusqu\'à %2$s</string>
     <string name="open_to_login">Ouvre l\'appli pour te connecter</string>
     <string name="offline_short">Hors ligne</string>
+    <string name="status_online">En ligne</string>
     <string name="send_failed">Échec de l\'envoi</string>
     <string name="timer_on_at">Allumage prévu à %1$s</string>
     <string name="timer_off_at">Extinction prévue à %1$s</string>
@@ -280,7 +281,7 @@
     <string name="widget_desc">Température, état et consigne du poêle</string>
     <string name="login_no_account">Pas encore de compte ? Guide d\'installation</string>
     <string name="guide_title">Installer son poêle</string>
-    <string name="guide_intro">OpenStove utilise le compte de l\'appli officielle MyPiazzetta. La création du compte et l\'ajout du poêle se font une seule fois, dans MyPiazzetta. Ensuite, tu peux tout faire depuis OpenStove.</string>
+    <string name="guide_intro">Braisio utilise le compte de l\'appli officielle MyPiazzetta. La création du compte et l\'ajout du poêle se font une seule fois, dans MyPiazzetta. Ensuite, tu peux tout faire depuis Braisio.</string>
     <string name="guide_before">Avant de commencer</string>
     <string name="guide_b1">Mets-toi à côté du poêle, branché et sous tension (voyant POWER du module allumé). Pas besoin d\'appuyer sur un bouton.</string>
     <string name="guide_b2">Active le Bluetooth et la localisation du téléphone, et accepte les autorisations que MyPiazzetta demande (appareils à proximité, localisation) : Android en a besoin pour trouver le poêle.</string>

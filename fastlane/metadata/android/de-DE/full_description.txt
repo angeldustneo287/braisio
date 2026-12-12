@@ -2,7 +2,7 @@ Braisio ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, als
 
 <b>Funktionen</b>
 <ul>
-<li>Übersichtliches Dashboard: Raumtemperatur, Solltemperatur, Leistung, Gebläse, Abgas, Wartung</li>
+<li>Übersichtliches Dashboard: Raumtemperatur, Ziel, Leistung, Gebläse, Abgas, Wartung</li>
 <li>Ein / Aus, oder später ausschalten mit Timer</li>
 <li>Wochenprogramme mit Wochenübersicht</li>
 <li>Abwesenheitsmodus: Frostschutz während du weg bist, Heizung vor deiner Rückkehr wiederhergestellt</li>

@@ -41,9 +41,9 @@
     <string name="footer_hours">%1$s h de funcionamento · %2$s</string>
     <string name="footer_clock">relógio %1$s</string>
     <string name="room">Ambiente</string>
-    <string name="setpoint_short">alvo %1$s°</string>
-    <string name="setpoint_word">alvo</string>
-    <string name="setpoint">Temperatura desejada</string>
+    <string name="setpoint_short">objetivo %1$s°</string>
+    <string name="setpoint_word">objetivo</string>
+    <string name="setpoint">Objetivo</string>
     <string name="energy_title">Poupança de energia</string>
     <string name="energy_always">sempre ligada</string>
     <string name="energy_stop_short">desliga a %1$s°</string>
@@ -53,7 +53,7 @@
     <string name="energy_sum_both">Desliga-se a %1$s °C e volta a ligar a %2$s °C.</string>
     <string name="hide_help">Ocultar explicação</string>
     <string name="how_works">Como funciona?</string>
-    <string name="energy_help">Ao atingir a temperatura desejada, a salamandra baixa para a potência 1. Se a divisão continuar a aquecer até ao limiar «Desligar», desliga-se e espera. Quando a temperatura desce até ao limiar «Religar», volta a acender com a sua potência. Os fabricantes aconselham desativar o desligar (OFF) se a salamandra desligar e voltar a ligar com menos de 90 minutos de intervalo. A programação continua a controlar os horários.</string>
+    <string name="energy_help">Ao atingir o objetivo, a salamandra baixa para a potência 1. Se a divisão continuar a aquecer até ao limiar «Desligar», desliga-se e espera. Quando a temperatura desce até ao limiar «Religar», volta a acender com a sua potência. Os fabricantes aconselham desativar o desligar (OFF) se a salamandra desligar e voltar a ligar com menos de 90 minutos de intervalo. A programação continua a controlar os horários.</string>
     <string name="energy_off_label">Desligar</string>
     <string name="energy_on_label">Religar</string>
     <string name="energy_no_restart">Sem desligar automático, o religar não tem efeito.</string>
@@ -95,7 +95,7 @@
     <string name="clock_fixed">Relógio da salamandra corrigido</string>
     <string name="clock_set">Relógio da salamandra acertado</string>
     <string name="clock_was">(indicava %1$s)</string>
-    <string name="sending_setpoint">Temperatura %1$s °C</string>
+    <string name="sending_setpoint">Objetivo %1$s °C</string>
     <string name="saving_prog">A guardar %1$s</string>
     <string name="estop_off">Desligar automático desativado</string>
     <string name="estop_on">Desligar a +%1$s °C</string>
@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 d</string>
     <string name="hist_empty">Ainda não há leituras suficientes: o histórico preenche-se sozinho (a cada 15 min, mesmo com a app fechada).</string>
+    <string name="yesterday">Ontem</string>
+    <string name="prev_period">Anterior</string>
+    <string name="next_period">Seguinte</string>
+    <string name="hist_summary">Aquecimento %1$s · ~%2$s kg · divisão de %3$s a %4$s °C</string>
     <string name="estimates">Estimativas: %1$s kg/h (P1) a %2$s kg/h (P4), depósito %3$s kg (ajustáveis com ⚙). Leituras guardadas apenas neste telemóvel.</string>
     <string name="tank">Depósito</string>
     <string name="settings_btn">⚙ Definições</string>
@@ -119,6 +123,8 @@
     <string name="remaining">≈ %1$s kg restantes</string>
     <string name="hours_left">cerca de %1$s h de aquecimento na potência %2$s</string>
     <string name="bag_added">+1 saco adicionado</string>
+    <string name="last_full">Último enchimento: %1$s</string>
+    <string name="at_clock">às %1$s</string>
     <string name="full">Depósito cheio</string>
     <string name="consumption">Consumo</string>
     <string name="today_c">Hoje</string>
@@ -126,6 +132,7 @@
     <string name="last30">Últimos 30 dias</string>
     <string name="since">Registo iniciado a %1$s</string>
     <string name="legend_room">ambiente</string>
+    <string name="legend_pellets">depósito (kg)</string>
     <string name="legend_heating">salamandra a aquecer</string>
     <string name="settings_title">Pellets e salamandra</string>
     <string name="datasheet">Ficha técnica da salamandra (manual ou site do fabricante)</string>
@@ -173,10 +180,10 @@
     <string name="h_before">%1$s h antes</string>
     <string name="vac_now">Agora: %1$s.</string>
     <string name="vac_plans_suspended">%1$s programa(s) suspenso(s)</string>
-    <string name="vac_setpoint">temperatura %1$s °C</string>
+    <string name="vac_setpoint">objetivo %1$s °C</string>
     <string name="vac_off">salamandra desligada</string>
     <string name="vac_later_line">%1$s: %2$s.</string>
-    <string name="vac_setpoint_back">temperatura %1$s °C reposta</string>
+    <string name="vac_setpoint_back">objetivo %1$s °C reposto</string>
     <string name="vac_plans_back">programação reposta</string>
     <string name="vac_relit">salamandra ligada</string>
     <string name="vac_pick_later">Escolha um regresso mais tarde.</string>
@@ -225,7 +232,7 @@
     <string name="reserve_t">Pellets na reserva</string>
     <string name="reserve">Lembre-se de encher o depósito da salamandra.</string>
     <string name="tank_low_t">Depósito quase vazio</string>
-    <string name="tank_low">Restarão cerca de %1$s kg de pellets (estimativa). Adicione um saco e toque em «+1 saco adicionado» na app.</string>
+    <string name="tank_low">Restarão cerca de %1$s kg de pellets (estimativa). Encha o depósito e toque em «Depósito cheio» na app.</string>
     <string name="service_t">Manutenção da salamandra</string>
     <string name="service_due">O limiar de manutenção foi atingido (%1$s h / %2$s h): chame o técnico para a limpeza e revisão.</string>
     <string name="service_soon">Faltam apenas %1$s h para a manutenção (%2$s h / %3$s h): lembre-se de marcar o técnico.</string>
@@ -264,7 +271,7 @@
     <string name="cmd_refused">Comando recusado</string>
     <string name="tile_label">Salamandra %1$s</string>
     <string name="tap_open">Toque para abrir</string>
-    <string name="tile_sub">%1$s · alvo %2$s°</string>
+    <string name="tile_sub">%1$s · objetivo %2$s°</string>
     <string name="sending">A enviar…</string>
     <string name="pellets_low">pellets baixos</string>
     <string name="no_data">Ainda sem dados</string>
@@ -280,7 +287,7 @@
     <string name="timer_noop_on">Temporizador das %1$s: a salamandra já estava ligada ou ocupada, nada a fazer.</string>
     <string name="timer_noop_off">Temporizador das %1$s: a salamandra já estava desligada, nada a fazer.</string>
     <string name="timer_failed">O temporizador das %1$s não conseguiu contactar a salamandra.</string>
-    <string name="widget_desc">Temperatura, estado e alvo da salamandra</string>
+    <string name="widget_desc">Temperatura, estado e objetivo da salamandra</string>
     <string name="login_no_account">Ainda não tem conta? Guia de instalação</string>
     <string name="guide_title">Configurar a salamandra</string>
     <string name="guide_intro">O Braisio usa a conta da app oficial MyPiazzetta. A criação da conta e a adição da salamandra fazem-se uma única vez, na MyPiazzetta. Depois, pode fazer tudo no Braisio.</string>
@@ -340,7 +347,7 @@
     <string name="alarm_e9_you">Verifique o depósito: se estiver vazio, encha-o\nVerifique os pellets: tipo, tamanho e qualidade adequados\nSe o depósito estava vazio, o sem-fim pode não ter enchido totalmente: lance um «carregamento do sem-fim» na salamandra\nLimpe o cadinho: não pode estar obstruído por pellets ou resíduos</string>
     <string name="alarm_e9_tech">Resistência de ignição defeituosa ou desligada\nPlaca eletrónica defeituosa</string>
     <string name="alarm_e10_title">Avaria da sonda de temperatura ambiente</string>
-    <string name="alarm_e10_what">A temperatura ambiente já não é lida. A salamandra não para: continua na potência escolhida, mas deixa de ter em conta a temperatura desejada.</string>
+    <string name="alarm_e10_what">A temperatura ambiente já não é lida. A salamandra não para: continua na potência escolhida, mas deixa de ter em conta o objetivo.</string>
     <string name="alarm_e10_you">Verifique se a sonda ambiente está bem ligada na parte de trás da salamandra</string>
     <string name="alarm_e10_tech">Sonda ambiente defeituosa\nPlaca eletrónica defeituosa</string>
     <string name="alarm_e12_title">Avaria do extrator de fumos</string>

@@ -44,7 +44,7 @@
     <string name="room">Room</string>
     <string name="setpoint_short">target %1$s°</string>
     <string name="setpoint_word">target</string>
-    <string name="setpoint">Target temperature</string>
+    <string name="setpoint">Target</string>
     <string name="energy_title">Energy saving</string>
     <string name="energy_always">always on</string>
     <string name="energy_stop_short">off at %1$s°</string>
@@ -113,6 +113,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 d</string>
     <string name="hist_empty">Not enough readings yet: the history fills up on its own (every 15 min, even when the app is closed).</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="prev_period">Previous</string>
+    <string name="next_period">Next</string>
+    <string name="hist_summary">Heating %1$s · ~%2$s kg · room %3$s to %4$s °C</string>
     <string name="estimates">Estimates: %1$s kg/h (P1) to %2$s kg/h (P4), tank %3$s kg (adjust with ⚙). Readings are stored on this phone only.</string>
     <string name="tank">Tank</string>
     <string name="settings_btn">⚙ Settings</string>
@@ -120,6 +124,8 @@
     <string name="remaining">≈ %1$s kg left</string>
     <string name="hours_left">about %1$s h of heating at power %2$s</string>
     <string name="bag_added">+1 bag added</string>
+    <string name="last_full">Last full: %1$s</string>
+    <string name="at_clock">at %1$s</string>
     <string name="full">Tank full</string>
     <string name="consumption">Consumption</string>
     <string name="today_c">Today</string>
@@ -127,6 +133,7 @@
     <string name="last30">Last 30 days</string>
     <string name="since">Tracking since %1$s</string>
     <string name="legend_room">room</string>
+    <string name="legend_pellets">tank (kg)</string>
     <string name="legend_heating">stove heating</string>
     <string name="settings_title">Pellets and stove</string>
     <string name="datasheet">Stove data sheet (manual or manufacturer website)</string>
@@ -226,7 +233,7 @@
     <string name="reserve_t">Pellets low</string>
     <string name="reserve">Remember to fill the stove\'s tank.</string>
     <string name="tank_low_t">Tank almost empty</string>
-    <string name="tank_low">About %1$s kg of pellets should be left (estimate). Add a bag, then tap “+1 bag added” in the app.</string>
+    <string name="tank_low">About %1$s kg of pellets should be left (estimate). Fill the tank, then tap “Tank full” in the app.</string>
     <string name="service_t">Stove service</string>
     <string name="service_due">The service threshold has been reached (%1$s h / %2$s h): call the technician for cleaning and servicing.</string>
     <string name="service_soon">Only %1$s h left before service (%2$s h / %3$s h): remember to book the technician.</string>

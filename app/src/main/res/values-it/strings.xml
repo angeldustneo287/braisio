@@ -41,9 +41,9 @@
     <string name="footer_hours">%1$s h di funzionamento · %2$s</string>
     <string name="footer_clock">orologio %1$s</string>
     <string name="room">Ambiente</string>
-    <string name="setpoint_short">impostata %1$s°</string>
-    <string name="setpoint_word">impostata</string>
-    <string name="setpoint">Temperatura impostata</string>
+    <string name="setpoint_short">obiettivo %1$s°</string>
+    <string name="setpoint_word">obiettivo</string>
+    <string name="setpoint">Obiettivo</string>
     <string name="energy_title">Risparmio energetico</string>
     <string name="energy_always">sempre accesa</string>
     <string name="energy_stop_short">spegne a %1$s°</string>
@@ -53,7 +53,7 @@
     <string name="energy_sum_both">Si spegne a %1$s °C e si riaccende a %2$s °C.</string>
     <string name="hide_help">Nascondi spiegazione</string>
     <string name="how_works">Come funziona?</string>
-    <string name="energy_help">Raggiunta la temperatura impostata, la stufa scende alla potenza 1. Se l\'ambiente continua a scaldarsi fino alla soglia «Spegnimento», si spegne e attende. Quando la temperatura torna alla soglia «Riaccensione», si riaccende alla tua potenza. I produttori consigliano di disattivare lo spegnimento (OFF) se la stufa si spegne e si riaccende a meno di 90 minuti di distanza. I programmi continuano a gestire gli orari.</string>
+    <string name="energy_help">Raggiunto l\'obiettivo, la stufa scende alla potenza 1. Se l\'ambiente continua a scaldarsi fino alla soglia «Spegnimento», si spegne e attende. Quando la temperatura torna alla soglia «Riaccensione», si riaccende alla tua potenza. I produttori consigliano di disattivare lo spegnimento (OFF) se la stufa si spegne e si riaccende a meno di 90 minuti di distanza. I programmi continuano a gestire gli orari.</string>
     <string name="energy_off_label">Spegnimento</string>
     <string name="energy_on_label">Riaccensione</string>
     <string name="energy_no_restart">Senza spegnimento automatico, la riaccensione non serve.</string>
@@ -95,7 +95,7 @@
     <string name="clock_fixed">Orologio della stufa corretto</string>
     <string name="clock_set">Orologio della stufa regolato</string>
     <string name="clock_was">(indicava %1$s)</string>
-    <string name="sending_setpoint">Temperatura %1$s °C</string>
+    <string name="sending_setpoint">Obiettivo %1$s °C</string>
     <string name="saving_prog">Salvataggio %1$s</string>
     <string name="estop_off">Spegnimento automatico disattivato</string>
     <string name="estop_on">Spegnimento a +%1$s °C</string>
@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 g</string>
     <string name="hist_empty">Non ci sono ancora abbastanza rilevazioni: lo storico si riempie da solo (ogni 15 min, anche con l\'app chiusa).</string>
+    <string name="yesterday">Ieri</string>
+    <string name="prev_period">Precedente</string>
+    <string name="next_period">Successivo</string>
+    <string name="hist_summary">Riscaldamento %1$s · ~%2$s kg · stanza da %3$s a %4$s °C</string>
     <string name="estimates">Stime: da %1$s kg/h (P1) a %2$s kg/h (P4), serbatoio %3$s kg (modificabili con ⚙). Rilevazioni salvate solo su questo telefono.</string>
     <string name="tank">Serbatoio</string>
     <string name="settings_btn">⚙ Impostazioni</string>
@@ -119,6 +123,8 @@
     <string name="remaining">≈ %1$s kg rimanenti</string>
     <string name="hours_left">circa %1$s h di riscaldamento alla potenza %2$s</string>
     <string name="bag_added">+1 sacco versato</string>
+    <string name="last_full">Ultimo pieno: %1$s</string>
+    <string name="at_clock">alle %1$s</string>
     <string name="full">Pieno fatto</string>
     <string name="consumption">Consumo</string>
     <string name="today_c">Oggi</string>
@@ -126,6 +132,7 @@
     <string name="last30">Ultimi 30 giorni</string>
     <string name="since">Monitoraggio iniziato il %1$s</string>
     <string name="legend_room">ambiente</string>
+    <string name="legend_pellets">serbatoio (kg)</string>
     <string name="legend_heating">stufa in funzione</string>
     <string name="settings_title">Pellet e stufa</string>
     <string name="datasheet">Scheda tecnica della stufa (manuale o sito del produttore)</string>
@@ -173,10 +180,10 @@
     <string name="h_before">%1$s h prima</string>
     <string name="vac_now">Ora: %1$s.</string>
     <string name="vac_plans_suspended">%1$s programma/i sospeso/i</string>
-    <string name="vac_setpoint">temperatura %1$s °C</string>
+    <string name="vac_setpoint">obiettivo %1$s °C</string>
     <string name="vac_off">stufa spenta</string>
     <string name="vac_later_line">%1$s: %2$s.</string>
-    <string name="vac_setpoint_back">temperatura %1$s °C ripristinata</string>
+    <string name="vac_setpoint_back">obiettivo %1$s °C ripristinato</string>
     <string name="vac_plans_back">programmi ripristinati</string>
     <string name="vac_relit">stufa riaccesa</string>
     <string name="vac_pick_later">Scegli un rientro più tardi.</string>
@@ -225,7 +232,7 @@
     <string name="reserve_t">Pellet in riserva</string>
     <string name="reserve">Ricordati di riempire il serbatoio della stufa.</string>
     <string name="tank_low_t">Serbatoio quasi vuoto</string>
-    <string name="tank_low">Dovrebbero restare circa %1$s kg di pellet (stima). Aggiungi un sacco, poi tocca «+1 sacco versato» nell\'app.</string>
+    <string name="tank_low">Dovrebbero restare circa %1$s kg di pellet (stima). Riempi il serbatoio, poi tocca «Pieno fatto» nell\'app.</string>
     <string name="service_t">Manutenzione della stufa</string>
     <string name="service_due">La soglia di manutenzione è stata raggiunta (%1$s h / %2$s h): chiama il tecnico per la pulizia e la revisione.</string>
     <string name="service_soon">Mancano solo %1$s h alla manutenzione (%2$s h / %3$s h): ricordati di prenotare il tecnico.</string>
@@ -264,7 +271,7 @@
     <string name="cmd_refused">Comando rifiutato</string>
     <string name="tile_label">Stufa %1$s</string>
     <string name="tap_open">Tocca per aprire</string>
-    <string name="tile_sub">%1$s · impostata %2$s°</string>
+    <string name="tile_sub">%1$s · obiettivo %2$s°</string>
     <string name="sending">Invio…</string>
     <string name="pellets_low">pellet scarso</string>
     <string name="no_data">Ancora nessun dato</string>
@@ -280,7 +287,7 @@
     <string name="timer_noop_on">Timer delle %1$s: la stufa era già accesa o occupata, niente da fare.</string>
     <string name="timer_noop_off">Timer delle %1$s: la stufa era già spenta, niente da fare.</string>
     <string name="timer_failed">Il timer delle %1$s non è riuscito a raggiungere la stufa.</string>
-    <string name="widget_desc">Temperatura, stato e impostazione della stufa</string>
+    <string name="widget_desc">Temperatura, stato e obiettivo della stufa</string>
     <string name="login_no_account">Non hai ancora un account? Guida all\'installazione</string>
     <string name="guide_title">Configurare la stufa</string>
     <string name="guide_intro">Braisio usa l\'account dell\'app ufficiale MyPiazzetta. La creazione dell\'account e l\'aggiunta della stufa si fanno una sola volta, in MyPiazzetta. Dopo puoi fare tutto da Braisio.</string>
@@ -340,7 +347,7 @@
     <string name="alarm_e9_you">Controlla il serbatoio: se è vuoto, riempilo\nControlla il pellet: tipo, dimensione e qualità conformi\nSe il serbatoio era vuoto, la coclea potrebbe non essersi riempita del tutto: avvia un «caricamento coclea» dalla stufa\nPulisci il braciere: non deve essere ostruito da pellet o residui</string>
     <string name="alarm_e9_tech">Candeletta difettosa o scollegata\nScheda elettronica difettosa</string>
     <string name="alarm_e10_title">Guasto sonda temperatura ambiente</string>
-    <string name="alarm_e10_what">La temperatura ambiente non viene più letta. La stufa non si ferma: continua alla potenza scelta, ma non tiene più conto della temperatura impostata.</string>
+    <string name="alarm_e10_what">La temperatura ambiente non viene più letta. La stufa non si ferma: continua alla potenza scelta, ma non tiene più conto dell\'obiettivo.</string>
     <string name="alarm_e10_you">Controlla che la sonda ambiente sia ben collegata sul retro della stufa</string>
     <string name="alarm_e10_tech">Sonda ambiente difettosa\nScheda elettronica difettosa</string>
     <string name="alarm_e12_title">Guasto estrattore fumi</string>

@@ -41,9 +41,9 @@
     <string name="footer_hours">%1$s h de funcionamiento · %2$s</string>
     <string name="footer_clock">reloj %1$s</string>
     <string name="room">Ambiente</string>
-    <string name="setpoint_short">consigna %1$s°</string>
-    <string name="setpoint_word">consigna</string>
-    <string name="setpoint">Temperatura deseada</string>
+    <string name="setpoint_short">objetivo %1$s°</string>
+    <string name="setpoint_word">objetivo</string>
+    <string name="setpoint">Objetivo</string>
     <string name="energy_title">Ahorro de energía</string>
     <string name="energy_always">siempre encendida</string>
     <string name="energy_stop_short">apaga a %1$s°</string>
@@ -53,7 +53,7 @@
     <string name="energy_sum_both">Se apaga a %1$s °C y se vuelve a encender a %2$s °C.</string>
     <string name="hide_help">Ocultar explicación</string>
     <string name="how_works">¿Cómo funciona?</string>
-    <string name="energy_help">Al llegar a la consigna, la estufa baja a potencia 1. Si la habitación sigue calentándose hasta el umbral «Apagado», se apaga y espera. Cuando baja hasta el umbral «Reencendido», vuelve a encenderse con tu potencia. Los fabricantes aconsejan desactivar el apagado (OFF) si la estufa se apaga y se enciende con menos de 90 minutos de intervalo. La programación sigue controlando los horarios.</string>
+    <string name="energy_help">Al alcanzar el objetivo, la estufa baja a potencia 1. Si la habitación sigue calentándose hasta el umbral «Apagado», se apaga y espera. Cuando baja hasta el umbral «Reencendido», vuelve a encenderse con tu potencia. Los fabricantes aconsejan desactivar el apagado (OFF) si la estufa se apaga y se enciende con menos de 90 minutos de intervalo. La programación sigue controlando los horarios.</string>
     <string name="energy_off_label">Apagado</string>
     <string name="energy_on_label">Reencendido</string>
     <string name="energy_no_restart">Sin apagado automático, el reencendido no se usa.</string>
@@ -95,7 +95,7 @@
     <string name="clock_fixed">Reloj de la estufa corregido</string>
     <string name="clock_set">Estufa puesta en hora</string>
     <string name="clock_was">(marcaba %1$s)</string>
-    <string name="sending_setpoint">Consigna %1$s °C</string>
+    <string name="sending_setpoint">Objetivo %1$s °C</string>
     <string name="saving_prog">Guardando %1$s</string>
     <string name="estop_off">Apagado automático desactivado</string>
     <string name="estop_on">Apagado a +%1$s °C</string>
@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 d</string>
     <string name="hist_empty">Todavía no hay suficientes lecturas: el historial se rellena solo (cada 15 min, incluso con la app cerrada).</string>
+    <string name="yesterday">Ayer</string>
+    <string name="prev_period">Anterior</string>
+    <string name="next_period">Siguiente</string>
+    <string name="hist_summary">Calefacción %1$s · ~%2$s kg · sala de %3$s a %4$s °C</string>
     <string name="estimates">Estimaciones: de %1$s kg/h (P1) a %2$s kg/h (P4), depósito %3$s kg (ajustables con ⚙). Lecturas guardadas solo en este teléfono.</string>
     <string name="tank">Depósito</string>
     <string name="settings_btn">⚙ Ajustes</string>
@@ -119,6 +123,8 @@
     <string name="remaining">≈ %1$s kg restantes</string>
     <string name="hours_left">unas %1$s h de calefacción a potencia %2$s</string>
     <string name="bag_added">+1 saco añadido</string>
+    <string name="last_full">Último llenado: %1$s</string>
+    <string name="at_clock">a las %1$s</string>
     <string name="full">Depósito lleno</string>
     <string name="consumption">Consumo</string>
     <string name="today_c">Hoy</string>
@@ -126,6 +132,7 @@
     <string name="last30">Últimos 30 días</string>
     <string name="since">Seguimiento desde el %1$s</string>
     <string name="legend_room">ambiente</string>
+    <string name="legend_pellets">depósito (kg)</string>
     <string name="legend_heating">estufa calentando</string>
     <string name="settings_title">Pellets y estufa</string>
     <string name="datasheet">Ficha técnica de la estufa (manual o web del fabricante)</string>
@@ -173,10 +180,10 @@
     <string name="h_before">%1$s h antes</string>
     <string name="vac_now">Ahora: %1$s.</string>
     <string name="vac_plans_suspended">%1$s programa(s) en pausa</string>
-    <string name="vac_setpoint">consigna %1$s °C</string>
+    <string name="vac_setpoint">objetivo %1$s °C</string>
     <string name="vac_off">estufa apagada</string>
     <string name="vac_later_line">%1$s: %2$s.</string>
-    <string name="vac_setpoint_back">consigna %1$s °C restablecida</string>
+    <string name="vac_setpoint_back">objetivo %1$s °C restablecido</string>
     <string name="vac_plans_back">programación restablecida</string>
     <string name="vac_relit">estufa encendida</string>
     <string name="vac_pick_later">Elige una vuelta más tarde.</string>
@@ -225,7 +232,7 @@
     <string name="reserve_t">Pellets en reserva</string>
     <string name="reserve">Acuérdate de llenar el depósito de la estufa.</string>
     <string name="tank_low_t">Depósito casi vacío</string>
-    <string name="tank_low">Quedarían unos %1$s kg de pellets (estimación). Añade un saco y toca «+1 saco añadido» en la app.</string>
+    <string name="tank_low">Quedarían unos %1$s kg de pellets (estimación). Llena el depósito y toca «Depósito lleno» en la app.</string>
     <string name="service_t">Mantenimiento de la estufa</string>
     <string name="service_due">Se ha alcanzado el umbral de mantenimiento (%1$s h / %2$s h): llama al técnico para la limpieza y la revisión.</string>
     <string name="service_soon">Solo quedan %1$s h para el mantenimiento (%2$s h / %3$s h): acuérdate de pedir cita al técnico.</string>
@@ -264,7 +271,7 @@
     <string name="cmd_refused">Orden rechazada</string>
     <string name="tile_label">Estufa %1$s</string>
     <string name="tap_open">Toca para abrir</string>
-    <string name="tile_sub">%1$s · consigna %2$s°</string>
+    <string name="tile_sub">%1$s · objetivo %2$s°</string>
     <string name="sending">Enviando…</string>
     <string name="pellets_low">pellets bajos</string>
     <string name="no_data">Aún no hay datos</string>
@@ -280,7 +287,7 @@
     <string name="timer_noop_on">Temporizador de las %1$s: la estufa ya estaba encendida u ocupada, nada que hacer.</string>
     <string name="timer_noop_off">Temporizador de las %1$s: la estufa ya estaba apagada, nada que hacer.</string>
     <string name="timer_failed">El temporizador de las %1$s no pudo contactar con la estufa.</string>
-    <string name="widget_desc">Temperatura, estado y consigna de la estufa</string>
+    <string name="widget_desc">Temperatura, estado y objetivo de la estufa</string>
     <string name="login_no_account">¿Aún no tienes cuenta? Guía de instalación</string>
     <string name="guide_title">Configurar tu estufa</string>
     <string name="guide_intro">Braisio usa la cuenta de la app oficial MyPiazzetta. La cuenta se crea y la estufa se añade una sola vez, en MyPiazzetta. Después puedes hacerlo todo desde Braisio.</string>
@@ -340,7 +347,7 @@
     <string name="alarm_e9_you">Comprueba el depósito: si está vacío, llénalo\nComprueba tus pellets: tipo, tamaño y calidad adecuados\nSi el depósito estaba vacío, puede que el sinfín no se haya llenado del todo: lanza una «carga del sinfín» desde la estufa\nLimpia el brasero: no debe estar obstruido por pellets o residuos</string>
     <string name="alarm_e9_tech">Resistencia de encendido defectuosa o desconectada\nPlaca electrónica defectuosa</string>
     <string name="alarm_e10_title">Fallo de la sonda de temperatura ambiente</string>
-    <string name="alarm_e10_what">Ya no se lee la temperatura de la habitación. La estufa no se detiene: sigue a la potencia elegida, pero ya no tiene en cuenta tu consigna.</string>
+    <string name="alarm_e10_what">Ya no se lee la temperatura de la habitación. La estufa no se detiene: sigue a la potencia elegida, pero ya no tiene en cuenta tu objetivo.</string>
     <string name="alarm_e10_you">Comprueba que la sonda ambiente esté bien conectada en la parte trasera de la estufa</string>
     <string name="alarm_e10_tech">Sonda ambiente defectuosa\nPlaca electrónica defectuosa</string>
     <string name="alarm_e12_title">Fallo del extractor de humos</string>

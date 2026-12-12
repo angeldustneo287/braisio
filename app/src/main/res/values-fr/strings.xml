@@ -41,9 +41,9 @@
     <string name="footer_hours">%1$s h de fonctionnement · %2$s</string>
     <string name="footer_clock">horloge %1$s</string>
     <string name="room">Pièce</string>
-    <string name="setpoint_short">consigne %1$s°</string>
-    <string name="setpoint_word">consigne</string>
-    <string name="setpoint">Consigne</string>
+    <string name="setpoint_short">objectif %1$s°</string>
+    <string name="setpoint_word">objectif</string>
+    <string name="setpoint">Objectif</string>
     <string name="energy_title">Économie d\'énergie</string>
     <string name="energy_always">toujours allumé</string>
     <string name="energy_stop_short">arrêt %1$s°</string>
@@ -53,7 +53,7 @@
     <string name="energy_sum_both">Il s\'éteint à %1$s °C et se rallume à %2$s °C.</string>
     <string name="hide_help">Masquer l\'explication</string>
     <string name="how_works">Comment ça marche ?</string>
-    <string name="energy_help">À la consigne, le poêle baisse en puissance 1. Si la pièce continue de chauffer jusqu\'au seuil « Arrêt », il s\'éteint et attend. Quand elle redescend au seuil « Rallumage », il se rallume à ta puissance. Les fabricants conseillent de couper l\'arrêt (OFF) si le poêle s\'éteint et se rallume à moins de 90 minutes d\'intervalle. Les plannings gardent la main sur les horaires.</string>
+    <string name="energy_help">Une fois l\'objectif atteint, le poêle baisse en puissance 1. Si la pièce continue de chauffer jusqu\'au seuil « Arrêt », il s\'éteint et attend. Quand elle redescend au seuil « Rallumage », il se rallume à ta puissance. Les fabricants conseillent de couper l\'arrêt (OFF) si le poêle s\'éteint et se rallume à moins de 90 minutes d\'intervalle. Les plannings gardent la main sur les horaires.</string>
     <string name="energy_off_label">Arrêt</string>
     <string name="energy_on_label">Rallumage</string>
     <string name="energy_no_restart">Sans arrêt automatique, le rallumage ne sert pas.</string>
@@ -95,7 +95,7 @@
     <string name="clock_fixed">Horloge du poêle corrigée</string>
     <string name="clock_set">Poêle mis à l\'heure</string>
     <string name="clock_was">(il indiquait %1$s)</string>
-    <string name="sending_setpoint">Consigne %1$s °C</string>
+    <string name="sending_setpoint">Objectif %1$s °C</string>
     <string name="saving_prog">Enregistrement %1$s</string>
     <string name="estop_off">Arrêt auto désactivé</string>
     <string name="estop_on">Arrêt à +%1$s °C</string>
@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 j</string>
     <string name="hist_empty">Pas encore assez de relevés : l\'historique se remplit tout seul (toutes les 15 min, même appli fermée).</string>
+    <string name="yesterday">Hier</string>
+    <string name="prev_period">Précédent</string>
+    <string name="next_period">Suivant</string>
+    <string name="hist_summary">Chauffe %1$s · ~%2$s kg · pièce %3$s à %4$s °C</string>
     <string name="estimates">Estimations : %1$s kg/h (P1) à %2$s kg/h (P4), réservoir %3$s kg (réglables avec ⚙). Relevés enregistrés sur ce téléphone uniquement.</string>
     <string name="tank">Réservoir</string>
     <string name="settings_btn">⚙ Réglages</string>
@@ -119,6 +123,8 @@
     <string name="remaining">≈ %1$s kg restants</string>
     <string name="hours_left">soit environ %1$s h de chauffe à la puissance %2$s</string>
     <string name="bag_added">+1 sac versé</string>
+    <string name="last_full">Dernier plein : %1$s</string>
+    <string name="at_clock">à %1$s</string>
     <string name="full">Plein fait</string>
     <string name="consumption">Consommation</string>
     <string name="today_c">Aujourd\'hui</string>
@@ -126,6 +132,7 @@
     <string name="last30">30 derniers jours</string>
     <string name="since">Suivi commencé le %1$s</string>
     <string name="legend_room">pièce</string>
+    <string name="legend_pellets">réservoir (kg)</string>
     <string name="legend_heating">poêle en chauffe</string>
     <string name="settings_title">Granulés et poêle</string>
     <string name="datasheet">Fiche technique du poêle (notice ou site du fabricant)</string>
@@ -173,10 +180,10 @@
     <string name="h_before">%1$s h avant</string>
     <string name="vac_now">Maintenant : %1$s.</string>
     <string name="vac_plans_suspended">%1$s planning(s) suspendu(s)</string>
-    <string name="vac_setpoint">consigne %1$s °C</string>
+    <string name="vac_setpoint">objectif %1$s °C</string>
     <string name="vac_off">poêle éteint</string>
     <string name="vac_later_line">%1$s : %2$s.</string>
-    <string name="vac_setpoint_back">consigne %1$s °C remise</string>
+    <string name="vac_setpoint_back">objectif %1$s °C remis</string>
     <string name="vac_plans_back">plannings remis</string>
     <string name="vac_relit">poêle rallumé</string>
     <string name="vac_pick_later">Choisis un retour plus tard.</string>
@@ -225,7 +232,7 @@
     <string name="reserve_t">Granulés en réserve</string>
     <string name="reserve">Pense à remplir le réservoir du poêle.</string>
     <string name="tank_low_t">Réservoir bientôt vide</string>
-    <string name="tank_low">Il resterait environ %1$s kg de granulés (estimation). Pense à ajouter un sac, puis touche « +1 sac versé » dans l\'appli.</string>
+    <string name="tank_low">Il resterait environ %1$s kg de granulés (estimation). Pense à remplir le réservoir, puis touche « Plein fait » dans l\'appli.</string>
     <string name="service_t">Entretien du poêle</string>
     <string name="service_due">Le seuil d\'entretien est atteint (%1$s h / %2$s h) : appelle le technicien pour le ramonage et la révision.</string>
     <string name="service_soon">Plus que %1$s h avant l\'entretien (%2$s h / %3$s h) : pense à prendre rendez-vous avec le technicien.</string>
@@ -264,7 +271,7 @@
     <string name="cmd_refused">Commande refusée</string>
     <string name="tile_label">Poêle %1$s</string>
     <string name="tap_open">Touchez pour ouvrir</string>
-    <string name="tile_sub">%1$s · consigne %2$s°</string>
+    <string name="tile_sub">%1$s · objectif %2$s°</string>
     <string name="sending">Envoi…</string>
     <string name="pellets_low">granulés bas</string>
     <string name="no_data">Pas encore de données</string>
@@ -280,7 +287,7 @@
     <string name="timer_noop_on">Minuteur de %1$s : le poêle était déjà allumé ou occupé, rien à faire.</string>
     <string name="timer_noop_off">Minuteur de %1$s : le poêle était déjà éteint, rien à faire.</string>
     <string name="timer_failed">Le minuteur de %1$s n\'a pas pu joindre le poêle.</string>
-    <string name="widget_desc">Température, état et consigne du poêle</string>
+    <string name="widget_desc">Température, état et objectif du poêle</string>
     <string name="login_no_account">Pas encore de compte ? Guide d\'installation</string>
     <string name="guide_title">Installer son poêle</string>
     <string name="guide_intro">Braisio utilise le compte de l\'appli officielle MyPiazzetta. La création du compte et l\'ajout du poêle se font une seule fois, dans MyPiazzetta. Ensuite, tu peux tout faire depuis Braisio.</string>
@@ -340,7 +347,7 @@
     <string name="alarm_e9_you">Vérifie le réservoir : s\'il est vide, remplis-le\nVérifie tes granulés : type, taille et qualité conformes\nSi le réservoir était vide, la vis ne s\'est peut-être pas remplie entièrement : lance un « chargement vis » depuis le poêle\nNettoie le brasier : il ne doit pas être bouché par des granulés ou des résidus</string>
     <string name="alarm_e9_tech">Bougie d\'allumage défectueuse ou débranchée\nCarte électronique défectueuse</string>
     <string name="alarm_e10_title">Sonde de température ambiante en défaut</string>
-    <string name="alarm_e10_what">La température de la pièce n\'est plus lue. Le poêle ne s\'arrête pas : il continue à la puissance choisie, mais ne tient plus compte de ta consigne.</string>
+    <string name="alarm_e10_what">La température de la pièce n\'est plus lue. Le poêle ne s\'arrête pas : il continue à la puissance choisie, mais ne tient plus compte de ton objectif.</string>
     <string name="alarm_e10_you">Vérifie que la sonde d\'ambiance est bien branchée à l\'arrière du poêle</string>
     <string name="alarm_e10_tech">Sonde d\'ambiance défectueuse\nCarte électronique défectueuse</string>
     <string name="alarm_e12_title">Extracteur de fumées en défaut</string>

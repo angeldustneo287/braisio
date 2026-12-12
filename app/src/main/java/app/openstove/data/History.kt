@@ -98,6 +98,21 @@ object History {
     fun burned(samples: List<Sample>, from: Long, to: Long = Long.MAX_VALUE): Pair<Double, Double> {
         var hours = 0.0
         var kg = 0.0
+        forEachSpan(samples, from, to) { _, h, k -> hours += h; kg += k }
+        return hours to kg
+    }
+
+    /** Granulés consommés cumulés depuis [from] : (instant, kg) à chaque relevé, pour le graphique. */
+    fun cumulative(samples: List<Sample>, from: Long, to: Long): List<Pair<Long, Double>> {
+        val out = ArrayList<Pair<Long, Double>>()
+        var kg = 0.0
+        out.add(from to 0.0)
+        forEachSpan(samples, from, to) { end, _, k -> kg += k; out.add(end to kg) }
+        return out
+    }
+
+    /** Chaque écart entre deux relevés, rogné à [from, to] : (fin, heures de chauffe, kg). */
+    private inline fun forEachSpan(samples: List<Sample>, from: Long, to: Long, f: (Long, Double, Double) -> Unit) {
         for (i in 0 until samples.size - 1) {
             val a = samples[i]
             val b = samples[i + 1]
@@ -112,10 +127,8 @@ object History {
                 minOf((b.hours - a.hours).toDouble(), gap / 3_600_000.0)
             } else 0.0
             val power = if (a.burning) a.power else if (b.burning) b.power else a.power
-            hours += h * share
-            kg += h * share * rate(power)
+            f(end, h * share, h * share * rate(power))
         }
-        return hours to kg
     }
 
     fun startOfDay(daysAgo: Long = 0): Long =
@@ -140,23 +153,63 @@ object History {
         return t to p.getFloat("fill_kg", TANK_KG.toFloat()).toDouble()
     }
 
-    /** Ajoute [kg] au réservoir (plafonné à sa capacité). */
-    fun addPellets(ctx: Context, kg: Double, now: Long = System.currentTimeMillis()) {
+    /**
+     * Ajoute [kg] au réservoir (plafonné à sa capacité). Le journal garde l'état d'avant
+     * (« t:kg:ancienInstant:ancienKg:type », type b = sac, f = plein) pour pouvoir annuler.
+     */
+    fun addPellets(ctx: Context, kg: Double, now: Long = System.currentTimeMillis(), full: Boolean = false) {
         val current = remaining(ctx, load(ctx)) ?: 0.0
+        val before = lastFill(ctx)
+        val entry = "$now:$kg:${before?.first ?: 0}:${before?.second ?: 0.0}:${if (full) "f" else "b"}"
         prefs(ctx).edit()
             .putLong("fill_at", now)
             .putFloat("fill_kg", minOf(TANK_KG, current + kg).toFloat())
             .putInt("bags_total", prefs(ctx).getInt("bags_total", 0) + 1)
-            .putString("bag_log", (prefs(ctx).getString("bag_log", "") ?: "") + "$now:$kg,")
+            .putString("bag_log", (prefs(ctx).getString("bag_log", "") ?: "") + "$entry,")
             .apply()
+    }
+
+    private class Fill(val t: Long, val kg: Double, val prevAt: Long?, val prevKg: Double?, val bag: Boolean)
+
+    private fun fills(ctx: Context): List<Fill> =
+        (prefs(ctx).getString("bag_log", "") ?: "").split(',').mapNotNull { e ->
+            val f = e.split(':')
+            val t = f.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
+            val kg = f.getOrNull(1)?.toDoubleOrNull() ?: return@mapNotNull null
+            Fill(t, kg, f.getOrNull(2)?.toLongOrNull(), f.getOrNull(3)?.toDoubleOrNull(), f.getOrNull(4) != "f")
+        }
+
+    /**
+     * Niveau estimé du réservoir entre [from] et [to] : (instant, kg). Il baisse avec la
+     * consommation et remonte à chaque sac / plein noté. Vide avant le premier remplissage noté.
+     */
+    fun tankLevel(ctx: Context, samples: List<Sample>, from: Long, to: Long): List<Pair<Long, Double>> {
+        val fs = fills(ctx).filter { it.t < to }.sortedBy { it.t }
+        if (fs.isEmpty()) return emptyList()
+        val cum = cumulative(samples, fs.first().t, to)
+        fun used(t: Long): Double = cum.lastOrNull { it.first <= t }?.second ?: 0.0
+        val out = ArrayList<Pair<Long, Double>>()
+        var level = 0.0
+        var at = fs.first().t
+        fun levelAt(t: Long) = (level - (used(t) - used(at))).coerceAtLeast(0.0)
+        var fi = 0
+        for ((t, _) in cum) {
+            while (fi < fs.size && fs[fi].t <= t) {
+                val f = fs[fi]
+                val before = if (fi == 0) 0.0 else levelAt(f.t)
+                level = if (!f.bag) TANK_KG else minOf(TANK_KG, before + f.kg)
+                at = f.t
+                if (f.t >= from) { if (fi > 0) out.add(f.t to before); out.add(f.t to level) }
+                fi++
+            }
+            if (t in from..to && fi > 0) out.add(t to levelAt(t))
+        }
+        return out.sortedBy { it.first }
     }
 
     /** Sacs versés depuis [since] (journal des remplissages). */
     fun bagsSince(ctx: Context, since: Long): Double =
-        (prefs(ctx).getString("bag_log", "") ?: "").split(',').mapNotNull { e ->
-            val (t, kg) = e.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
-            if ((t.toLongOrNull() ?: 0L) >= since) kg.toDoubleOrNull() else null
-        }.sum() / ctx.bagKg
+        fills(ctx).filter { it.t >= since }.sumOf { it.kg } / ctx.bagKg
 
     /** Granulés restants estimés, ou null tant qu'aucun remplissage n'a été noté. */
     fun remaining(ctx: Context, samples: List<Sample>): Double? {

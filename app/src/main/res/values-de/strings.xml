@@ -41,9 +41,9 @@
     <string name="footer_hours">%1$s Betriebsstunden · %2$s</string>
     <string name="footer_clock">Uhr %1$s</string>
     <string name="room">Raum</string>
-    <string name="setpoint_short">Soll %1$s°</string>
-    <string name="setpoint_word">Soll</string>
-    <string name="setpoint">Solltemperatur</string>
+    <string name="setpoint_short">Ziel %1$s°</string>
+    <string name="setpoint_word">Ziel</string>
+    <string name="setpoint">Ziel</string>
     <string name="energy_title">Energiesparen</string>
     <string name="energy_always">immer an</string>
     <string name="energy_stop_short">aus bei %1$s°</string>
@@ -53,7 +53,7 @@
     <string name="energy_sum_both">Er schaltet bei %1$s °C ab und bei %2$s °C wieder ein.</string>
     <string name="hide_help">Erklärung ausblenden</string>
     <string name="how_works">Wie funktioniert das?</string>
-    <string name="energy_help">Bei Erreichen der Solltemperatur schaltet der Ofen auf Leistung 1. Wird es im Raum bis zur Schwelle „Aus“ weiter wärmer, schaltet er ab und wartet. Sinkt die Temperatur bis zur Schwelle „Wiedereinschalten“, zündet er erneut mit deiner Leistung. Hersteller empfehlen, das Abschalten zu deaktivieren (OFF), wenn der Ofen in weniger als 90 Minuten aus- und wieder angeht. Die Zeitpläne bestimmen weiterhin die Zeiten.</string>
+    <string name="energy_help">Bei Erreichen des Ziels schaltet der Ofen auf Leistung 1. Wird es im Raum bis zur Schwelle „Aus“ weiter wärmer, schaltet er ab und wartet. Sinkt die Temperatur bis zur Schwelle „Wiedereinschalten“, zündet er erneut mit deiner Leistung. Hersteller empfehlen, das Abschalten zu deaktivieren (OFF), wenn der Ofen in weniger als 90 Minuten aus- und wieder angeht. Die Zeitpläne bestimmen weiterhin die Zeiten.</string>
     <string name="energy_off_label">Aus</string>
     <string name="energy_on_label">Wiedereinschalten</string>
     <string name="energy_no_restart">Ohne automatisches Abschalten hat das Wiedereinschalten keine Wirkung.</string>
@@ -95,7 +95,7 @@
     <string name="clock_fixed">Ofenuhr korrigiert</string>
     <string name="clock_set">Ofenuhr gestellt</string>
     <string name="clock_was">(zeigte %1$s)</string>
-    <string name="sending_setpoint">Soll %1$s °C</string>
+    <string name="sending_setpoint">Ziel %1$s °C</string>
     <string name="saving_prog">%1$s wird gespeichert</string>
     <string name="estop_off">Automatisches Abschalten aus</string>
     <string name="estop_on">Aus bei +%1$s °C</string>
@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 T</string>
     <string name="hist_empty">Noch nicht genug Messwerte: Der Verlauf füllt sich von selbst (alle 15 min, auch bei geschlossener App).</string>
+    <string name="yesterday">Gestern</string>
+    <string name="prev_period">Zurück</string>
+    <string name="next_period">Weiter</string>
+    <string name="hist_summary">Heizen %1$s · ~%2$s kg · Raum %3$s bis %4$s °C</string>
     <string name="estimates">Schätzwerte: %1$s kg/h (P1) bis %2$s kg/h (P4), Tank %3$s kg (anpassbar mit ⚙). Messwerte werden nur auf diesem Handy gespeichert.</string>
     <string name="tank">Tank</string>
     <string name="settings_btn">⚙ Einstellungen</string>
@@ -119,6 +123,8 @@
     <string name="remaining">≈ %1$s kg übrig</string>
     <string name="hours_left">etwa %1$s h Heizen bei Leistung %2$s</string>
     <string name="bag_added">+1 Sack nachgefüllt</string>
+    <string name="last_full">Zuletzt voll: %1$s</string>
+    <string name="at_clock">um %1$s</string>
     <string name="full">Tank voll</string>
     <string name="consumption">Verbrauch</string>
     <string name="today_c">Heute</string>
@@ -126,6 +132,7 @@
     <string name="last30">Letzte 30 Tage</string>
     <string name="since">Aufzeichnung seit %1$s</string>
     <string name="legend_room">Raum</string>
+    <string name="legend_pellets">Tank (kg)</string>
     <string name="legend_heating">Ofen heizt</string>
     <string name="settings_title">Pellets und Ofen</string>
     <string name="datasheet">Technisches Datenblatt des Ofens (Anleitung oder Herstellerseite)</string>
@@ -173,10 +180,10 @@
     <string name="h_before">%1$s h vorher</string>
     <string name="vac_now">Jetzt: %1$s.</string>
     <string name="vac_plans_suspended">%1$s Zeitplan/Zeitpläne pausiert</string>
-    <string name="vac_setpoint">Soll %1$s °C</string>
+    <string name="vac_setpoint">Ziel %1$s °C</string>
     <string name="vac_off">Ofen aus</string>
     <string name="vac_later_line">%1$s: %2$s.</string>
-    <string name="vac_setpoint_back">Soll %1$s °C wiederhergestellt</string>
+    <string name="vac_setpoint_back">Ziel %1$s °C wiederhergestellt</string>
     <string name="vac_plans_back">Zeitpläne wiederhergestellt</string>
     <string name="vac_relit">Ofen eingeschaltet</string>
     <string name="vac_pick_later">Wähle eine spätere Rückkehr.</string>
@@ -225,7 +232,7 @@
     <string name="reserve_t">Pellets auf Reserve</string>
     <string name="reserve">Denk daran, den Tank des Ofens zu füllen.</string>
     <string name="tank_low_t">Tank fast leer</string>
-    <string name="tank_low">Es sollten noch etwa %1$s kg Pellets übrig sein (Schätzung). Fülle einen Sack nach und tippe dann in der App auf „+1 Sack nachgefüllt“.</string>
+    <string name="tank_low">Es sollten noch etwa %1$s kg Pellets übrig sein (Schätzung). Fülle den Tank und tippe dann in der App auf „Tank voll“.</string>
     <string name="service_t">Ofenwartung</string>
     <string name="service_due">Die Wartungsschwelle ist erreicht (%1$s h / %2$s h): Ruf den Techniker für Reinigung und Wartung.</string>
     <string name="service_soon">Nur noch %1$s h bis zur Wartung (%2$s h / %3$s h): Denk an einen Termin mit dem Techniker.</string>
@@ -264,7 +271,7 @@
     <string name="cmd_refused">Befehl abgelehnt</string>
     <string name="tile_label">Ofen %1$s</string>
     <string name="tap_open">Zum Öffnen tippen</string>
-    <string name="tile_sub">%1$s · Soll %2$s°</string>
+    <string name="tile_sub">%1$s · Ziel %2$s°</string>
     <string name="sending">Senden…</string>
     <string name="pellets_low">wenig Pellets</string>
     <string name="no_data">Noch keine Daten</string>
@@ -280,7 +287,7 @@
     <string name="timer_noop_on">Timer %1$s: Der Ofen war schon an oder beschäftigt, nichts zu tun.</string>
     <string name="timer_noop_off">Timer %1$s: Der Ofen war schon aus, nichts zu tun.</string>
     <string name="timer_failed">Der Timer %1$s konnte den Ofen nicht erreichen.</string>
-    <string name="widget_desc">Temperatur, Zustand und Sollwert des Ofens</string>
+    <string name="widget_desc">Temperatur, Zustand und Ziel des Ofens</string>
     <string name="login_no_account">Noch kein Konto? Einrichtungsanleitung</string>
     <string name="guide_title">Ofen einrichten</string>
     <string name="guide_intro">Braisio nutzt das Konto der offiziellen App MyPiazzetta. Konto anlegen und Ofen hinzufügen musst du nur einmal, in MyPiazzetta. Danach geht alles in Braisio.</string>
@@ -340,7 +347,7 @@
     <string name="alarm_e9_you">Prüfe den Tank: Ist er leer, fülle ihn\nPrüfe deine Pellets: Typ, Größe und Qualität müssen passen\nWar der Tank leer, ist die Schnecke vielleicht nicht ganz gefüllt: Starte am Ofen ein „Befüllen der Schnecke“\nReinige die Brennschale: Sie darf nicht durch Pellets oder Rückstände verstopft sein</string>
     <string name="alarm_e9_tech">Zündelement defekt oder abgesteckt\nDefekte Elektronikplatine</string>
     <string name="alarm_e10_title">Raumtemperaturfühler-Fehler</string>
-    <string name="alarm_e10_what">Die Raumtemperatur wird nicht mehr gelesen. Der Ofen läuft mit der gewählten Leistung weiter, berücksichtigt aber deine Solltemperatur nicht mehr.</string>
+    <string name="alarm_e10_what">Die Raumtemperatur wird nicht mehr gelesen. Der Ofen läuft mit der gewählten Leistung weiter, berücksichtigt aber dein Ziel nicht mehr.</string>
     <string name="alarm_e10_you">Prüfe, ob der Raumfühler hinten am Ofen richtig angeschlossen ist</string>
     <string name="alarm_e10_tech">Defekter Raumfühler\nDefekte Elektronikplatine</string>
     <string name="alarm_e12_title">Abgasgebläse-Fehler</string>

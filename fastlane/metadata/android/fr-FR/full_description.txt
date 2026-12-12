@@ -2,7 +2,7 @@ Braisio est une application libre et gratuite pour piloter un poêle à granulé
 
 <b>Fonctions</b>
 <ul>
-<li>Tableau de bord clair : température de la pièce, consigne, puissance, ventilation, fumées, entretien</li>
+<li>Tableau de bord clair : température de la pièce, objectif, puissance, ventilation, fumées, entretien</li>
 <li>Allumer / éteindre, ou éteindre plus tard avec une minuterie</li>
 <li>Plannings de la semaine avec vue d'ensemble</li>
 <li>Mode absent : hors-gel pendant ton absence, chauffage rétabli avant ton retour</li>

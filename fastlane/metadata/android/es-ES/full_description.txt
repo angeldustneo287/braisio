@@ -2,7 +2,7 @@ Braisio es una app libre y gratuita para controlar estufas de pellets conectadas
 
 <b>Funciones</b>
 <ul>
-<li>Panel claro: temperatura ambiente, consigna, potencia, ventilación, humos, mantenimiento</li>
+<li>Panel claro: temperatura ambiente, objetivo, potencia, ventilación, humos, mantenimiento</li>
 <li>Encender / apagar, o apagar más tarde con temporizador</li>
 <li>Programas semanales con vista general</li>
 <li>Modo ausencia: antiheladas mientras no estás, calefacción restablecida antes de tu vuelta</li>

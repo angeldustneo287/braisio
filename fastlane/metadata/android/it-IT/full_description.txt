@@ -2,7 +2,7 @@ Braisio è un'app libera e gratuita per gestire le stufe a pellet connesse, in a
 
 <b>Funzioni</b>
 <ul>
-<li>Cruscotto chiaro: temperatura ambiente, temperatura impostata, potenza, ventilazione, fumi, manutenzione</li>
+<li>Cruscotto chiaro: temperatura ambiente, obiettivo, potenza, ventilazione, fumi, manutenzione</li>
 <li>Accensione / spegnimento, o spegnimento ritardato con timer</li>
 <li>Programmi settimanali con vista d'insieme</li>
 <li>Modalità assenza: antigelo mentre sei via, riscaldamento ripristinato prima del rientro</li>

@@ -31,7 +31,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 
 ## Fonctions
 
-- Tableau de bord : température, consigne (et sortie d'air gauche si installée), puissance, état, fumées, granulés.
+- Tableau de bord : température, objectif (et sortie d'air gauche si installée), puissance, état, fumées, granulés.
 - Allumer / éteindre, minuteur d'allumage ou d'extinction.
 - Plannings P1 à P6, économie d'énergie (arrêt / rallumage automatiques).
 - Mode absent / vacances : hors-gel ou arrêt, retour programmé avec préchauffage.

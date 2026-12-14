@@ -111,7 +111,13 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr(R.string.back), tint = FlameSky) }
-            Text(tr(R.string.menu_history), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            Text(tr(R.string.menu_history), Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = FlameSky)
+            // Export CSV de tous les relevés (dans Téléchargements)
+            TextButton(onClick = {
+                val msg = runCatching { app.openstove.data.Export.save(ctx) }
+                    .fold({ name -> name?.let { tr(R.string.export_done, it) } }, { tr(R.string.export_failed) })
+                if (msg != null) android.widget.Toast.makeText(ctx, msg, android.widget.Toast.LENGTH_LONG).show()
+            }) { Text(tr(R.string.export_btn)) }
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             TankCard(vm, samples, onChanged = { version++ }, onSettings = { settings = true })

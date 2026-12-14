@@ -1,0 +1,1 @@
+Cronologia: nuovo pulsante «Esporta». Salva un file CSV in Download con ogni rilevazione (data e ora, stato della stufa, potenza, temperatura della stanza, obiettivo, fumi, contaore, livello stimato del serbatoio), oltre ai pieni e alle anomalie. Si apre con LibreOffice o Excel, utile per verificare il consumo reale della stufa.

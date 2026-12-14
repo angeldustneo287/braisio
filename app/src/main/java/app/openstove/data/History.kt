@@ -169,9 +169,9 @@ object History {
             .apply()
     }
 
-    private class Fill(val t: Long, val kg: Double, val prevAt: Long?, val prevKg: Double?, val bag: Boolean)
+    internal class Fill(val t: Long, val kg: Double, val prevAt: Long?, val prevKg: Double?, val bag: Boolean)
 
-    private fun fills(ctx: Context): List<Fill> =
+    internal fun fills(ctx: Context): List<Fill> =
         (prefs(ctx).getString("bag_log", "") ?: "").split(',').mapNotNull { e ->
             val f = e.split(':')
             val t = f.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null

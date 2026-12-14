@@ -1,0 +1,1 @@
+History: new “Export” button. It saves a CSV file in Downloads with every reading (date and time, stove status, power, room temperature, target, flue temperature, hour counter, estimated tank level), plus fills and incidents. Opens in LibreOffice or Excel, handy to check your stove's real consumption.

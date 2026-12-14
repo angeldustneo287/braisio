@@ -1,0 +1,1 @@
+Histórico: novo botão «Exportar». Guarda um ficheiro CSV em Transferências com cada leitura (data e hora, estado da salamandra, potência, temperatura da divisão, objetivo, fumos, contador de horas, nível estimado do depósito), além dos enchimentos e incidentes. Abre com LibreOffice ou Excel, útil para verificar o consumo real.

@@ -113,6 +113,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 d</string>
     <string name="hist_empty">Not enough readings yet: the history fills up on its own (every 15 min, even when the app is closed).</string>
+    <string name="export_btn">Export</string>
+    <string name="export_history">Export history</string>
+    <string name="export_done">Saved in Downloads: %1$s</string>
+    <string name="export_failed">Export failed</string>
     <string name="yesterday">Yesterday</string>
     <string name="prev_period">Previous</string>
     <string name="next_period">Next</string>

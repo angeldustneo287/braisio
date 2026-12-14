@@ -1,0 +1,1 @@
+Historial: nuevo botón «Exportar». Guarda un archivo CSV en Descargas con cada lectura (fecha y hora, estado de la estufa, potencia, temperatura de la sala, objetivo, humos, contador de horas, nivel estimado del depósito), además de los llenados y las incidencias. Se abre con LibreOffice o Excel, útil para comprobar el consumo real de la estufa.

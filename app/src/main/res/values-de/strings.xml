@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 T</string>
     <string name="hist_empty">Noch nicht genug Messwerte: Der Verlauf füllt sich von selbst (alle 15 min, auch bei geschlossener App).</string>
+    <string name="export_btn">Exportieren</string>
+    <string name="export_history">Verlauf exportieren</string>
+    <string name="export_done">In Downloads gespeichert: %1$s</string>
+    <string name="export_failed">Export fehlgeschlagen</string>
     <string name="yesterday">Gestern</string>
     <string name="prev_period">Zurück</string>
     <string name="next_period">Weiter</string>

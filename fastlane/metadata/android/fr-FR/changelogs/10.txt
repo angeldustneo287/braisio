@@ -1,0 +1,1 @@
+Historique : nouveau bouton « Exporter ». Il enregistre un fichier CSV dans Téléchargements avec chaque relevé (date et heure, état du poêle, puissance, température de la pièce, objectif, fumées, compteur d'heures, niveau estimé du réservoir), ainsi que les pleins et les incidents. S'ouvre avec LibreOffice ou Excel, pratique pour vérifier la consommation réelle de son poêle.

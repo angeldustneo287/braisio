@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 g</string>
     <string name="hist_empty">Non ci sono ancora abbastanza rilevazioni: lo storico si riempie da solo (ogni 15 min, anche con l\'app chiusa).</string>
+    <string name="export_btn">Esporta</string>
+    <string name="export_history">Esporta la cronologia</string>
+    <string name="export_done">Salvato in Download: %1$s</string>
+    <string name="export_failed">Esportazione non riuscita</string>
     <string name="yesterday">Ieri</string>
     <string name="prev_period">Precedente</string>
     <string name="next_period">Successivo</string>

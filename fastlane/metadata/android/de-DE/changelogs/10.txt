@@ -1,0 +1,1 @@
+Verlauf: neue Schaltfläche „Exportieren“. Sie speichert eine CSV-Datei in Downloads mit jeder Messung (Datum und Uhrzeit, Ofenstatus, Leistung, Raumtemperatur, Ziel, Abgas, Betriebsstunden, geschätzter Tankfüllstand) sowie Füllungen und Störungen. Öffnet sich mit LibreOffice oder Excel, praktisch zum Prüfen des echten Verbrauchs.

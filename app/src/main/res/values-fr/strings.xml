@@ -112,6 +112,10 @@
     <string name="d24">24 h</string>
     <string name="d7">7 j</string>
     <string name="hist_empty">Pas encore assez de relevés : l\'historique se remplit tout seul (toutes les 15 min, même appli fermée).</string>
+    <string name="export_btn">Exporter</string>
+    <string name="export_history">Exporter l\'historique</string>
+    <string name="export_done">Enregistré dans Téléchargements : %1$s</string>
+    <string name="export_failed">Échec de l\'export</string>
     <string name="yesterday">Hier</string>
     <string name="prev_period">Précédent</string>
     <string name="next_period">Suivant</string>

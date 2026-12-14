@@ -1,0 +1,1 @@
+Störungen: Erkennt Braisio einen Alarm des Ofens, zeigt eine Karte oben im Bildschirm Ursache und Prüfschritte, auch wenn der Ofen inzwischen neu gestartet wurde. Tippe auf „Gesehen“, um sie auszublenden. Solange der Ofen läuft, prüft Braisio ihn jetzt alle 15 Minuten, auch im Standby (vorher: etwa stündlich), damit Alarme wie E7 (keine Pellets) nicht mehr verpasst werden.

@@ -79,9 +79,9 @@ object Alerts {
     fun timerDone(ctx: Context, text: String) = post(ctx, 5, tr(R.string.timer), text)
 
     /** Notification discrète exigée par Android < 12 pendant l'envoi du minuteur. */
-    fun workingInfo(ctx: Context) = androidx.work.ForegroundInfo(
+    fun workingInfo(ctx: Context, title: String = tr(R.string.timer_running)) = androidx.work.ForegroundInfo(
         6, NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle(tr(R.string.timer_running)).setPriority(NotificationCompat.PRIORITY_LOW).build(),
+            .setContentTitle(title).setPriority(NotificationCompat.PRIORITY_LOW).build(),
     )
 
     fun test(ctx: Context) = post(ctx, 99, tr(R.string.test_title), tr(R.string.test_text))

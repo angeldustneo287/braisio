@@ -226,6 +226,9 @@
     <string name="test_text">Riceverai qui un avviso in caso di allarme o pellet in esaurimento.</string>
     <string name="alarm_title">Allarme %1$s · %2$s</string>
     <string name="alarm_generic">stufa in allarme</string>
+    <string name="incident_title">Anomalia %1$s · %2$s</string>
+    <string name="incident_details">Dettagli</string>
+    <string name="incident_seen">Visto</string>
     <string name="alarm_text_generic">La stufa è andata in allarme.</string>
     <string name="no_pellets_t">Pellet esaurito</string>
     <string name="no_pellets">Il serbatoio è vuoto: riempilo prima che la stufa si spenga.</string>

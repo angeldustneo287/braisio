@@ -226,6 +226,9 @@
     <string name="test_text">Será avisado aqui em caso de alarme ou pellets baixos.</string>
     <string name="alarm_title">Alarme %1$s · %2$s</string>
     <string name="alarm_generic">salamandra em alarme</string>
+    <string name="incident_title">Incidente %1$s · %2$s</string>
+    <string name="incident_details">Detalhes</string>
+    <string name="incident_seen">Visto</string>
     <string name="alarm_text_generic">A salamandra entrou em alarme.</string>
     <string name="no_pellets_t">Sem pellets</string>
     <string name="no_pellets">O depósito está vazio: encha-o antes que a salamandra se apague.</string>

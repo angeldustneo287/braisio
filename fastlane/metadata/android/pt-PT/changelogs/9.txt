@@ -1,0 +1,1 @@
+Incidentes: quando o Braisio vê um alarme da salamandra, um cartão no topo do ecrã mostra a causa e o que verificar, mesmo que a salamandra tenha sido reiniciada. Toque em «Visto» para o fechar. Enquanto a salamandra funciona, o Braisio verifica-a a cada 15 minutos, mesmo com o telefone em repouso (antes: cerca de uma vez por hora), para não perder alarmes como E7 (sem pellets).

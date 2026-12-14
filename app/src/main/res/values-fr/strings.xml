@@ -226,6 +226,9 @@
     <string name="test_text">Tu seras prévenu ici en cas d\'alarme ou de granulés bas.</string>
     <string name="alarm_title">Alarme %1$s · %2$s</string>
     <string name="alarm_generic">poêle en alarme</string>
+    <string name="incident_title">Incident %1$s · %2$s</string>
+    <string name="incident_details">Détails</string>
+    <string name="incident_seen">Vu</string>
     <string name="alarm_text_generic">Le poêle s\'est mis en alarme.</string>
     <string name="no_pellets_t">Plus de granulés</string>
     <string name="no_pellets">Le réservoir est vide : remplis-le avant que le poêle ne s\'éteigne.</string>

@@ -227,6 +227,9 @@
     <string name="test_text">You will be notified here of alarms or low pellets.</string>
     <string name="alarm_title">Alarm %1$s · %2$s</string>
     <string name="alarm_generic">stove in alarm</string>
+    <string name="incident_title">Incident %1$s · %2$s</string>
+    <string name="incident_details">Details</string>
+    <string name="incident_seen">Seen</string>
     <string name="alarm_text_generic">The stove has gone into alarm.</string>
     <string name="no_pellets_t">Out of pellets</string>
     <string name="no_pellets">The tank is empty: fill it before the stove goes out.</string>

@@ -23,6 +23,8 @@ import java.util.concurrent.TimeUnit
 
 /** Lit le poêle et met les widgets à jour. */
 class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun getForegroundInfo() = app.openstove.data.Alerts.workingInfo(applicationContext, tr(R.string.asking))
+
     override suspend fun doWork(): Result {
         if (Session.credentials == null) {
             WidgetState.update(applicationContext) { WidgetState(headline = tr(R.string.open_to_login)) }
@@ -33,7 +35,9 @@ class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             val stove = Stove.from(Bridge.read(dev))
             WidgetState.push(applicationContext, stove)
             runCatching { app.openstove.data.History.record(applicationContext, stove) }
+            runCatching { app.openstove.data.Incidents.record(applicationContext, stove) }
             app.openstove.data.Alerts.onReading(applicationContext, stove)
+            runCatching { app.openstove.data.Watch.arm(applicationContext, stove) }
             // Alarme de fin d'absence manquée (redémarrage, appli arrêtée) : on rattrape.
             if (app.openstove.data.Vacation.due(applicationContext)) app.openstove.data.Vacation.enqueueRestore(applicationContext)
             Result.success()

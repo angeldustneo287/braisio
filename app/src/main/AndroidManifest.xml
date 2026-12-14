@@ -27,6 +27,7 @@
         </activity>
 
         <receiver android:name=".data.VacationReceiver" android:exported="false" />
+        <receiver android:name=".data.WatchReceiver" android:exported="false" />
 
         <receiver android:name=".widget.TimerReceiver" android:exported="false">
             <intent-filter>

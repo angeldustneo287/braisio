@@ -226,6 +226,9 @@
     <string name="test_text">Hier wirst du bei Alarm oder wenig Pellets benachrichtigt.</string>
     <string name="alarm_title">Alarm %1$s · %2$s</string>
     <string name="alarm_generic">Ofen im Alarm</string>
+    <string name="incident_title">Störung %1$s · %2$s</string>
+    <string name="incident_details">Details</string>
+    <string name="incident_seen">Gesehen</string>
     <string name="alarm_text_generic">Der Ofen hat einen Alarm ausgelöst.</string>
     <string name="no_pellets_t">Keine Pellets mehr</string>
     <string name="no_pellets">Der Tank ist leer: Fülle ihn, bevor der Ofen ausgeht.</string>

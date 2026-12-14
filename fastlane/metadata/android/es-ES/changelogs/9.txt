@@ -1,0 +1,1 @@
+Incidencias: cuando Braisio ve una alarma de la estufa, una tarjeta arriba de la pantalla muestra la causa y qué revisar, aunque la estufa se haya reiniciado. Toca «Visto» para quitarla. Mientras la estufa funciona, Braisio la comprueba cada 15 minutos, incluso con el teléfono en reposo (antes: una vez por hora), para no perder alarmas como E7 (sin pellets).

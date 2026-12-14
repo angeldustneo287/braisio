@@ -226,6 +226,9 @@
     <string name="test_text">Recibirás aquí un aviso en caso de alarma o pellets bajos.</string>
     <string name="alarm_title">Alarma %1$s · %2$s</string>
     <string name="alarm_generic">estufa en alarma</string>
+    <string name="incident_title">Incidencia %1$s · %2$s</string>
+    <string name="incident_details">Detalles</string>
+    <string name="incident_seen">Visto</string>
     <string name="alarm_text_generic">La estufa ha entrado en alarma.</string>
     <string name="no_pellets_t">Sin pellets</string>
     <string name="no_pellets">El depósito está vacío: llénalo antes de que la estufa se apague.</string>

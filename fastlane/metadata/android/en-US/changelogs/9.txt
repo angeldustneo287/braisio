@@ -1,0 +1,1 @@
+Incidents: when Braisio sees a stove alarm, a card at the top of the screen shows the cause and what to check, even if the stove has been restarted since. Tap “Seen” to dismiss it. While the stove is running, Braisio now checks it every 15 minutes, even when the phone is asleep (before: about once an hour), so alarms such as E7 (out of pellets) are no longer missed.

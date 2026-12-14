@@ -89,6 +89,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     var menu by remember { mutableStateOf(false) }
     var confirmPower by remember { mutableStateOf<Boolean?>(null) }
     var showCodes by remember { mutableStateOf(false) }
+    var codesFor by remember { mutableStateOf<String?>(null) }
     var showPlans by remember { mutableStateOf(false) }
     var showScale by remember { mutableStateOf(false) }
     var showNotifs by remember { mutableStateOf(false) }
@@ -115,7 +116,8 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     }
 
     if (showCodes) {
-        AlarmsScreen(current = stove?.takeIf { it.hasAlarm }?.alarmLabel, onBack = { showCodes = false })
+        AlarmsScreen(current = stove?.takeIf { it.hasAlarm }?.alarmLabel ?: codesFor,
+            onBack = { showCodes = false; codesFor = null })
         return
     }
 
@@ -178,6 +180,10 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     Text("$it…", fontSize = 12.sp, color = FlamePale)
                 }
             }
+        }
+
+        vm.incident?.let { inc ->
+            IncidentCard(inc, onDetails = { codesFor = inc.code; showCodes = true }, onSeen = { vm.incidentSeen() })
         }
 
         PullToRefreshBox(
@@ -836,4 +842,35 @@ private fun TimerDialog(on: Boolean, onDismiss: () -> Unit, onSet: (Long) -> Uni
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
+}
+
+/** Dernière alarme, gardée même si le poêle a été relancé, jusqu'à « Vu ». */
+@Composable
+private fun IncidentCard(inc: app.openstove.data.Incident, onDetails: () -> Unit, onSeen: () -> Unit) {
+    val info = app.openstove.data.Alarms.info(inc.code)
+    val z = java.time.Instant.ofEpochMilli(inc.at).atZone(java.time.ZoneId.systemDefault())
+    val time = z.format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT))
+    val day = z.toLocalDate()
+    val now = java.time.LocalDate.now()
+    val whenTxt = when (day) {
+        now -> tr(R.string.today_c)
+        now.minusDays(1) -> tr(R.string.yesterday)
+        else -> day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
+    } + " " + tr(R.string.at_clock, time)
+    val shape = RoundedCornerShape(16.dp)
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().clip(shape)
+        .background(Danger.copy(alpha = 0.12f)).border(1.dp, Danger.copy(alpha = 0.5f), shape)
+        .padding(start = 14.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+        Text("⚠ " + tr(R.string.incident_title, inc.code, info?.title ?: tr(R.string.alarm_generic)),
+            color = Danger, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(whenTxt, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        info?.what?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 6.dp)) }
+        info?.you?.firstOrNull()?.let { Text("→ $it", fontSize = 13.sp, color = FlamePale,
+            modifier = Modifier.padding(top = 4.dp)) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            TextButton(onClick = onDetails) { Text(tr(R.string.incident_details)) }
+            TextButton(onClick = onSeen) { Text(tr(R.string.incident_seen), fontWeight = FontWeight.SemiBold) }
+        }
+    }
 }

@@ -1,0 +1,1 @@
+Anomalie: quando Braisio vede un allarme della stufa, una scheda in cima allo schermo mostra la causa e cosa controllare, anche se la stufa è stata riavviata. Tocca «Visto» per chiuderla. Mentre la stufa è in funzione, Braisio la controlla ogni 15 minuti, anche con il telefono in standby (prima: circa una volta all'ora), per non perdere allarmi come E7 (pellet finito).

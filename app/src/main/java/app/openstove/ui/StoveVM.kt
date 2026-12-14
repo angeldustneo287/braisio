@@ -266,6 +266,20 @@ class StoveVM : ViewModel() {
         stove = s
         runCatching { app.openstove.widget.WidgetState.push(app.openstove.PoeleApp.ctx, s) }
         runCatching { app.openstove.data.History.record(app.openstove.PoeleApp.ctx, s) }
+        runCatching {
+            app.openstove.data.Incidents.record(app.openstove.PoeleApp.ctx, s)
+            incident = app.openstove.data.Incidents.unseen(app.openstove.PoeleApp.ctx)
+        }
+        runCatching { app.openstove.data.Watch.arm(app.openstove.PoeleApp.ctx, s) }
+    }
+
+    /** Dernier incident (alarme) pas encore marqué « Vu ». */
+    var incident by mutableStateOf(runCatching { app.openstove.data.Incidents.unseen(app.openstove.PoeleApp.ctx) }.getOrNull())
+        private set
+
+    fun incidentSeen() {
+        app.openstove.data.Incidents.markSeen(app.openstove.PoeleApp.ctx)
+        incident = null
     }
 
     fun clearError() {

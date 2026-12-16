@@ -1,0 +1,1 @@
+Recalibration automatique : quand le poêle s'arrête faute de granulés (E7, E9 ou E14) après un « Plein fait », Braisio compare ce qui a vraiment brûlé à son estimation et ajuste tout seul la consommation (P1 et P4). Le réservoir passe à 0 kg et une notification indique la correction. Des garde-fous ignorent les alarmes sans rapport et les pleins oubliés.

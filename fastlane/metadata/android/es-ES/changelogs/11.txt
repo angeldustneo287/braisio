@@ -1,0 +1,1 @@
+Recalibración automática: cuando la estufa se detiene por falta de pellets (E7, E9 o E14) tras un «Depósito lleno», Braisio compara lo que realmente se quemó con su estimación y ajusta solo el consumo (P1 y P4). El depósito pasa a 0 kg y una notificación indica la corrección. Hay controles que ignoran alarmas sin relación y llenados olvidados.

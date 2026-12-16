@@ -54,6 +54,39 @@ object History {
 
     val profile: Triple<Double, Double, Double> get() = Triple(TANK_KG, kgMin, kgMax)
 
+    /** Alarmes qui signalent presque toujours un réservoir vide (flamme éteinte, échec d'allumage). */
+    private val EMPTY_CODES = setOf("E7", "E9", "E14")
+
+    /**
+     * Recalibration automatique : le poêle vient de s'arrêter faute de granulés après un plein noté.
+     * Tout ce qui était dans le réservoir a donc brûlé : on compare à l'estimation et on corrige la
+     * consommation (P1 et P4 du même facteur). Ignoré si l'écart est invraisemblable (plein oublié,
+     * alarme sans rapport) ou si on a brûlé moins de la moitié du réservoir depuis le plein.
+     * Renvoie le facteur appliqué, ou null.
+     */
+    fun calibrateOnEmpty(ctx: Context, code: String, at: Long): Double? = synchronized(lock) {
+        if (code !in EMPTY_CODES) return null
+        val (fillAt, fillKg) = lastFill(ctx) ?: return null
+        if (fillKg < 3.0 || at <= fillAt) return null
+        val estimated = burned(load(ctx, fillAt - 3_600_000), fillAt, at).second
+        if (estimated < fillKg * 0.5) return null
+        val factor = fillKg / estimated
+        if (factor !in 0.6..1.6) return null
+        val p = prefs(ctx)
+        saveProfile(ctx, TANK_KG.toFloat(), (kgMin * factor).toFloat(), (kgMax * factor).toFloat())
+        // Réservoir vide maintenant ; on garde la trace de la recalibration
+        p.edit().putLong("fill_at", at).putFloat("fill_kg", 0f)
+            .putLong("calib_at", at).putFloat("calib_factor", factor.toFloat()).apply()
+        return factor
+    }
+
+    /** Dernière recalibration automatique : (instant, facteur), ou null. */
+    fun lastCalibration(ctx: Context): Pair<Long, Double>? {
+        val p = prefs(ctx)
+        val t = p.getLong("calib_at", 0L).takeIf { it > 0 } ?: return null
+        return t to p.getFloat("calib_factor", 1f).toDouble()
+    }
+
     fun rate(power: Int): Double = kgMin + (kgMax - kgMin) * (power.coerceIn(1, 4) - 1) / 3.0
 
     private fun file(ctx: Context) = File(ctx.filesDir, "history.csv")

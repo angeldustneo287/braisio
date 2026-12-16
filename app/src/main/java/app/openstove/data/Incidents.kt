@@ -37,6 +37,8 @@ object Incidents {
         if (p.getString("active", null) == code) return
         p.edit().putString("active", code).apply()
         save(ctx, all(ctx) + Incident(now, code, false))
+        // Panne de granulés après un plein noté : on recale l'estimation de consommation
+        runCatching { History.calibrateOnEmpty(ctx, code, now) }.getOrNull()?.let { f -> Alerts.calibrated(ctx, f) }
     }
 
     /** Dernier incident pas encore vu, ou null. */

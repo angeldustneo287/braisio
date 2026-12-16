@@ -1,0 +1,1 @@
+Automatische Kalibrierung: Stoppt der Ofen nach „Tank voll“ wegen fehlender Pellets (E7, E9 oder E14), vergleicht Braisio den echten Verbrauch mit der Schätzung und passt die Werte (P1 und P4) selbst an. Der Tank wird auf 0 kg gesetzt, eine Benachrichtigung zeigt die Korrektur. Schutzregeln ignorieren fremde Alarme und vergessene Füllungen.

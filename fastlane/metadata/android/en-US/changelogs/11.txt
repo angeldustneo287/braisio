@@ -1,0 +1,1 @@
+Automatic recalibration: when the stove stops for lack of pellets (E7, E9 or E14) after “Tank full”, Braisio compares what really burned with its estimate and adjusts the consumption values (P1 and P4) on its own. The tank is set to 0 kg and a notification shows the correction. Safeguards ignore unrelated alarms and forgotten fills.

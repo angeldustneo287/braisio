@@ -1,0 +1,1 @@
+Recalibração automática: quando a salamandra pára por falta de pellets (E7, E9 ou E14) após «Depósito cheio», o Braisio compara o que realmente ardeu com a estimativa e ajusta sozinho o consumo (P1 e P4). O depósito passa a 0 kg e uma notificação indica a correção. Há salvaguardas para alarmes sem relação e enchimentos esquecidos.

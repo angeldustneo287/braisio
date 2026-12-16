@@ -121,6 +121,10 @@
     <string name="next_period">Siguiente</string>
     <string name="hist_summary">Calefacción %1$s · ~%2$s kg · sala de %3$s a %4$s °C</string>
     <string name="estimates">Estimaciones: de %1$s kg/h (P1) a %2$s kg/h (P4), depósito %3$s kg (ajustables con ⚙). Lecturas guardadas solo en este teléfono.</string>
+    <string name="calib_t">Consumo recalibrado</string>
+    <string name="calib_text">La estufa se quedó sin pellets tras un llenado: el consumo real fue %1$s %% respecto a la estimación. Nuevos valores: %2$s kg/h (P1) a %3$s kg/h (P4). Llena el depósito y toca «Depósito lleno».</string>
+    <string name="calib_last">Recalibración automática el %1$s: %2$s %% (la estufa se quedó sin pellets tras un llenado).</string>
+    <string name="calib_help">Cada vez que la estufa se detiene por falta de pellets (E7, E9 o E14) tras un «Depósito lleno», Braisio ajusta estos valores solo.</string>
     <string name="tank">Depósito</string>
     <string name="settings_btn">⚙ Ajustes</string>
     <string name="tank_hint">Indica cuándo llenas el depósito: la app estimará lo que queda.</string>

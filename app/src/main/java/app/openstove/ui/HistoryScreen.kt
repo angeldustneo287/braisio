@@ -176,8 +176,14 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             val (tank, lo, hi) = History.profile
             Text(tr(R.string.estimates, kg(lo), kg(hi), kg(tank)),
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 20.dp))
+                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            History.lastCalibration(ctx)?.let { (t, f) ->
+                val pct = Math.round((f - 1) * 100).toInt()
+                val day = History.dayOf(t).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT))
+                Text(tr(R.string.calib_last, day, (if (pct >= 0) "+" else "") + pct),
+                    fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(20.dp))
         }
     }
     if (settings) BagSettings { settings = false; version++ }
@@ -440,6 +446,8 @@ private fun BagSettings(onClose: () -> Unit) {
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                 OutlinedTextField(hi, { hi = dec(it) }, label = { Text(tr(R.string.cons_max)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+                Text(tr(R.string.calib_help), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp))
                 Spacer(Modifier.height(12.dp))
                 Text(tr(R.string.bags), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedTextField(weight, { weight = it.filter(Char::isDigit).take(2) }, label = { Text(tr(R.string.bag_weight)) },

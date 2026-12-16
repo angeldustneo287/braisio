@@ -122,6 +122,10 @@
     <string name="next_period">Next</string>
     <string name="hist_summary">Heating %1$s · ~%2$s kg · room %3$s to %4$s °C</string>
     <string name="estimates">Estimates: %1$s kg/h (P1) to %2$s kg/h (P4), tank %3$s kg (adjust with ⚙). Readings are stored on this phone only.</string>
+    <string name="calib_t">Consumption recalibrated</string>
+    <string name="calib_text">The stove ran out of pellets after a full tank: real consumption was %1$s%% compared to the estimate. New values: %2$s kg/h (P1) to %3$s kg/h (P4). Fill the tank, then tap “Tank full”.</string>
+    <string name="calib_last">Automatic recalibration on %1$s: %2$s%% (stove ran out of pellets after a full tank).</string>
+    <string name="calib_help">Each time the stove stops for lack of pellets (E7, E9 or E14) after a “Tank full”, Braisio adjusts these values on its own.</string>
     <string name="tank">Tank</string>
     <string name="settings_btn">⚙ Settings</string>
     <string name="tank_hint">Tell the app when you fill the tank: it will estimate what is left.</string>

@@ -121,6 +121,10 @@
     <string name="next_period">Seguinte</string>
     <string name="hist_summary">Aquecimento %1$s · ~%2$s kg · divisão de %3$s a %4$s °C</string>
     <string name="estimates">Estimativas: %1$s kg/h (P1) a %2$s kg/h (P4), depósito %3$s kg (ajustáveis com ⚙). Leituras guardadas apenas neste telemóvel.</string>
+    <string name="calib_t">Consumo recalibrado</string>
+    <string name="calib_text">A salamandra ficou sem pellets após um enchimento: o consumo real foi %1$s %% face à estimativa. Novos valores: %2$s kg/h (P1) a %3$s kg/h (P4). Encha o depósito e toque em «Depósito cheio».</string>
+    <string name="calib_last">Recalibração automática em %1$s: %2$s %% (a salamandra ficou sem pellets após um enchimento).</string>
+    <string name="calib_help">Sempre que a salamandra pára por falta de pellets (E7, E9 ou E14) após um «Depósito cheio», o Braisio ajusta estes valores sozinho.</string>
     <string name="tank">Depósito</string>
     <string name="settings_btn">⚙ Definições</string>
     <string name="tank_hint">Indique quando enche o depósito: a app estima o que resta.</string>

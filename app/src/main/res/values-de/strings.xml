@@ -121,6 +121,10 @@
     <string name="next_period">Weiter</string>
     <string name="hist_summary">Heizen %1$s · ~%2$s kg · Raum %3$s bis %4$s °C</string>
     <string name="estimates">Schätzwerte: %1$s kg/h (P1) bis %2$s kg/h (P4), Tank %3$s kg (anpassbar mit ⚙). Messwerte werden nur auf diesem Handy gespeichert.</string>
+    <string name="calib_t">Verbrauch neu kalibriert</string>
+    <string name="calib_text">Dem Ofen sind nach einer Füllung die Pellets ausgegangen: Der echte Verbrauch lag bei %1$s %% gegenüber der Schätzung. Neue Werte: %2$s kg/h (P1) bis %3$s kg/h (P4). Fülle den Tank und tippe auf „Tank voll“.</string>
+    <string name="calib_last">Automatische Kalibrierung am %1$s: %2$s %% (Pellets nach einer Füllung ausgegangen).</string>
+    <string name="calib_help">Jedes Mal, wenn der Ofen nach „Tank voll“ wegen fehlender Pellets stoppt (E7, E9 oder E14), passt Braisio diese Werte selbst an.</string>
     <string name="tank">Tank</string>
     <string name="settings_btn">⚙ Einstellungen</string>
     <string name="tank_hint">Gib an, wann du den Tank füllst: Die App schätzt dann, was übrig ist.</string>

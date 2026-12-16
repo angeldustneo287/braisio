@@ -1,0 +1,1 @@
+Ricalibrazione automatica: quando la stufa si ferma per mancanza di pellet (E7, E9 o E14) dopo un «Pieno fatto», Braisio confronta quanto è davvero bruciato con la stima e regola da solo il consumo (P1 e P4). Il serbatoio passa a 0 kg e una notifica indica la correzione. Alcuni controlli ignorano allarmi non correlati e pieni dimenticati.

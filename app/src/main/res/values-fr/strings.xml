@@ -121,6 +121,10 @@
     <string name="next_period">Suivant</string>
     <string name="hist_summary">Chauffe %1$s · ~%2$s kg · pièce %3$s à %4$s °C</string>
     <string name="estimates">Estimations : %1$s kg/h (P1) à %2$s kg/h (P4), réservoir %3$s kg (réglables avec ⚙). Relevés enregistrés sur ce téléphone uniquement.</string>
+    <string name="calib_t">Consommation recalibrée</string>
+    <string name="calib_text">Le poêle a manqué de granulés après un plein : la consommation réelle était de %1$s %% par rapport à l\'estimation. Nouvelles valeurs : %2$s kg/h (P1) à %3$s kg/h (P4). Remplis le réservoir, puis touche « Plein fait ».</string>
+    <string name="calib_last">Recalibration automatique le %1$s : %2$s %% (le poêle a manqué de granulés après un plein).</string>
+    <string name="calib_help">Chaque fois que le poêle s\'arrête faute de granulés (E7, E9 ou E14) après un « Plein fait », Braisio ajuste ces valeurs tout seul.</string>
     <string name="tank">Réservoir</string>
     <string name="settings_btn">⚙ Réglages</string>
     <string name="tank_hint">Indique quand tu remplis le réservoir : l\'appli estimera ce qu\'il reste.</string>

@@ -84,6 +84,14 @@ object Alerts {
             .setContentTitle(title).setPriority(NotificationCompat.PRIORITY_LOW).build(),
     )
 
+    /** Après une recalibration automatique de la consommation. */
+    fun calibrated(ctx: Context, factor: Double) {
+        val (_, lo, hi) = History.profile
+        val pct = Math.round((factor - 1) * 100).toInt()
+        post(ctx, 8, tr(R.string.calib_t), tr(R.string.calib_text, (if (pct >= 0) "+" else "") + pct,
+            "%.2f".format(lo), "%.2f".format(hi)))
+    }
+
     fun test(ctx: Context) = post(ctx, 99, tr(R.string.test_title), tr(R.string.test_text))
 
     /** Après une lecture réussie. */

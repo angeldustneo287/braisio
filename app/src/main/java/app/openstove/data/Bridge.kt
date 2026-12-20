@@ -221,6 +221,8 @@ object Bridge {
         // Registres absents de ce modèle (offset -1) : ignorés.
         val items = all.filter { it.first >= 0 }
         if (items.isEmpty()) return@authed
+        if (items.any { it.first == Reg.ON_OFF && it.third == Reg.OFF })
+            runCatching { Incidents.commandedOff(app.openstove.PoeleApp.ctx) }
         fun arr(f: (Triple<Int, Int, Int>) -> JsonElement) = JsonArray(items.map(f))
         val r = call("deviceRequestWriting", dev.payload(mapOf(
             "Protocol" to JsonPrimitive("RWMSmaster"),

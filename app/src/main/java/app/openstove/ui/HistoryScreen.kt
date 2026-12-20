@@ -432,6 +432,7 @@ private fun BagSettings(onClose: () -> Unit) {
     var tank by remember { mutableStateOf(kg(t0)) }
     var lo by remember { mutableStateOf(kg(lo0)) }
     var hi by remember { mutableStateOf(kg(hi0)) }
+    var ign by remember { mutableStateOf(kg(History.IGNITE_KG)) }
     fun dec(s: String) = s.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(5)
     AlertDialog(
         onDismissRequest = onClose,
@@ -445,6 +446,8 @@ private fun BagSettings(onClose: () -> Unit) {
                 OutlinedTextField(lo, { lo = dec(it) }, label = { Text(tr(R.string.cons_min)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                 OutlinedTextField(hi, { hi = dec(it) }, label = { Text(tr(R.string.cons_max)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+                OutlinedTextField(ign, { ign = dec(it) }, label = { Text(tr(R.string.cons_ignite)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                 Text(tr(R.string.calib_help), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp))
@@ -464,7 +467,8 @@ private fun BagSettings(onClose: () -> Unit) {
                 val t = num(tank)?.takeIf { it in 5f..200f } ?: t0.toFloat()
                 val a = num(lo)?.takeIf { it in 0.1f..10f } ?: lo0.toFloat()
                 val b = num(hi)?.takeIf { it in a..10f } ?: maxOf(a, hi0.toFloat())
-                History.saveProfile(ctx, t, a, b)
+                val g = num(ign)?.takeIf { it in 0f..3f } ?: History.IGNITE_KG.toFloat()
+                History.saveProfile(ctx, t, a, b, g)
                 ctx.bagPrice = price.replace(',', '.').toFloatOrNull() ?: 0f
                 onClose()
             }) { Text("OK") }

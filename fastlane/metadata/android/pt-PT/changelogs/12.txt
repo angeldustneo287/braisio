@@ -1,0 +1,1 @@
+Algumas salamandras desligam-se sozinhas sem pellets, sem alarme: o Braisio deteta e pergunta «Sem pellets?», e recalibra com «Sim, enchi». Cada ignição conta na estimativa. Barra de atalhos em baixo (Histórico, Horários, Ausência, Alertas). Novo ecrã Alertas com o registo das notificações. Cartão Horários só com um horário ativo. Saída de ar esquerda ocultável (Visualização).

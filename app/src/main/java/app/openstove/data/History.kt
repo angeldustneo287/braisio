@@ -34,28 +34,33 @@ object History {
     const val DEFAULT_TANK = 15.5f
     const val DEFAULT_MIN = 0.77f
     const val DEFAULT_MAX = 1.89f
+    /** Granulés brûlés par un allumage (charge initiale + phases I/II), mesuré sur un P122 T TOP. */
+    const val DEFAULT_IGNITE = 0.6f
 
     /** Capacité du réservoir (kg) et consommation (kg/h) à P1 et P4 : relus au démarrage. */
     var TANK_KG = DEFAULT_TANK.toDouble(); private set
     private var kgMin = DEFAULT_MIN.toDouble()
     private var kgMax = DEFAULT_MAX.toDouble()
+    var IGNITE_KG = DEFAULT_IGNITE.toDouble(); private set
 
     fun init(ctx: Context) {
         val p = prefs(ctx)
         TANK_KG = p.getFloat("tank_kg", DEFAULT_TANK).toDouble()
         kgMin = p.getFloat("rate_min", DEFAULT_MIN).toDouble()
         kgMax = p.getFloat("rate_max", DEFAULT_MAX).toDouble()
+        IGNITE_KG = p.getFloat("ignite_kg", DEFAULT_IGNITE).toDouble()
     }
 
-    fun saveProfile(ctx: Context, tank: Float, min: Float, max: Float) {
-        prefs(ctx).edit().putFloat("tank_kg", tank).putFloat("rate_min", min).putFloat("rate_max", max).apply()
+    fun saveProfile(ctx: Context, tank: Float, min: Float, max: Float, ignite: Float = IGNITE_KG.toFloat()) {
+        prefs(ctx).edit().putFloat("tank_kg", tank).putFloat("rate_min", min).putFloat("rate_max", max)
+            .putFloat("ignite_kg", ignite).apply()
         init(ctx)
     }
 
     val profile: Triple<Double, Double, Double> get() = Triple(TANK_KG, kgMin, kgMax)
 
     /** Alarmes qui signalent presque toujours un réservoir vide (flamme éteinte, échec d'allumage). */
-    private val EMPTY_CODES = setOf("E7", "E9", "E14")
+    private val EMPTY_CODES = setOf("E7", "E9", "E14", Incidents.OUT)
 
     /**
      * Recalibration automatique : le poêle vient de s'arrêter faute de granulés après un plein noté.
@@ -73,7 +78,8 @@ object History {
         val factor = fillKg / estimated
         if (factor !in 0.6..1.6) return null
         val p = prefs(ctx)
-        saveProfile(ctx, TANK_KG.toFloat(), (kgMin * factor).toFloat(), (kgMax * factor).toFloat())
+        saveProfile(ctx, TANK_KG.toFloat(), (kgMin * factor).toFloat(), (kgMax * factor).toFloat(),
+            (IGNITE_KG * factor).toFloat())
         // Réservoir vide maintenant ; on garde la trace de la recalibration
         p.edit().putLong("fill_at", at).putFloat("fill_kg", 0f)
             .putLong("calib_at", at).putFloat("calib_factor", factor.toFloat()).apply()
@@ -161,6 +167,8 @@ object History {
             } else 0.0
             val power = if (a.burning) a.power else if (b.burning) b.power else a.power
             f(end, h * share, h * share * rate(power))
+            // Allumage (depuis veille, arrêt ou alarme) : charge de granulés non comptée par la durée
+            if (a.status !in 1..5 && b.status in 1..4 && b.t in from..to) f(b.t, 0.0, IGNITE_KG)
         }
     }
 

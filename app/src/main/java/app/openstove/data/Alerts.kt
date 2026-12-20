@@ -54,7 +54,9 @@ object Alerts {
         Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    private fun post(ctx: Context, id: Int, title: String, text: String) {
+    private fun post(ctx: Context, id: Int, title: String, text: String, code: String? = null) {
+        // Gardé dans le journal (écran Alertes), même si Android bloque les notifications
+        if (id != 99) runCatching { Journal.add(ctx, title, text, code) }
         if (!allowed(ctx)) return
         val open = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
@@ -84,6 +86,11 @@ object Alerts {
             .setContentTitle(title).setPriority(NotificationCompat.PRIORITY_LOW).build(),
     )
 
+    /** Le poêle s'est éteint tout seul (réservoir vide le plus souvent). */
+    fun stoppedAlone(ctx: Context) {
+        if (ctx.pelletsOn) post(ctx, ID_PELLETS, tr(R.string.out_t), tr(R.string.out_text))
+    }
+
     /** Après une recalibration automatique de la consommation. */
     fun calibrated(ctx: Context, factor: Double) {
         val (_, lo, hi) = History.profile
@@ -110,7 +117,7 @@ object Alerts {
         } else if (alarm != sentAlarm && ctx.alarmOn) {
             val info = Alarms.info(alarm)
             val tip = info?.you?.firstOrNull()?.let { "\n→ $it" } ?: ""
-            post(ctx, ID_ALARM, tr(R.string.alarm_title, alarm, info?.title ?: tr(R.string.alarm_generic)), (info?.what ?: tr(R.string.alarm_text_generic)) + tip)
+            post(ctx, ID_ALARM, tr(R.string.alarm_title, alarm, info?.title ?: tr(R.string.alarm_generic)), (info?.what ?: tr(R.string.alarm_text_generic)) + tip, alarm)
             p.edit().putString("alarm_sent", alarm).apply()
         }
         // Granulés

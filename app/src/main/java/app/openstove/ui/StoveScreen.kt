@@ -1,5 +1,12 @@
 package app.openstove.ui
 
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.automirrored.filled.List
 import app.openstove.R
 import app.openstove.tr
 
@@ -96,6 +103,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     var showHistory by remember { mutableStateOf(false) }
     var showVacation by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
+    var showDuct by remember { mutableStateOf(app.openstove.data.Session.showLeftDuct) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     NotificationPermission()
     val uiScale = LocalUiScale.current
@@ -121,6 +129,11 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         return
     }
 
+    if (showNotifs) {
+        AlertsScreen(onBack = { showNotifs = false }, onCode = { codesFor = it; showCodes = true })
+        return
+    }
+
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         // Barre du haut
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp),
@@ -138,18 +151,6 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     Icon(Icons.Default.MoreVert, tr(R.string.menu), tint = FlameSky)
                 }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_plans)) }, onClick = {
-                        menu = false; showPlans = true
-                    })
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_vacation)) }, onClick = {
-                        menu = false; showVacation = true
-                    })
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_history)) }, onClick = {
-                        menu = false; showHistory = true
-                    })
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_notifs)) }, onClick = {
-                        menu = false; showNotifs = true
-                    })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_clock)) }, onClick = {
                         menu = false; vm.syncClockNow()
                     })
@@ -183,7 +184,8 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         }
 
         vm.incident?.let { inc ->
-            IncidentCard(inc, onDetails = { codesFor = inc.code; showCodes = true }, onSeen = { vm.incidentSeen() })
+            IncidentCard(inc, onDetails = { codesFor = inc.code; showCodes = true }, onSeen = { vm.incidentSeen() },
+                onRefilled = { vm.incidentRefilled() })
         }
 
         PullToRefreshBox(
@@ -201,12 +203,25 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     }
                 }
                 else -> Dashboard(stove, vm, onPower = { confirmPower = it }, onPlans = { showPlans = true },
-                    onHistory = { showHistory = true })
+                    onHistory = { showHistory = true }, showDuct = showDuct)
             }
+        }
+        // Raccourcis en bas de l'écran
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            windowInsets = androidx.compose.foundation.layout.WindowInsets(0)) {
+            @Composable
+            fun RowScope.Item(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) =
+                NavigationBarItem(selected = false, onClick = onClick,
+                    icon = { Icon(icon, null, tint = FlameSky) },
+                    label = { Text(label, fontSize = 11.sp, color = FlamePale, maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) })
+            Item(Icons.AutoMirrored.Filled.List, tr(R.string.nav_history)) { showHistory = true }
+            Item(Icons.Default.DateRange, tr(R.string.nav_plans)) { showPlans = true }
+            Item(Icons.Default.Home, tr(R.string.nav_away)) { showVacation = true }
+            Item(Icons.Default.Notifications, tr(R.string.nav_notifs)) { showNotifs = true }
         }
     }
 
-    if (showNotifs) NotificationsDialog { showNotifs = false }
     if (showAbout) AboutDialog { showAbout = false }
 
     if (showScale) {
@@ -231,6 +246,15 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                         ) {
                             Text(name, Modifier.weight(1f), color = if (sel) FlameSky else MaterialTheme.colorScheme.onSurface)
                             if (sel) Text("✓", color = FlameSky)
+                        }
+                    }
+                    if (stove?.setpointLeft != null) {
+                        Spacer(Modifier.height(8.dp))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(tr(R.string.show_left_duct), Modifier.weight(1f))
+                            androidx.compose.material3.Switch(showDuct, {
+                                showDuct = it; app.openstove.data.Session.showLeftDuct = it
+                            }, colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = FlameBlue))
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -323,7 +347,8 @@ private fun Message(text: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans: () -> Unit, onHistory: () -> Unit) {
+private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans: () -> Unit, onHistory: () -> Unit,
+                      showDuct: Boolean = true) {
     val busy = vm.sending != null
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
@@ -352,7 +377,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         PowerCard(s, busy) { vm.setPower(it) }
         if (s.energyStop != null && s.energyStart != null) {
             Spacer(Modifier.height(GAP))
-            s.setpointLeft?.let { left ->
+            s.setpointLeft?.takeIf { showDuct }?.let { left ->
                 Card(Modifier.padding(bottom = GAP)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -388,6 +413,8 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
             Tile(tr(R.string.service), if (svc != null && thr != null) "${svc}/${thr} h" else "—",
                 if (svc != null && thr != null && svc >= thr) Ember else FlamePale, Modifier.weight(1f))
         }
+        // Carte des plannings seulement s'il y en a un d'actif (sinon : icône Plannings en bas)
+        if (s.programs.any { it.enabled && !it.isEmpty }) {
         Spacer(Modifier.height(GAP))
         Box(Modifier.clickable(onClick = onPlans)) {
             Card {
@@ -399,6 +426,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
                     Text("›", fontSize = 24.sp, color = FlameSky, modifier = Modifier.padding(start = 8.dp))
                 }
             }
+        }
         }
         Spacer(Modifier.height(14.dp))
 
@@ -684,50 +712,6 @@ private fun NotificationPermission() {
     }
 }
 
-@Composable
-private fun NotificationsDialog(onClose: () -> Unit) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    with(app.openstove.data.Alerts) {
-        var alarm by remember { mutableStateOf(ctx.alarmOn) }
-        var pellets by remember { mutableStateOf(ctx.pelletsOn) }
-        var service by remember { mutableStateOf(ctx.serviceOn) }
-        val allowed = allowed(ctx)
-        AlertDialog(
-            onDismissRequest = onClose,
-            title = { Text(tr(R.string.menu_notifs)) },
-            text = {
-                Column {
-                    Text(tr(R.string.notif_info),
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.height(10.dp))
-                    @Composable
-                    fun line(label: String, value: Boolean, set: (Boolean) -> Unit) {
-                        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(label, Modifier.weight(1f))
-                            androidx.compose.material3.Switch(value, set,
-                                colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = FlameBlue))
-                        }
-                    }
-                    line(tr(R.string.notif_alarm), alarm) { alarm = it; ctx.alarmOn = it }
-                    line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
-                    line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
-                    if (!allowed) {
-                        Spacer(Modifier.height(8.dp))
-                        Text(tr(R.string.notif_blocked),
-                            fontSize = 13.sp, color = Ember)
-                        TextButton(onClick = {
-                            ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName))
-                        }) { Text(tr(R.string.open_settings)) }
-                    } else {
-                        TextButton(onClick = { test(ctx) }) { Text(tr(R.string.notif_test_btn)) }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = onClose) { Text("OK") } },
-        )
-    }
-}
 
 
 /** Chargement de la vis à granulés (poêle éteint et froid) : lancement, compte à rebours, brasier à vider. */
@@ -846,7 +830,9 @@ private fun TimerDialog(on: Boolean, onDismiss: () -> Unit, onSet: (Long) -> Uni
 
 /** Dernière alarme, gardée même si le poêle a été relancé, jusqu'à « Vu ». */
 @Composable
-private fun IncidentCard(inc: app.openstove.data.Incident, onDetails: () -> Unit, onSeen: () -> Unit) {
+private fun IncidentCard(inc: app.openstove.data.Incident, onDetails: () -> Unit, onSeen: () -> Unit,
+                         onRefilled: () -> Unit) {
+    val out = inc.code == app.openstove.data.Incidents.OUT
     val info = app.openstove.data.Alarms.info(inc.code)
     val z = java.time.Instant.ofEpochMilli(inc.at).atZone(java.time.ZoneId.systemDefault())
     val time = z.format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT))
@@ -861,16 +847,23 @@ private fun IncidentCard(inc: app.openstove.data.Incident, onDetails: () -> Unit
     Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().clip(shape)
         .background(Danger.copy(alpha = 0.12f)).border(1.dp, Danger.copy(alpha = 0.5f), shape)
         .padding(start = 14.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
-        Text("⚠ " + tr(R.string.incident_title, inc.code, info?.title ?: tr(R.string.alarm_generic)),
+        Text("⚠ " + if (out) tr(R.string.out_t) else tr(R.string.incident_title, inc.code, info?.title ?: tr(R.string.alarm_generic)),
             color = Danger, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(whenTxt, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (out) Text(tr(R.string.out_question), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 6.dp))
         info?.what?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(top = 6.dp)) }
         info?.you?.firstOrNull()?.let { Text("→ $it", fontSize = 13.sp, color = FlamePale,
             modifier = Modifier.padding(top = 4.dp)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            TextButton(onClick = onDetails) { Text(tr(R.string.incident_details)) }
-            TextButton(onClick = onSeen) { Text(tr(R.string.incident_seen), fontWeight = FontWeight.SemiBold) }
+            if (out) {
+                TextButton(onClick = onSeen) { Text(tr(R.string.out_no)) }
+                TextButton(onClick = onRefilled) { Text(tr(R.string.out_yes), fontWeight = FontWeight.SemiBold) }
+            } else {
+                TextButton(onClick = onDetails) { Text(tr(R.string.incident_details)) }
+                TextButton(onClick = onSeen) { Text(tr(R.string.incident_seen), fontWeight = FontWeight.SemiBold) }
+            }
         }
     }
 }

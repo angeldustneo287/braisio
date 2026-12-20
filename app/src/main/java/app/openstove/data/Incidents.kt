@@ -11,6 +11,8 @@ data class Incident(val at: Long, val code: String, val seen: Boolean)
  */
 object Incidents {
     private const val KEEP = 20
+    /** Pseudo-code : le poêle s'est éteint tout seul (souvent : plus de granulés, sans alarme). */
+    const val OUT = "OUT"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("incidents", Context.MODE_PRIVATE)
 
@@ -29,6 +31,17 @@ object Incidents {
     @Synchronized
     fun record(ctx: Context, s: Stove, now: Long = System.currentTimeMillis()) {
         val p = prefs(ctx)
+        // Arrêt inattendu : de l'allumage / travail vers « Nettoyage final » ou « Éteint », sans ordre
+        // de Braisio ni fin de planning. Certains poêles s'arrêtent ainsi quand le réservoir est vide.
+        val prev = p.getInt("last_status", -1)
+        val prevAt = p.getLong("last_at", 0L)
+        p.edit().putInt("last_status", s.status).putLong("last_at", now).apply()
+        if (prev in 2..5 && s.status in setOf(0, 6) && now - prevAt < 2 * 3_600_000L &&
+            p.getLong("cmd_off_at", 0L) < prevAt - 10 * 60_000L &&
+            !scheduleEnded(s.programs, prevAt, now)) {
+            save(ctx, all(ctx) + Incident(now, OUT, false))
+            runCatching { Alerts.stoppedAlone(ctx) }
+        }
         if (!s.hasAlarm) {
             if (p.contains("active")) p.edit().remove("active").apply()
             return
@@ -39,6 +52,23 @@ object Incidents {
         save(ctx, all(ctx) + Incident(now, code, false))
         // Panne de granulés après un plein noté : on recale l'estimation de consommation
         runCatching { History.calibrateOnEmpty(ctx, code, now) }.getOrNull()?.let { f -> Alerts.calibrated(ctx, f) }
+    }
+
+    /** Braisio vient d'envoyer un ordre d'arrêt (pour ne pas le prendre pour un arrêt inattendu). */
+    fun commandedOff(ctx: Context) = prefs(ctx).edit().putLong("cmd_off_at", System.currentTimeMillis()).apply()
+
+    /** Un planning actif se terminait-il entre [from] et [to] (± 10 min) ? */
+    private fun scheduleEnded(programs: List<Program>, from: Long, to: Long): Boolean {
+        val zone = java.time.ZoneId.systemDefault()
+        val a = java.time.Instant.ofEpochMilli(from - 10 * 60_000L).atZone(zone).toLocalDateTime()
+        val b = java.time.Instant.ofEpochMilli(to + 10 * 60_000L).atZone(zone).toLocalDateTime()
+        return programs.any { p ->
+            p.enabled && !p.isEmpty && (0L..1L).any { back ->
+                val date = b.toLocalDate().minusDays(back)
+                val end = date.atTime(p.stop * 10 / 60 % 24, p.stop * 10 % 60)
+                p.hasDay(date.dayOfWeek.value - 1) && !end.isBefore(a) && !end.isAfter(b)
+            }
+        }
     }
 
     /** Dernier incident pas encore vu, ou null. */

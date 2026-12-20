@@ -40,6 +40,11 @@ object Session {
         get() = prefs.getFloat("ui_scale", 1f)
         set(v) { prefs.edit().putFloat("ui_scale", v).apply() }
 
+    /** Carte « Sortie d'air gauche » : masquable si le poêle la signale mais qu'elle n'est pas installée. */
+    var showLeftDuct: Boolean
+        get() = prefs.getBoolean("show_left_duct", true)
+        set(v) { prefs.edit().putBoolean("show_left_duct", v).apply() }
+
     /** Thème : 0 = comme le téléphone, 1 = clair, 2 = sombre. */
     var theme: Int
         get() = prefs.getInt("theme", 0)

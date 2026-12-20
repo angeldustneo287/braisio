@@ -277,6 +277,19 @@ class StoveVM : ViewModel() {
     var incident by mutableStateOf(runCatching { app.openstove.data.Incidents.unseen(app.openstove.PoeleApp.ctx) }.getOrNull())
         private set
 
+    /** « Oui, j'ai rempli » après un arrêt inattendu : recalibre puis note le plein. */
+    fun incidentRefilled() {
+        val ctx = app.openstove.PoeleApp.ctx
+        val inc = incident ?: return
+        val last = app.openstove.data.History.lastFill(ctx)?.first ?: 0L
+        if (last < inc.at) {
+            app.openstove.data.History.calibrateOnEmpty(ctx, inc.code, inc.at)
+                ?.let { app.openstove.data.Alerts.calibrated(ctx, it) }
+            app.openstove.data.History.addPellets(ctx, app.openstove.data.History.TANK_KG, full = true)
+        }
+        incidentSeen()
+    }
+
     fun incidentSeen() {
         app.openstove.data.Incidents.markSeen(app.openstove.PoeleApp.ctx)
         incident = null

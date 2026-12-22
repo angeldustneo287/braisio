@@ -160,7 +160,23 @@ data class Stove(
     val clock: java.time.LocalDateTime? = null,
     val energyStart: Int? = null,
     val programs: List<Program> = emptyList(),
+    /** Température mesurée par la télécommande ; peut être ancienne si le poêle ne la capte plus. */
+    val remoteTemp: Double? = null,
 ) {
+    /**
+     * Le poêle ne lit plus la température de la pièce : il envoie 0 (télécommande hors de portée,
+     * piles vides, sonde débranchée) ou 255. Aucune alarme n'est levée dans ce cas.
+     */
+    val probeLost: Boolean get() = !validRoom(roomTemp)
+
+    /** Température à afficher : celle du poêle, sinon la dernière de la télécommande, sinon null. */
+    val shownTemp: Double? get() = if (probeLost) remoteTemp else roomTemp
+
+    /** [shownTemp] en texte court pour le widget et la tuile ; « ? » si la sonde est perdue. */
+    val shownTempLabel: String
+        get() = (shownTemp?.let { "%.1f°".format(java.util.Locale.getDefault(), it) } ?: "—") +
+            if (probeLost && shownTemp != null) " ?" else ""
+
     val statusLabel: String get() = STATUS_KEYS[status]?.let { tr(it) } ?: tr(R.string.st_unknown, status)
 
     /** Phrase courte et humaine pour l'en-tête. */
@@ -200,6 +216,9 @@ data class Stove(
     val alarmLabel: String? get() = if (alarm == 0) null else ALARMS[alarm] ?: tr(R.string.code, alarm)
 
     companion object {
+        /** 0 et 127,5 (255 ÷ 2) ne sont pas des mesures : c'est ce qu'envoie une sonde absente. */
+        fun validRoom(t: Double): Boolean = t > 0.0 && t < 127.5
+
         private val STATUS_KEYS = mapOf(
             0 to R.string.sl_0, 1 to R.string.sl_1, 2 to R.string.sl_2, 3 to R.string.sl_3, 4 to R.string.sl_4,
             5 to R.string.sl_5, 6 to R.string.sl_6, 7 to R.string.sl_7, 8 to R.string.sl_8, 9 to R.string.sl_9,
@@ -244,6 +263,7 @@ data class Stove(
                 augerTimer = (v[Reg.AUGER_TIMER] ?: 0) and 0xFF,
                 energyStop = v[Reg.ENERGY_STOP]?.and(0xFF)?.takeIf { it in 0..3 },
                 energyStart = v[Reg.ENERGY_START]?.and(0xFF)?.takeIf { it in 0..3 },
+                remoteTemp = v[Reg.ROOM_TEMP_REMOTE]?.and(0xFF)?.div(2.0)?.takeIf(::validRoom),
             )
         }
     }

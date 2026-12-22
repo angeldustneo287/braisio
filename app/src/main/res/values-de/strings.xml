@@ -393,4 +393,9 @@
     <string name="alarm_e19_what">Eine am Kontakt N.PEL / PELLET angeschlossene externe Sicherheit hat ausgelöst. Der Ofen schaltet ab.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Techniker erforderlich</string>
+    <string name="probe_lost">Fühler verloren</string>
+    <string name="probe_lost_t">Raumtemperatur fehlt</string>
+    <string name="probe_lost_text">Der Ofen empfängt die Raumtemperatur nicht mehr. Er heizt eventuell weiter, ohne dein Ziel zu beachten. Bring die Fernbedienung näher an den Ofen oder wechsle die Batterien. Wenn du nicht zu Hause bist, verringere die Leistung oder schalte den Ofen aus.</string>
+    <string name="probe_remote">Angezeigte Temperatur: letzter Wert der Fernbedienung, eventuell veraltet.</string>
+    <string name="notif_probe">Raumtemperatur fehlt</string>
 </resources>

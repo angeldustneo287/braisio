@@ -1,0 +1,1 @@
+Se a salamandra perder a temperatura ambiente (comando fora de alcance, pilhas gastas), o Braisio mostra «Sonda perdida» e o último valor do comando em vez de um falso 0°, e envia uma notificação. Os falsos 0° já não distorcem o histórico.

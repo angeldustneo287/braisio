@@ -1,0 +1,1 @@
+Wenn der Ofen die Raumtemperatur verliert (Fernbedienung außer Reichweite, leere Batterien), zeigt Braisio „Fühler verloren“ und den letzten Wert der Fernbedienung statt falscher 0° und sendet einen Hinweis. Falsche 0° verfälschen den Verlauf nicht mehr.

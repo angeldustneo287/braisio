@@ -13,7 +13,6 @@ import android.service.quicksettings.TileService
 import app.openstove.MainActivity
 import app.openstove.R
 import app.openstove.data.Stove
-import java.util.Locale
 
 /** Tuile des réglages rapides : température et état du poêle ; un appui ouvre l'appli. */
 class PoeleTile : TileService() {
@@ -46,7 +45,7 @@ class PoeleTile : TileService() {
         /** Appelé à chaque lecture (appli, widget, surveillance). */
         fun save(ctx: Context, s: Stove) {
             ctx.getSharedPreferences("tile", Context.MODE_PRIVATE).edit()
-                .putString("temp", "%.1f°".format(Locale.getDefault(), s.roomTemp))
+                .putString("temp", s.shownTempLabel)
                 .putString("sub", if (s.hasAlarm) tr(R.string.st_alarm, s.alarmLabel ?: "") else tr(R.string.tile_sub, s.statusLabel, s.setpoint))
                 .putBoolean("heating", s.isHeating)
                 .putLong("at", System.currentTimeMillis())

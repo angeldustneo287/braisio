@@ -1,0 +1,1 @@
+Quand le poêle perd la température de la pièce (télécommande hors de portée, piles vides), Braisio affiche « Sonde perdue » et la dernière valeur de la télécommande au lieu d'un faux 0°, et envoie une notification. Les faux 0° ne déforment plus l'historique.

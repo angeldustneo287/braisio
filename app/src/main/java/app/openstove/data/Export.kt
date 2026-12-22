@@ -22,7 +22,7 @@ object Export {
         R.string.sl_5, R.string.sl_6, R.string.sl_7, R.string.sl_8, R.string.sl_9)
 
     private fun d(t: Long) = fmt.format(Instant.ofEpochMilli(t))
-    private fun n(x: Double) = "%.2f".format(x)   // virgule ou point selon la langue du téléphone
+    private fun n(x: Double) = if (x.isNaN()) "" else "%.2f".format(x)   // virgule ou point selon la langue du téléphone
 
     fun csv(ctx: Context): String = buildString {
         val samples = History.load(ctx)

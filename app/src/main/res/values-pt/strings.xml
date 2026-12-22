@@ -393,4 +393,9 @@
     <string name="alarm_e19_what">Foi acionada uma segurança externa ligada ao contacto N.PEL / PELLET. A salamandra desliga-se.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Necessária intervenção do técnico</string>
+    <string name="probe_lost">Sonda perdida</string>
+    <string name="probe_lost_t">Temperatura ambiente perdida</string>
+    <string name="probe_lost_text">A salamandra já não recebe a temperatura da divisão. Pode continuar a aquecer sem ter em conta o objetivo. Aproxime o comando da salamandra ou troque as pilhas. Se estiver fora, baixe a potência ou desligue a salamandra.</string>
+    <string name="probe_remote">Temperatura apresentada: último valor do comando, talvez desatualizado.</string>
+    <string name="notif_probe">Temperatura ambiente perdida</string>
 </resources>

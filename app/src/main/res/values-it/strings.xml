@@ -393,4 +393,9 @@
     <string name="alarm_e19_what">È intervenuta una sicurezza esterna collegata al contatto N.PEL / PELLET. La stufa si spegne.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Necessario l\'intervento del tecnico</string>
+    <string name="probe_lost">Sonda persa</string>
+    <string name="probe_lost_t">Temperatura ambiente persa</string>
+    <string name="probe_lost_text">La stufa non riceve più la temperatura della stanza. Può continuare a scaldare senza tener conto dell\'obiettivo. Avvicina il telecomando alla stufa o cambia le pile. Se sei fuori casa, abbassa la potenza o spegni la stufa.</string>
+    <string name="probe_remote">Temperatura mostrata: ultimo valore del telecomando, forse non aggiornato.</string>
+    <string name="notif_probe">Temperatura ambiente persa</string>
 </resources>

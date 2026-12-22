@@ -1,0 +1,1 @@
+Se la stufa perde la temperatura ambiente (telecomando fuori portata, pile scariche), Braisio mostra «Sonda persa» e l'ultimo valore del telecomando invece di un falso 0°, e invia una notifica. I falsi 0° non alterano più la cronologia.

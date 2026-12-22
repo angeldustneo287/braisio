@@ -153,6 +153,7 @@ private fun NotificationSettings() {
         var alarm by remember { mutableStateOf(ctx.alarmOn) }
         var pellets by remember { mutableStateOf(ctx.pelletsOn) }
         var service by remember { mutableStateOf(ctx.serviceOn) }
+        var probe by remember { mutableStateOf(ctx.probeOn) }
         val allowed = allowed(ctx)
         Column {
             Text(tr(R.string.menu_notifs), fontSize = 15.sp, color = FlamePale)
@@ -170,6 +171,7 @@ private fun NotificationSettings() {
             line(tr(R.string.notif_alarm), alarm) { alarm = it; ctx.alarmOn = it }
             line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
             line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
+            line(tr(R.string.notif_probe), probe) { probe = it; ctx.probeOn = it }
             if (!allowed) {
                 Spacer(Modifier.height(8.dp))
                 Text(tr(R.string.notif_blocked), fontSize = 13.sp, color = Ember)

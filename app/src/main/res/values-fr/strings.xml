@@ -393,4 +393,9 @@
     <string name="alarm_e19_what">Une sécurité externe branchée sur le contact N.PEL / PELLET s\'est déclenchée. Le poêle s\'éteint.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Intervention du technicien nécessaire</string>
+    <string name="probe_lost">Sonde perdue</string>
+    <string name="probe_lost_t">Température de la pièce perdue</string>
+    <string name="probe_lost_text">Le poêle ne reçoit plus la température de la pièce. Il peut chauffer sans tenir compte de ton objectif. Rapproche la télécommande du poêle ou change ses piles. Si tu es absent, baisse la puissance ou éteins le poêle.</string>
+    <string name="probe_remote">Température affichée : dernière valeur de la télécommande, peut-être ancienne.</string>
+    <string name="notif_probe">Température de la pièce perdue</string>
 </resources>

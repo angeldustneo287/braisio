@@ -1,0 +1,1 @@
+When the stove loses the room temperature (remote out of range, flat batteries), Braisio now shows “Probe lost” and the last remote value instead of a false 0°, and sends a notification. False 0° readings no longer distort the history.

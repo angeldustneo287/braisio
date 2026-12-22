@@ -18,6 +18,9 @@ data class Sample(
 ) {
     /** En combustion (pas en veille, allumage ou nettoyage). */
     val burning: Boolean get() = status == 4
+
+    /** Température connue (NaN quand le poêle avait perdu sa sonde). */
+    val hasRoom: Boolean get() = !room.isNaN()
 }
 
 /**
@@ -104,7 +107,9 @@ object History {
         if (now - p.getLong("last_sample", 0L) < MIN_GAP_MS) return
         p.edit().putLong("last_sample", now).apply()
         val power = if (s.realPower in 1..5) s.realPower else s.power
-        file(ctx).appendText("$now;${s.roomTemp};${s.setpoint};${s.status};$power;${s.flueTemp};${s.hoursTotal ?: -1}\n")
+        // Sonde perdue : pas de température plutôt qu'un faux 0 °C dans le graphique
+        val room = if (s.probeLost) Double.NaN else s.roomTemp
+        file(ctx).appendText("$now;$room;${s.setpoint};${s.status};$power;${s.flueTemp};${s.hoursTotal ?: -1}\n")
         // Nettoyage une fois par jour environ.
         val today = LocalDate.now().toEpochDay()
         if (p.getLong("pruned", 0L) != today) {
@@ -124,7 +129,9 @@ object History {
             val c = line.split(';')
             if (c.size < 7) return@mapNotNull null
             runCatching {
-                Sample(c[0].toLong(), c[1].toDouble(), c[2].toInt(), c[3].toInt(), c[4].toInt(), c[5].toInt(), c[6].toInt())
+                // Avant la 0.3.7, une sonde perdue était enregistrée comme 0 °C
+                val room = c[1].toDouble().let { if (Stove.validRoom(it)) it else Double.NaN }
+                Sample(c[0].toLong(), room, c[2].toInt(), c[3].toInt(), c[4].toInt(), c[5].toInt(), c[6].toInt())
             }.getOrNull()
         }.filter { it.t >= since }
     }

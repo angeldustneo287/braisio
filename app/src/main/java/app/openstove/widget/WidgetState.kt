@@ -20,6 +20,8 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class WidgetState(
     val roomTemp: Double? = null,
+    /** Le poêle ne lit plus la température : [roomTemp] vient de la télécommande, ou est absent. */
+    val probeLost: Boolean = false,
     val setpoint: Int? = null,
     val pending: Int? = null,
     val headline: String = tr(R.string.no_data),
@@ -43,7 +45,8 @@ data class WidgetState(
             val running = Program.running(s.programs)
             val next = Program.next(s.programs)
             return WidgetState(
-                roomTemp = s.roomTemp,
+                roomTemp = s.shownTemp,
+                probeLost = s.probeLost,
                 setpoint = s.setpoint,
                 headline = s.headline.substringBefore(" ·"),
                 heating = s.isHeating,

@@ -394,4 +394,9 @@
     <string name="alarm_e19_what">An external safety device connected to the N.PEL / PELLET contact has tripped. The stove shuts down.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Technician required</string>
+    <string name="probe_lost">Probe lost</string>
+    <string name="probe_lost_t">Room temperature lost</string>
+    <string name="probe_lost_text">The stove no longer receives the room temperature. It may keep heating without following your target. Move the remote control closer to the stove or replace its batteries. If you are away, lower the power or turn the stove off.</string>
+    <string name="probe_remote">Temperature shown: last value from the remote control, possibly outdated.</string>
+    <string name="notif_probe">Room temperature lost</string>
 </resources>

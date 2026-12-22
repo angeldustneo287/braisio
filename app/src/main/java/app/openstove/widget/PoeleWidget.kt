@@ -112,7 +112,7 @@ private fun status(s: WidgetState) = when {
 }
 
 private fun temp(s: WidgetState) =
-    s.roomTemp?.let { String.format(Locale.getDefault(), "%.1f°", it) } ?: "—"
+    s.roomTemp?.let { String.format(Locale.getDefault(), "%.1f°", it) + if (s.probeLost) " ?" else "" } ?: "—"
 
 @Composable
 private fun Shell(content: @Composable () -> Unit) {
@@ -162,11 +162,12 @@ private fun Footer(s: WidgetState) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val foot = listOfNotNull(
                 s.error,
+                if (s.probeLost) tr(R.string.probe_lost) else null,
                 if (s.pelletsLow) tr(R.string.pellets_low) else null,
                 s.next?.let { "⏱ $it" },
             ).joinToString(" · ").ifEmpty { androidx.glance.LocalContext.current.getString(app.openstove.R.string.app_name) }
             Text(foot, maxLines = 1, modifier = GlanceModifier.defaultWeight(),
-                style = TextStyle(color = c(if (s.error != null || s.pelletsLow) Ember else Dim), fontSize = (11 * K).sp))
+                style = TextStyle(color = c(if (s.error != null || s.probeLost || s.pelletsLow) Ember else Dim), fontSize = (11 * K).sp))
             Text(
                 "⟳ " + if (s.updatedAt > 0) SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(s.updatedAt)) else "",
                 modifier = GlanceModifier.cornerRadius(10.dp).padding(horizontal = 6.dp, vertical = 2.dp)

@@ -5,6 +5,8 @@ import app.openstove.data.Reg
 import app.openstove.data.Stove
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RegTest {
@@ -33,6 +35,30 @@ class RegTest {
             // Retour aux valeurs P122 pour les autres tests.
             Reg.apply(P122)
         }
+    }
+
+    /** Rapport réel d'un P122 : télécommande déplacée, le poêle envoie 0 et la télécommande 39 (19,5 °C). */
+    @Test
+    fun sondePerdue() {
+        Reg.apply(P122)
+        val lost = Stove.from(mapOf(33 to 4, 1 to 0, 143 to 39, 32893 to 21))
+        assertTrue(lost.probeLost)
+        assertEquals(19.5, lost.shownTemp!!, 0.0)
+        assertTrue(lost.shownTempLabel.endsWith("° ?"))
+
+        // Ni sonde ni télécommande : aucune température plutôt qu'un faux 0°
+        for (bad in listOf(0, 255)) {
+            val none = Stove.from(mapOf(33 to 4, 1 to bad, 143 to bad))
+            assertTrue(none.probeLost)
+            assertNull(none.shownTemp)
+            assertEquals("—", none.shownTempLabel)
+        }
+
+        // Fonctionnement normal : la sonde du poêle reste la référence
+        val ok = Stove.from(mapOf(33 to 4, 1 to 41, 143 to 39))
+        assertFalse(ok.probeLost)
+        assertEquals(20.5, ok.shownTemp!!, 0.0)
+        assertFalse(ok.shownTempLabel.contains("?"))
     }
 
     private val P122 = mapOf(

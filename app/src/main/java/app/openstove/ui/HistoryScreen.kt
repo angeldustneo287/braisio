@@ -76,7 +76,7 @@ private fun hm(h: Double): String {
     return if (m < 60) "$m min" else "%d h %02d".format(m / 60, m % 60)
 }
 
-private fun deg(x: Double) = "%.1f".format(x)
+private fun deg(x: Double) = if (x.isNaN()) "—" else "%.1f".format(x)
 
 /** « Aujourd'hui », « Hier », « sam. 6 déc. » ou « 30 nov. – 6 déc. ». */
 @Composable
@@ -164,8 +164,9 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
                         TempChart(ext, History.tankLevel(ctx, samples, from, to), from, to, days)
                         Legend()
                         val heat = History.burned(samples, from, to)
-                        val lo = shown.minOf { it.room }
-                        val hi = shown.maxOf { it.room }
+                        val rooms = shown.filter { it.hasRoom }.map { it.room }
+                        val lo = rooms.minOrNull() ?: Double.NaN
+                        val hi = rooms.maxOrNull() ?: Double.NaN
                         Text(tr(R.string.hist_summary, hm(heat.first), kg(heat.second), deg(lo), deg(hi)),
                             fontSize = 13.sp, color = FlamePale, modifier = Modifier.padding(top = 8.dp))
                     }
@@ -318,11 +319,13 @@ private fun DayBars(samples: List<Sample>, shownDay: Int, onDay: (Int) -> Unit) 
 
 @Composable
 private fun TempChart(samples: List<Sample>, pellets: List<Pair<Long, Double>>, from: Long, to: Long, days: Int) {
-    val temps = smooth(samples.map { it.room })
+    // Relevés sans sonde ignorés : la courbe relie les relevés valables autour
+    val rooms = samples.filter { it.hasRoom }
+    val temps = smooth(rooms.map { it.room })
     // Échelles fixes pour comparer les jours : 15–25 °C (pas de 2) et 0–15 kg (pas de 3), 5 intervalles
     // alignés sur les mêmes lignes. Élargies par pas entiers seulement si les valeurs en sortent.
-    val lo = minOf(15.0, kotlin.math.floor(temps.min()))
-    val tStep = kotlin.math.ceil((maxOf(25.0, temps.max()) - lo) / 5)
+    val lo = minOf(15.0, kotlin.math.floor(temps.minOrNull() ?: 15.0))
+    val tStep = kotlin.math.ceil((maxOf(25.0, temps.maxOrNull() ?: 25.0) - lo) / 5)
     val hi = lo + 5 * tStep
     val kStep = kotlin.math.ceil(maxOf(15.0, History.TANK_KG) / 5)
     val kgMax = 5 * kStep
@@ -389,7 +392,7 @@ private fun TempChart(samples: List<Sample>, pellets: List<Pair<Long, Double>>, 
             pellets.forEachIndexed { i, (t, v) -> if (i == 0) gp.moveTo(x(t), yk(v)) else gp.lineTo(x(t), yk(v)) }
             drawPath(gp, ember, style = Stroke(3f))
             // Température de la pièce : lissée et continue (les trous sans relevé sont reliés)
-            val tp = curve(samples.mapIndexed { i, s -> Offset(x(s.t), y(temps[i])) })
+            val tp = curve(rooms.mapIndexed { i, s -> Offset(x(s.t), y(temps[i])) })
             drawPath(tp, sky, style = Stroke(5f))
         }
     }

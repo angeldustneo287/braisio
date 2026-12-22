@@ -1,0 +1,1 @@
+Si la estufa pierde la temperatura ambiente (mando fuera de alcance, pilas gastadas), Braisio muestra «Sonda perdida» y el último valor del mando en vez de un falso 0°, y envía un aviso. Los falsos 0° ya no deforman el historial.

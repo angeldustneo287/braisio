@@ -18,7 +18,7 @@ import app.openstove.R
 
 /**
  * Notifications envoyées par la surveillance en arrière-plan (toutes les 15 min) :
- * alarme, granulés bas, entretien. Chaque événement n'est notifié qu'une fois,
+ * alarme, granulés bas, entretien, sonde de température perdue. Chaque événement n'est notifié qu'une fois,
  * jusqu'à ce que la situation redevienne normale.
  *
  * Pas de notification « poêle injoignable » : en arrière-plan, Android coupe souvent Internet
@@ -31,6 +31,9 @@ object Alerts {
     private const val ID_PELLETS = 2
     /** Ancienne notification « poêle injoignable » (supprimée en 0.2.1), à effacer si elle traîne. */
     private const val ID_OFFLINE_OLD = 3
+    private const val ID_PROBE = 9
+    /** Une seule lecture à 0 ne suffit pas : la sonde doit rester perdue ce temps-là. */
+    private const val PROBE_DELAY_MS = 10 * 60_000L
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("alerts", Context.MODE_PRIVATE)
 
@@ -43,6 +46,10 @@ object Alerts {
     var Context.serviceOn: Boolean
         get() = prefs(this).getBoolean("on_service", true)
         set(v) { prefs(this).edit().putBoolean("on_service", v).apply() }
+
+    var Context.probeOn: Boolean
+        get() = prefs(this).getBoolean("on_probe", true)
+        set(v) { prefs(this).edit().putBoolean("on_probe", v).apply() }
 
     fun createChannel(ctx: Context) {
         val ch = NotificationChannel(CHANNEL, tr(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH)
@@ -134,7 +141,25 @@ object Alerts {
             else post(ctx, ID_PELLETS, tr(R.string.reserve_t), tr(R.string.reserve))
             p.edit().putString("pellets_sent", low).apply()
         }
+        runCatching { probe(ctx, s) }
         runCatching { reminders(ctx, s) }
+    }
+
+    /** Sonde de température perdue depuis au moins [PROBE_DELAY_MS] : une notification par perte. */
+    private fun probe(ctx: Context, s: Stove, now: Long = System.currentTimeMillis()) {
+        val p = prefs(ctx)
+        if (!s.probeLost) {
+            if (p.contains("probe_since")) {
+                p.edit().remove("probe_since").remove("probe_sent").apply()
+                cancel(ctx, ID_PROBE)
+            }
+            return
+        }
+        val since = p.getLong("probe_since", 0L)
+        if (since == 0L) { p.edit().putLong("probe_since", now).apply(); return }
+        if (now - since < PROBE_DELAY_MS || p.getBoolean("probe_sent", false) || !ctx.probeOn) return
+        post(ctx, ID_PROBE, tr(R.string.probe_lost_t), tr(R.string.probe_lost_text))
+        p.edit().putBoolean("probe_sent", true).apply()
     }
 
     /** Réservoir estimé bas et entretien proche (après un relevé enregistré). */

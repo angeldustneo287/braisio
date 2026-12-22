@@ -365,6 +365,17 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         Text(s.headline, fontSize = 16.sp, fontWeight = FontWeight.Medium,
             color = if (s.hasAlarm) Danger else FlamePale, textAlign = TextAlign.Center)
 
+        if (s.probeLost) {
+            Spacer(Modifier.height(12.dp))
+            Surface(color = Ember.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(tr(R.string.probe_lost_t), color = Ember, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tr(R.string.probe_lost_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+                    if (s.remoteTemp != null) Text(tr(R.string.probe_remote), fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+        }
         if (s.hasAlarm) {
             Spacer(Modifier.height(12.dp))
             AlarmCard(s.alarmLabel, memory = s.status == 9)
@@ -487,7 +498,7 @@ private fun TempDial(s: Stove, setpoint: Int) {
             val tl = Offset(center.x - r, center.y - r)
             val sz = androidx.compose.ui.geometry.Size(r * 2, r * 2)
             drawArc(pal.track, start, sweepAll, false, tl, sz, style = Stroke(stroke, cap = StrokeCap.Round))
-            val frac = ((s.roomTemp - 7) / (30 - 7)).toFloat().coerceIn(0f, 1f)
+            val frac = (((s.shownTemp ?: 7.0) - 7) / (30 - 7)).toFloat().coerceIn(0f, 1f)
             drawArc(
                 Brush.sweepGradient(listOf(blue, glow, blue), center),
                 start, sweepAll * frac, false, tl, sz, style = Stroke(stroke, cap = StrokeCap.Round),
@@ -498,10 +509,12 @@ private fun TempDial(s: Stove, setpoint: Int) {
             drawCircle(pal.marker, stroke * 0.55f, p)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(tr(R.string.room), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(if (s.probeLost) R.string.probe_lost else R.string.room), fontSize = 12.sp,
+                color = if (s.probeLost) Ember else MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                String.format(java.util.Locale.getDefault(), "%.1f°", s.roomTemp),
-                fontSize = 48.sp, fontWeight = FontWeight.Light, color = Ink,
+                s.shownTemp?.let { String.format(java.util.Locale.getDefault(), "%.1f°", it) } ?: "—",
+                fontSize = 48.sp, fontWeight = FontWeight.Light,
+                color = if (s.probeLost) MaterialTheme.colorScheme.onSurfaceVariant else Ink,
             )
             Text(tr(R.string.setpoint_short, setpoint), fontSize = 12.sp, color = FlameSky)
         }

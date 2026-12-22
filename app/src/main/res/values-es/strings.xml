@@ -393,4 +393,9 @@
     <string name="alarm_e19_what">Se ha activado una seguridad externa conectada al contacto N.PEL / PELLET. La estufa se apaga.</string>
     <string name="alarm_e19_you"></string>
     <string name="alarm_e19_tech">Se necesita la intervención del técnico</string>
+    <string name="probe_lost">Sonda perdida</string>
+    <string name="probe_lost_t">Temperatura ambiente perdida</string>
+    <string name="probe_lost_text">La estufa ya no recibe la temperatura de la habitación. Puede seguir calentando sin tener en cuenta tu objetivo. Acerca el mando a la estufa o cambia las pilas. Si no estás en casa, baja la potencia o apaga la estufa.</string>
+    <string name="probe_remote">Temperatura mostrada: último valor del mando, quizá antiguo.</string>
+    <string name="notif_probe">Temperatura ambiente perdida</string>
 </resources>

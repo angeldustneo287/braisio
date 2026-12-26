@@ -1,0 +1,1 @@
+Barra inferior sempre visível, com o separador atual realçado e um novo separador Salamandra. «Depósito cheio» confirma o que foi adicionado (ex. +6,2 kg) e ignora um toque duplo. Falta de pellets detetada também quando a salamandra passa a repouso com fumos frios. Leituras da divisão a 0 °C ignoradas no gráfico. A exportação inclui os indicadores do sensor de pellets.

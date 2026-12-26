@@ -1,0 +1,1 @@
+Untere Leiste auf allen Bildschirmen sichtbar, aktiver Tab hervorgehoben, neuer Tab Ofen. „Tank voll“ bestätigt die Menge (z. B. +6,2 kg) und ignoriert Doppeltippen. Pelletmangel auch erkannt, wenn der Ofen mit kalten Abgasen in Standby geht. Raumwerte von 0 °C werden im Diagramm ignoriert. Der Export enthält die Pelletsensor-Anzeigen.

@@ -160,6 +160,9 @@ data class Stove(
     val clock: java.time.LocalDateTime? = null,
     val energyStart: Int? = null,
     val programs: List<Program> = emptyList(),
+    /** Indicateurs bruts du capteur de granulés (-1 = absent sur ce modèle) : octet 57, registre « OK ». */
+    val pelletFlags: Int = -1,
+    val pelletOk: Int = -1,
 ) {
     val statusLabel: String get() = STATUS_KEYS[status]?.let { tr(it) } ?: tr(R.string.st_unknown, status)
 
@@ -234,6 +237,8 @@ data class Stove(
                 hoursService = v[Reg.HOURS_SERVICE],
                 serviceThreshold = v[Reg.SERVICE_THRESHOLD]?.let { (it and 0xFFFF) * 10 + 250 },
                 programs = Program.parse(v),
+                pelletFlags = v[Reg.FLAGS_57]?.and(0xFF) ?: -1,
+                pelletOk = v[Reg.PELLET_OK] ?: -1,
                 clock = runCatching {
                     fun bcd(o: Int) = (v[o] ?: -1).let { x -> if (x < 0) error("absent") else (x and 0xF0 shr 4) * 10 + (x and 0x0F) }
                     java.time.LocalDateTime.of(2000 + bcd(Reg.CLOCK_YEAR), bcd(Reg.CLOCK_MONTH), bcd(Reg.CLOCK_DAY),

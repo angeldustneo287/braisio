@@ -8,6 +8,7 @@
     <string name="menu_plans">Programmi</string>
     <string name="menu_vacation">Modalità assenza / vacanze</string>
     <string name="menu_history">Storico e pellet</string>
+    <string name="nav_home">Stufa</string>
     <string name="nav_history">Cronologia</string>
     <string name="nav_plans">Programmi</string>
     <string name="nav_away">Assenza</string>
@@ -148,6 +149,8 @@
     <string name="hours_left">circa %1$s h di riscaldamento alla potenza %2$s</string>
     <string name="bag_added">+1 sacco versato</string>
     <string name="last_full">Ultimo pieno: %1$s</string>
+    <string name="full_done">Pieno registrato: +%1$s kg (serbatoio %2$s kg)</string>
+    <string name="full_already">Pieno già registrato poco fa</string>
     <string name="at_clock">alle %1$s</string>
     <string name="full">Pieno fatto</string>
     <string name="consumption">Consumo</string>

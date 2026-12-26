@@ -1,0 +1,1 @@
+Bottom bar always visible on every screen, with the current tab highlighted, and a new Stove tab. “Tank full” now confirms what was added (e.g. +6.2 kg) and ignores a double tap. Run-out detected when the stove drops to stand-by with cold fumes. Room readings of 0 °C are ignored in the chart. The export now includes the stove's pellet sensor indicators.

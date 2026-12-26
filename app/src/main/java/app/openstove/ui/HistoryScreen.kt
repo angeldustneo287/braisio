@@ -164,8 +164,10 @@ fun HistoryScreen(vm: StoveVM, onBack: () -> Unit) {
                         TempChart(ext, History.tankLevel(ctx, samples, from, to), from, to, days)
                         Legend()
                         val heat = History.burned(samples, from, to)
-                        val lo = shown.minOf { it.room }
-                        val hi = shown.maxOf { it.room }
+                        // Lecture à 0 °C = sonde mal lue : ignorée
+                        val rooms = shown.map { it.room }.filter { it > 0 }.ifEmpty { listOf(0.0) }
+                        val lo = rooms.min()
+                        val hi = rooms.max()
                         Text(tr(R.string.hist_summary, hm(heat.first), kg(heat.second), deg(lo), deg(hi)),
                             fontSize = 13.sp, color = FlamePale, modifier = Modifier.padding(top = 8.dp))
                     }
@@ -234,7 +236,13 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
             // Plein fait : l'heure du dernier plein confirme qu'il est bien pris en compte
             var tick by remember { mutableIntStateOf(0) }
             val last = remember(tick) { History.lastFill(ctx)?.first }
-            Button(onClick = { History.addPellets(ctx, History.TANK_KG, full = true); tick++; onChanged() },
+            Button(onClick = {
+                val added = History.addPellets(ctx, History.TANK_KG, full = true)
+                android.widget.Toast.makeText(ctx,
+                    if (added == null) tr(R.string.full_already) else tr(R.string.full_done, kg(added), kg(History.TANK_KG)),
+                    android.widget.Toast.LENGTH_LONG).show()
+                tick++; onChanged()
+            },
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) { Text(tr(R.string.full)) }
             if (last != null) {
                 val z = java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault())
@@ -245,7 +253,8 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
                     java.time.LocalDate.now().minusDays(1) -> tr(R.string.yesterday).lowercase() + " " + tr(R.string.at_clock, time)
                     else -> day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT)) + " " + tr(R.string.at_clock, time)
                 }
-                Text(tr(R.string.last_full, whenTxt), fontSize = 12.sp,
+                val addedTxt = History.lastAdded(ctx)?.let { " (+" + kg(it) + " kg)" } ?: ""
+                Text(tr(R.string.last_full, whenTxt) + addedTxt, fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
             }
@@ -318,7 +327,9 @@ private fun DayBars(samples: List<Sample>, shownDay: Int, onDay: (Int) -> Unit) 
 
 @Composable
 private fun TempChart(samples: List<Sample>, pellets: List<Pair<Long, Double>>, from: Long, to: Long, days: Int) {
-    val temps = smooth(samples.map { it.room })
+    // Courbe de la pièce sans les lectures à 0 °C (sonde mal lue)
+    val roomSamples = samples.filter { it.room > 0 }.ifEmpty { samples }
+    val temps = smooth(roomSamples.map { it.room })
     // Échelles fixes pour comparer les jours : 15–25 °C (pas de 2) et 0–15 kg (pas de 3), 5 intervalles
     // alignés sur les mêmes lignes. Élargies par pas entiers seulement si les valeurs en sortent.
     val lo = minOf(15.0, kotlin.math.floor(temps.min()))
@@ -389,7 +400,7 @@ private fun TempChart(samples: List<Sample>, pellets: List<Pair<Long, Double>>, 
             pellets.forEachIndexed { i, (t, v) -> if (i == 0) gp.moveTo(x(t), yk(v)) else gp.lineTo(x(t), yk(v)) }
             drawPath(gp, ember, style = Stroke(3f))
             // Température de la pièce : lissée et continue (les trous sans relevé sont reliés)
-            val tp = curve(samples.mapIndexed { i, s -> Offset(x(s.t), y(temps[i])) })
+            val tp = curve(roomSamples.mapIndexed { i, s -> Offset(x(s.t), y(temps[i])) })
             drawPath(tp, sky, style = Stroke(5f))
         }
     }

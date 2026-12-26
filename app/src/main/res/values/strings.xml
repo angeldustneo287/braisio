@@ -9,6 +9,7 @@
     <string name="menu_plans">Schedules</string>
     <string name="menu_vacation">Away / holiday mode</string>
     <string name="menu_history">History &amp; pellets</string>
+    <string name="nav_home">Stove</string>
     <string name="nav_history">History</string>
     <string name="nav_plans">Schedules</string>
     <string name="nav_away">Away</string>
@@ -149,6 +150,8 @@
     <string name="hours_left">about %1$s h of heating at power %2$s</string>
     <string name="bag_added">+1 bag added</string>
     <string name="last_full">Last full: %1$s</string>
+    <string name="full_done">Full tank recorded: +%1$s kg (tank %2$s kg)</string>
+    <string name="full_already">Full tank already recorded a moment ago</string>
     <string name="at_clock">at %1$s</string>
     <string name="full">Tank full</string>
     <string name="consumption">Consumption</string>

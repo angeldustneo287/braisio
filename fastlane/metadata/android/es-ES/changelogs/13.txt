@@ -1,0 +1,1 @@
+Barra inferior siempre visible, con la pestaña actual resaltada y una nueva pestaña Estufa. «Depósito lleno» confirma lo añadido (p. ej. +6,2 kg) e ignora un doble toque. Falta de pellets detectada también cuando la estufa pasa a reposo con humos fríos. Lecturas de la sala a 0 °C ignoradas en el gráfico. La exportación incluye los indicadores del sensor de pellets.

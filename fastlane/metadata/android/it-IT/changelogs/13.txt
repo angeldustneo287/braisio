@@ -1,0 +1,1 @@
+Barra in basso sempre visibile, con la scheda attiva evidenziata e una nuova scheda Stufa. «Pieno fatto» conferma quanto aggiunto (es. +6,2 kg) e ignora un doppio tocco. Pellet finito rilevato anche quando la stufa passa in standby con fumi freddi. Letture della stanza a 0 °C ignorate nel grafico. L'esportazione include gli indicatori del sensore pellet.

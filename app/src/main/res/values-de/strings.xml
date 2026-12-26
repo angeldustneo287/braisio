@@ -8,6 +8,7 @@
     <string name="menu_plans">Zeitpläne</string>
     <string name="menu_vacation">Abwesenheit / Urlaub</string>
     <string name="menu_history">Verlauf &amp; Pellets</string>
+    <string name="nav_home">Ofen</string>
     <string name="nav_history">Verlauf</string>
     <string name="nav_plans">Zeitpläne</string>
     <string name="nav_away">Abwesend</string>
@@ -148,6 +149,8 @@
     <string name="hours_left">etwa %1$s h Heizen bei Leistung %2$s</string>
     <string name="bag_added">+1 Sack nachgefüllt</string>
     <string name="last_full">Zuletzt voll: %1$s</string>
+    <string name="full_done">Füllung notiert: +%1$s kg (Tank %2$s kg)</string>
+    <string name="full_already">Füllung wurde gerade schon notiert</string>
     <string name="at_clock">um %1$s</string>
     <string name="full">Tank voll</string>
     <string name="consumption">Verbrauch</string>

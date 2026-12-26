@@ -242,6 +242,8 @@
     <string name="disclaimer">Braisio is a free and unofficial app. It is not developed, endorsed or supported by Piazzetta, Micronova or any other manufacturer; the brands mentioned belong to their owners and only indicate compatibility.\n\nIt uses the same online service as the official app. The manufacturer may change it or block access at any time.\n\nYour credentials and history stay on this phone: they are only sent to the manufacturer\'s server, as with the official app. Braisio collects no data.\n\nProvided without any warranty (GPL-3.0 license). Always follow your stove\'s manual: never relight a full or hot burn pot, and have the appliance serviced.</string>
     <string name="source_help">Source code, help and new models:</string>
     <string name="source_code">Source code</string>
+    <string name="support_text">Braisio is free, with no ads. If you find it useful, you can support its development.</string>
+    <string name="support_button">Support the project</string>
     <string name="before_start">Before you start</string>
     <string name="understood">I understand</string>
     <string name="quit">Quit</string>

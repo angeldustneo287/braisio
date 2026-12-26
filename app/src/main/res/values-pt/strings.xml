@@ -241,6 +241,8 @@
     <string name="disclaimer">Braisio é uma app livre e não oficial. Não é desenvolvida, aprovada nem apoiada pela Piazzetta, Micronova ou outro fabricante; as marcas citadas pertencem aos seus proprietários e servem apenas para indicar compatibilidade.\n\nUsa o mesmo serviço online que a app oficial. O fabricante pode alterá-lo ou bloquear o acesso a qualquer momento.\n\nAs suas credenciais e o seu histórico ficam neste telemóvel: só são enviados para o servidor do fabricante, como na app oficial. O Braisio não recolhe nenhum dado.\n\nFornecida sem qualquer garantia (licença GPL-3.0). Respeite sempre o manual da salamandra: nunca volte a ligar com o cadinho cheio ou quente, e faça a manutenção do aparelho.</string>
     <string name="source_help">Código-fonte, ajuda e novos modelos:</string>
     <string name="source_code">Código-fonte</string>
+    <string name="support_text">A Braisio é gratuita e sem publicidade. Se te for útil, podes apoiar o seu desenvolvimento.</string>
+    <string name="support_button">Apoiar o projeto</string>
     <string name="before_start">Antes de começar</string>
     <string name="understood">Compreendi</string>
     <string name="quit">Sair</string>

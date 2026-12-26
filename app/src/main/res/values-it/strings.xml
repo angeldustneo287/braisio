@@ -241,6 +241,8 @@
     <string name="disclaimer">Braisio è un\'app libera e non ufficiale. Non è sviluppata, approvata né supportata da Piazzetta, Micronova o altri produttori; i marchi citati appartengono ai rispettivi proprietari e indicano solo la compatibilità.\n\nUsa lo stesso servizio online dell\'app ufficiale. Il produttore può modificarlo o bloccarne l\'accesso in qualsiasi momento.\n\nLe tue credenziali e il tuo storico restano su questo telefono: vengono inviati solo al server del produttore, come con l\'app ufficiale. Braisio non raccoglie alcun dato.\n\nFornita senza alcuna garanzia (licenza GPL-3.0). Rispetta sempre il manuale della stufa: non riaccendere mai con il braciere pieno o caldo, e fai eseguire la manutenzione.</string>
     <string name="source_help">Codice sorgente, aiuto e nuovi modelli:</string>
     <string name="source_code">Codice sorgente</string>
+    <string name="support_text">Braisio è gratuita e senza pubblicità. Se ti è utile, puoi sostenerne lo sviluppo.</string>
+    <string name="support_button">Sostieni il progetto</string>
     <string name="before_start">Prima di iniziare</string>
     <string name="understood">Ho capito</string>
     <string name="quit">Esci</string>

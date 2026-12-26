@@ -90,6 +90,12 @@ Traductions à relire ou nouvelles langues : voir [CONTRIBUTING.md](CONTRIBUTING
 Braisio ne collecte **aucune** donnée. Identifiants, historique et réglages restent sur le téléphone ; l'appli
 ne parle qu'au serveur du fabricant, comme l'appli officielle. Détails : [PRIVACY.md](PRIVACY.md).
 
+## Soutenir le projet
+
+Braisio est gratuite et le restera, sans publicité ni fonction payante. Si elle te rend service, tu peux
+[faire un don via GitHub Sponsors](https://github.com/sponsors/angeldustneo287), ponctuel ou mensuel (compte GitHub nécessaire).
+Signaler un problème, relire une traduction ou envoyer le rapport technique de ton poêle aide tout autant.
+
 ## Licence
 
 [GPL-3.0](LICENSE). Fourni sans aucune garantie. Respecte toujours la notice de ton poêle.
@@ -108,6 +114,10 @@ English, French, Italian, Spanish, German and Portuguese; corrections and new la
 [latest release](https://github.com/angeldustneo287/braisio/releases/latest), download `Braisio-x.y.z.apk`
 from *Assets*, open it and allow installation from your browser, then log in with your MyPiazzetta account.
 Updates install the same way and keep your settings. Building from source: see [CONTRIBUTING.md](CONTRIBUTING.md#compiler).
+
+**Support:** Braisio is free and will stay free, with no ads or paid features. If you find it useful, you can
+[sponsor it on GitHub](https://github.com/sponsors/angeldustneo287), once or monthly (GitHub account required). Bug reports, translation fixes and
+technical reports help just as much.
 
 **First setup:** the account and the stove are set up once in the official MyPiazzetta app: create the account,
 enter the 6-digit code from the email, add the stove (serial number or QR code), connect the phone to the stove's module (name starting with T009_),

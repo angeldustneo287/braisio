@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 const val SOURCE_URL = "https://github.com/angeldustneo287/braisio"
+private const val SPONSOR_URL = "https://github.com/sponsors/angeldustneo287"
 
 /** Texte affiché au premier lancement et dans « À propos ». */
 val DISCLAIMER: String get() = tr(R.string.disclaimer)
@@ -39,6 +40,10 @@ fun AboutDialog(onDismiss: () -> Unit) {
                 Text(tr(R.string.source_help), fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(SOURCE_URL, fontSize = 13.sp, color = FlameSky)
+                Spacer(Modifier.height(12.dp))
+                Text(tr(R.string.support_text), fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TextButton(onClick = { uri.openUri(SPONSOR_URL) }) { Text(tr(R.string.support_button)) }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("OK") } },

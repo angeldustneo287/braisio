@@ -8,6 +8,7 @@
     <string name="menu_plans">Programación</string>
     <string name="menu_vacation">Modo ausente / vacaciones</string>
     <string name="menu_history">Historial y pellets</string>
+    <string name="nav_home">Estufa</string>
     <string name="nav_history">Historial</string>
     <string name="nav_plans">Horarios</string>
     <string name="nav_away">Ausencia</string>
@@ -148,6 +149,8 @@
     <string name="hours_left">unas %1$s h de calefacción a potencia %2$s</string>
     <string name="bag_added">+1 saco añadido</string>
     <string name="last_full">Último llenado: %1$s</string>
+    <string name="full_done">Llenado registrado: +%1$s kg (depósito %2$s kg)</string>
+    <string name="full_already">Llenado ya registrado hace un momento</string>
     <string name="at_clock">a las %1$s</string>
     <string name="full">Depósito lleno</string>
     <string name="consumption">Consumo</string>

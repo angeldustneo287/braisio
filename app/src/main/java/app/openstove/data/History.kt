@@ -15,6 +15,9 @@ data class Sample(
     val power: Int,
     val flue: Int,
     val hours: Int,
+    /** Capteur de granulés au moment du relevé (-1 = inconnu : modèle sans capteur ou relevé ancien). */
+    val pelletFlags: Int = -1,
+    val pelletOk: Int = -1,
 ) {
     /** En combustion (pas en veille, allumage ou nettoyage). */
     val burning: Boolean get() = status == 4
@@ -109,7 +112,7 @@ object History {
         val power = if (s.realPower in 1..5) s.realPower else s.power
         // Sonde perdue : pas de température plutôt qu'un faux 0 °C dans le graphique
         val room = if (s.probeLost) Double.NaN else s.roomTemp
-        file(ctx).appendText("$now;$room;${s.setpoint};${s.status};$power;${s.flueTemp};${s.hoursTotal ?: -1}\n")
+        file(ctx).appendText("$now;$room;${s.setpoint};${s.status};$power;${s.flueTemp};${s.hoursTotal ?: -1};${s.pelletFlags};${s.pelletOk}\n")
         // Nettoyage une fois par jour environ.
         val today = LocalDate.now().toEpochDay()
         if (p.getLong("pruned", 0L) != today) {
@@ -117,7 +120,7 @@ object History {
             val limit = now - KEEP_DAYS * 86_400_000L
             val kept = load(ctx).filter { it.t >= limit }
             file(ctx).writeText(kept.joinToString("") { x ->
-                "${x.t};${x.room};${x.setpoint};${x.status};${x.power};${x.flue};${x.hours}\n"
+                "${x.t};${x.room};${x.setpoint};${x.status};${x.power};${x.flue};${x.hours};${x.pelletFlags};${x.pelletOk}\n"
             })
         }
     }
@@ -131,7 +134,8 @@ object History {
             runCatching {
                 // Avant la 0.3.7, une sonde perdue était enregistrée comme 0 °C
                 val room = c[1].toDouble().let { if (Stove.validRoom(it)) it else Double.NaN }
-                Sample(c[0].toLong(), room, c[2].toInt(), c[3].toInt(), c[4].toInt(), c[5].toInt(), c[6].toInt())
+                Sample(c[0].toLong(), room, c[2].toInt(), c[3].toInt(), c[4].toInt(), c[5].toInt(), c[6].toInt(),
+                    c.getOrNull(7)?.toIntOrNull() ?: -1, c.getOrNull(8)?.toIntOrNull() ?: -1)
             }.getOrNull()
         }.filter { it.t >= since }
     }
@@ -205,8 +209,11 @@ object History {
      * Ajoute [kg] au réservoir (plafonné à sa capacité). Le journal garde l'état d'avant
      * (« t:kg:ancienInstant:ancienKg:type », type b = sac, f = plein) pour pouvoir annuler.
      */
-    fun addPellets(ctx: Context, kg: Double, now: Long = System.currentTimeMillis(), full: Boolean = false) {
+    fun addPellets(ctx: Context, kg: Double, now: Long = System.currentTimeMillis(), full: Boolean = false): Double? {
+        // Double appui : un plein déjà noté il y a moins de 2 min n'est pas compté deux fois
+        if (full && lastFill(ctx)?.let { now - it.first in 0 until 2 * 60_000L } == true) return null
         val current = remaining(ctx, load(ctx)) ?: 0.0
+        val added = (minOf(TANK_KG, current + kg) - current).coerceAtLeast(0.0)
         val before = lastFill(ctx)
         val entry = "$now:$kg:${before?.first ?: 0}:${before?.second ?: 0.0}:${if (full) "f" else "b"}"
         prefs(ctx).edit()
@@ -214,8 +221,14 @@ object History {
             .putFloat("fill_kg", minOf(TANK_KG, current + kg).toFloat())
             .putInt("bags_total", prefs(ctx).getInt("bags_total", 0) + 1)
             .putString("bag_log", (prefs(ctx).getString("bag_log", "") ?: "") + "$entry,")
+            .putFloat("last_added", added.toFloat())
             .apply()
+        return added
     }
+
+    /** Granulés ajoutés au dernier plein (kg), d'après l'estimation d'avant le plein. */
+    fun lastAdded(ctx: Context): Double? =
+        prefs(ctx).getFloat("last_added", -1f).takeIf { it >= 0 }?.toDouble()
 
     internal class Fill(val t: Long, val kg: Double, val prevAt: Long?, val prevKg: Double?, val bag: Boolean)
 

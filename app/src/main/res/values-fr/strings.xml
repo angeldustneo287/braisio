@@ -8,6 +8,7 @@
     <string name="menu_plans">Plannings</string>
     <string name="menu_vacation">Mode absent / vacances</string>
     <string name="menu_history">Historique &amp; granulés</string>
+    <string name="nav_home">Poêle</string>
     <string name="nav_history">Historique</string>
     <string name="nav_plans">Plannings</string>
     <string name="nav_away">Absence</string>
@@ -148,6 +149,8 @@
     <string name="hours_left">soit environ %1$s h de chauffe à la puissance %2$s</string>
     <string name="bag_added">+1 sac versé</string>
     <string name="last_full">Dernier plein : %1$s</string>
+    <string name="full_done">Plein noté : +%1$s kg (réservoir %2$s kg)</string>
+    <string name="full_already">Plein déjà noté il y a un instant</string>
     <string name="at_clock">à %1$s</string>
     <string name="full">Plein fait</string>
     <string name="consumption">Consommation</string>

@@ -32,11 +32,16 @@ object Export {
         fun levelAt(t: Long) = level.lastOrNull { it.first <= t }?.second
         appendLine("# Braisio — history exported ${d(System.currentTimeMillis())}")
         appendLine("# Settings: tank ${n(tank)} kg, consumption ${n(lo)} kg/h (P1) to ${n(hi)} kg/h (P4)")
-        appendLine("datetime;status;status_label;power;room_c;target_c;flue_c;hour_counter;tank_estimate_kg")
+        appendLine("datetime;status;status_label;power;room_c;target_c;flue_c;hour_counter;tank_estimate_kg;sensor_pellet_ok;sensor_reserve;sensor_empty;sensor_raw57")
         for (s in samples) {
             val label = STATUS.getOrNull(s.status)?.let { tr(it) } ?: s.status.toString()
             appendLine(listOf(d(s.t), s.status, label, s.power, n(s.room), s.setpoint, s.flue,
-                if (s.hours >= 0) s.hours else "", levelAt(s.t)?.let(::n) ?: "").joinToString(";"))
+                if (s.hours >= 0) s.hours else "", levelAt(s.t)?.let(::n) ?: "",
+                // Capteur de granulés du poêle : 1/0, vide si inconnu
+                if (s.pelletOk >= 0) s.pelletOk else "",
+                if (s.pelletFlags >= 0) (if (s.pelletFlags and 128 != 0) 1 else 0) else "",
+                if (s.pelletFlags >= 0) (if (s.pelletFlags and 32 != 0) 1 else 0) else "",
+                if (s.pelletFlags >= 0) s.pelletFlags else "").joinToString(";"))
         }
         appendLine()
         appendLine("# Fills")

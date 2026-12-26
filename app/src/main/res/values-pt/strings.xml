@@ -8,6 +8,7 @@
     <string name="menu_plans">Programação</string>
     <string name="menu_vacation">Modo ausente / férias</string>
     <string name="menu_history">Histórico e pellets</string>
+    <string name="nav_home">Salamandra</string>
     <string name="nav_history">Histórico</string>
     <string name="nav_plans">Horários</string>
     <string name="nav_away">Ausência</string>
@@ -148,6 +149,8 @@
     <string name="hours_left">cerca de %1$s h de aquecimento na potência %2$s</string>
     <string name="bag_added">+1 saco adicionado</string>
     <string name="last_full">Último enchimento: %1$s</string>
+    <string name="full_done">Enchimento registado: +%1$s kg (depósito %2$s kg)</string>
+    <string name="full_already">Enchimento já registado há instantes</string>
     <string name="at_clock">às %1$s</string>
     <string name="full">Depósito cheio</string>
     <string name="consumption">Consumo</string>

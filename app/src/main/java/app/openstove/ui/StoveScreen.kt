@@ -1,5 +1,8 @@
 package app.openstove.ui
 
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBar
@@ -108,32 +111,42 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     NotificationPermission()
     val uiScale = LocalUiScale.current
 
+    // Onglet courant de la barre du bas (0 = poêle) et changement d'onglet
+    val tab = when { showHistory -> 1; showPlans -> 2; showVacation -> 3; showNotifs -> 4; else -> 0 }
+    val go: (Int) -> Unit = { t ->
+        showHistory = t == 1; showPlans = t == 2; showVacation = t == 3; showNotifs = t == 4
+        showCodes = false; codesFor = null
+    }
+
     if (showPlans) {
-        PlansScreen(vm, onBack = { showPlans = false })
+        WithBar(tab, go) { PlansScreen(vm, onBack = { showPlans = false }) }
         return
     }
 
     if (showVacation) {
-        VacationScreen(vm, onBack = { showVacation = false })
+        WithBar(tab, go) { VacationScreen(vm, onBack = { showVacation = false }) }
         return
     }
 
     if (showHistory) {
-        HistoryScreen(vm, onBack = { showHistory = false })
+        WithBar(tab, go) { HistoryScreen(vm, onBack = { showHistory = false }) }
         return
     }
 
     if (showCodes) {
-        AlarmsScreen(current = stove?.takeIf { it.hasAlarm }?.alarmLabel ?: codesFor,
-            onBack = { showCodes = false; codesFor = null })
+        WithBar(tab, go) {
+            AlarmsScreen(current = stove?.takeIf { it.hasAlarm }?.alarmLabel ?: codesFor,
+                onBack = { showCodes = false; codesFor = null })
+        }
         return
     }
 
     if (showNotifs) {
-        AlertsScreen(onBack = { showNotifs = false }, onCode = { codesFor = it; showCodes = true })
+        WithBar(tab, go) { AlertsScreen(onBack = { showNotifs = false }, onCode = { codesFor = it; showCodes = true }) }
         return
     }
 
+    WithBar(tab, go) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         // Barre du haut
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp),
@@ -206,20 +219,8 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     onHistory = { showHistory = true }, showDuct = showDuct)
             }
         }
-        // Raccourcis en bas de l'écran
-        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            windowInsets = androidx.compose.foundation.layout.WindowInsets(0)) {
-            @Composable
-            fun RowScope.Item(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) =
-                NavigationBarItem(selected = false, onClick = onClick,
-                    icon = { Icon(icon, null, tint = FlameSky) },
-                    label = { Text(label, fontSize = 11.sp, color = FlamePale, maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) })
-            Item(Icons.AutoMirrored.Filled.List, tr(R.string.nav_history)) { showHistory = true }
-            Item(Icons.Default.DateRange, tr(R.string.nav_plans)) { showPlans = true }
-            Item(Icons.Default.Home, tr(R.string.nav_away)) { showVacation = true }
-            Item(Icons.Default.Notifications, tr(R.string.nav_notifs)) { showNotifs = true }
-        }
+    }
+
     }
 
     if (showAbout) AboutDialog { showAbout = false }
@@ -877,6 +878,35 @@ private fun IncidentCard(inc: app.openstove.data.Incident, onDetails: () -> Unit
                 TextButton(onClick = onDetails) { Text(tr(R.string.incident_details)) }
                 TextButton(onClick = onSeen) { Text(tr(R.string.incident_seen), fontWeight = FontWeight.SemiBold) }
             }
+        }
+    }
+}
+
+/** Écran avec la barre de raccourcis du bas, toujours visible ; [tab] = onglet en cours (0 = poêle). */
+@Composable
+private fun WithBar(tab: Int, go: (Int) -> Unit, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Box(Modifier.weight(1f).fillMaxWidth()
+            .consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.navigationBars)) { content() }
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            @Composable
+            fun RowScope.Item(i: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, label: String) {
+                val sel = tab == i
+                NavigationBarItem(selected = sel, onClick = { go(if (sel && i != 0) 0 else i) },
+                    icon = { Icon(icon, null) },
+                    label = { Text(label, fontSize = 11.sp, maxLines = 1,
+                        fontWeight = if (sel) FontWeight.Bold else FontWeight.Normal,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                    colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
+                        selectedIconColor = FlameSky, selectedTextColor = FlameSky,
+                        indicatorColor = FlameBlue.copy(alpha = 0.22f),
+                        unselectedIconColor = FlamePale.copy(alpha = 0.75f), unselectedTextColor = FlamePale.copy(alpha = 0.75f)))
+            }
+            Item(0, Icons.Default.Home, tr(R.string.nav_home))
+            Item(1, Icons.AutoMirrored.Filled.List, tr(R.string.nav_history))
+            Item(2, Icons.Default.DateRange, tr(R.string.nav_plans))
+            Item(3, Icons.AutoMirrored.Filled.ExitToApp, tr(R.string.nav_away))
+            Item(4, Icons.Default.Notifications, tr(R.string.nav_notifs))
         }
     }
 }

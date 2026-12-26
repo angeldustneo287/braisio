@@ -285,7 +285,9 @@ class StoveVM : ViewModel() {
         if (last < inc.at) {
             app.openstove.data.History.calibrateOnEmpty(ctx, inc.code, inc.at)
                 ?.let { app.openstove.data.Alerts.calibrated(ctx, it) }
-            app.openstove.data.History.addPellets(ctx, app.openstove.data.History.TANK_KG, full = true)
+            val added = app.openstove.data.History.addPellets(ctx, app.openstove.data.History.TANK_KG, full = true)
+            if (added != null) android.widget.Toast.makeText(ctx, tr(R.string.full_done,
+                "%.1f".format(added), "%.0f".format(app.openstove.data.History.TANK_KG)), android.widget.Toast.LENGTH_LONG).show()
         }
         incidentSeen()
     }

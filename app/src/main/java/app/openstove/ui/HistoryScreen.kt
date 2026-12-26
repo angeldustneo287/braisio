@@ -235,7 +235,13 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
             // Plein fait : l'heure du dernier plein confirme qu'il est bien pris en compte
             var tick by remember { mutableIntStateOf(0) }
             val last = remember(tick) { History.lastFill(ctx)?.first }
-            Button(onClick = { History.addPellets(ctx, History.TANK_KG, full = true); tick++; onChanged() },
+            Button(onClick = {
+                val added = History.addPellets(ctx, History.TANK_KG, full = true)
+                android.widget.Toast.makeText(ctx,
+                    if (added == null) tr(R.string.full_already) else tr(R.string.full_done, kg(added), kg(History.TANK_KG)),
+                    android.widget.Toast.LENGTH_LONG).show()
+                tick++; onChanged()
+            },
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) { Text(tr(R.string.full)) }
             if (last != null) {
                 val z = java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault())
@@ -246,7 +252,8 @@ private fun TankCard(vm: StoveVM, samples: List<Sample>, onChanged: () -> Unit, 
                     java.time.LocalDate.now().minusDays(1) -> tr(R.string.yesterday).lowercase() + " " + tr(R.string.at_clock, time)
                     else -> day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT)) + " " + tr(R.string.at_clock, time)
                 }
-                Text(tr(R.string.last_full, whenTxt), fontSize = 12.sp,
+                val addedTxt = History.lastAdded(ctx)?.let { " (+" + kg(it) + " kg)" } ?: ""
+                Text(tr(R.string.last_full, whenTxt) + addedTxt, fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
             }

@@ -36,7 +36,9 @@ object Incidents {
         val prev = p.getInt("last_status", -1)
         val prevAt = p.getLong("last_at", 0L)
         p.edit().putInt("last_status", s.status).putLong("last_at", now).apply()
-        if (prev in 2..5 && s.status in setOf(0, 6) && now - prevAt < 2 * 3_600_000L &&
+        // Variante : passage direct en veille, fumées froides, pièce sous l'objectif (flamme morte)
+        val coldStandby = prev == 4 && s.status == 7 && s.flueTemp <= 40 && !s.probeLost && s.roomTemp < s.setpoint
+        if (prev in 2..5 && (s.status in setOf(0, 6) || coldStandby) && now - prevAt < 2 * 3_600_000L &&
             p.getLong("cmd_off_at", 0L) < prevAt - 10 * 60_000L &&
             !scheduleEnded(s.programs, prevAt, now)) {
             save(ctx, all(ctx) + Incident(now, OUT, false))

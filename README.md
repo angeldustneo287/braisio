@@ -9,6 +9,14 @@ Application Android libre pour piloter un poêle à granulés connecté, en remp
 > ou un autre fabricant. Les marques citées appartiennent à leurs propriétaires et indiquent seulement la
 > compatibilité. Le fabricant peut modifier ou bloquer son service à tout moment.
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="Tableau de bord / Dashboard">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="30%" alt="Historique et granulés / History and pellets">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="30%" alt="Thème clair / Light theme">
+</p>
+
+*Captures en anglais ; l'appli existe aussi en français, italien, espagnol, allemand et portugais.*
+
 ## Installer
 
 1. Sur ton téléphone Android (8.0 ou plus récent), ouvre la page

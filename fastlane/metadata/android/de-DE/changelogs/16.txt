@@ -1,0 +1,1 @@
+Testversion: weitere Ofenmarken (35 Apps, darunter Easy Connect Plus für Cadel), nur Anzeige. Braisio zeigt an, was der Ofen meldet, steuert ihn aber nicht. Für Piazzetta ändert sich nichts.

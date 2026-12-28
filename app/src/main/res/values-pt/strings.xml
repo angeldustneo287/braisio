@@ -403,4 +403,22 @@
     <string name="probe_lost_text">A salamandra já não recebe a temperatura da divisão. Pode continuar a aquecer sem ter em conta o objetivo. Aproxime o comando da salamandra ou troque as pilhas. Se estiver fora, baixe a potência ou desligue a salamandra.</string>
     <string name="probe_remote">Temperatura apresentada: último valor do comando, talvez desatualizado.</string>
     <string name="notif_probe">Temperatura ambiente perdida</string>
+    <string name="trial_title">Versão de teste, só leitura</string>
+    <string name="trial_text">O Braisio mostra o que a sua salamandra indica, mas não a pode comandar. Por enquanto, os comandos só funcionam com a Piazzetta.</string>
+    <string name="trial_report_text">Para ajudar a suportar a sua salamandra, partilhe este relatório técnico. Não contém e-mail, nome da salamandra nem número de série.</string>
+    <string name="trial_alarm">Alarme</string>
+    <string name="trial_alarm_hint">Veja o significado no manual da sua salamandra.</string>
+    <string name="trial_power_set">Potência escolhida</string>
+    <string name="trial_power_real">Potência atual</string>
+    <string name="trial_water">Água</string>
+    <string name="trial_water_set">Objetivo da água</string>
+    <string name="trial_hours">Horas totais</string>
+    <string name="trial_bad_login">E-mail ou palavra-passe incorretos, ou conta de outra marca</string>
+    <string name="trial_server_error">O servidor do fabricante devolveu um erro (%1$s)</string>
+    <string name="trial_no_map">O servidor não descreve esta salamandra: nada pode ser mostrado</string>
+    <string name="brand_title">A app oficial da sua salamandra</string>
+    <string name="brand_search">Procurar</string>
+    <string name="brand_button">App: %1$s</string>
+    <string name="brand_missing">Não está na lista? O Braisio ainda não a suporta.</string>
+    <string name="login_hint_brand">Inicie sessão com a sua conta %1$s</string>
 </resources>

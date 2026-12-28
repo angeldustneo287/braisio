@@ -403,4 +403,22 @@
     <string name="probe_lost_text">La estufa ya no recibe la temperatura de la habitación. Puede seguir calentando sin tener en cuenta tu objetivo. Acerca el mando a la estufa o cambia las pilas. Si no estás en casa, baja la potencia o apaga la estufa.</string>
     <string name="probe_remote">Temperatura mostrada: último valor del mando, quizá antiguo.</string>
     <string name="notif_probe">Temperatura ambiente perdida</string>
+    <string name="trial_title">Versión de prueba, solo lectura</string>
+    <string name="trial_text">Braisio muestra lo que indica tu estufa, pero no puede controlarla. Por ahora, los controles solo funcionan con Piazzetta.</string>
+    <string name="trial_report_text">Para ayudar a que tu estufa sea compatible, comparte este informe técnico. No contiene correo, nombre de la estufa ni número de serie.</string>
+    <string name="trial_alarm">Alarma</string>
+    <string name="trial_alarm_hint">Consulta su significado en el manual de tu estufa.</string>
+    <string name="trial_power_set">Potencia elegida</string>
+    <string name="trial_power_real">Potencia actual</string>
+    <string name="trial_water">Agua</string>
+    <string name="trial_water_set">Objetivo del agua</string>
+    <string name="trial_hours">Horas totales</string>
+    <string name="trial_bad_login">Correo o contraseña incorrectos, o cuenta de otra marca</string>
+    <string name="trial_server_error">El servidor del fabricante devolvió un error (%1$s)</string>
+    <string name="trial_no_map">El servidor no describe esta estufa: no se puede mostrar nada</string>
+    <string name="brand_title">La app oficial de tu estufa</string>
+    <string name="brand_search">Buscar</string>
+    <string name="brand_button">App: %1$s</string>
+    <string name="brand_missing">¿No está en la lista? Braisio aún no es compatible.</string>
+    <string name="login_hint_brand">Inicia sesión con tu cuenta de %1$s</string>
 </resources>

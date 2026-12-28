@@ -1,0 +1,1 @@
+Version de test : autres marques de poêles (35 applis, dont Easy Connect Plus pour Cadel), en lecture seule. Braisio affiche ce que le poêle indique, sans pouvoir le commander. Rien ne change pour Piazzetta.

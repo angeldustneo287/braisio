@@ -404,4 +404,22 @@
     <string name="probe_lost_text">The stove no longer receives the room temperature. It may keep heating without following your target. Move the remote control closer to the stove or replace its batteries. If you are away, lower the power or turn the stove off.</string>
     <string name="probe_remote">Temperature shown: last value from the remote control, possibly outdated.</string>
     <string name="notif_probe">Room temperature lost</string>
+    <string name="trial_title">Trial version, read-only</string>
+    <string name="trial_text">Braisio shows what your stove reports but cannot control it. For now, all the controls only work with Piazzetta.</string>
+    <string name="trial_report_text">To help support your stove, share this technical report. It contains no e-mail, stove name or serial number.</string>
+    <string name="trial_alarm">Alarm</string>
+    <string name="trial_alarm_hint">Check the meaning in your stove\'s manual.</string>
+    <string name="trial_power_set">Chosen power</string>
+    <string name="trial_power_real">Current power</string>
+    <string name="trial_water">Water</string>
+    <string name="trial_water_set">Water target</string>
+    <string name="trial_hours">Total hours</string>
+    <string name="trial_bad_login">Wrong e-mail or password, or an account from another brand</string>
+    <string name="trial_server_error">The manufacturer\'s server returned an error (%1$s)</string>
+    <string name="trial_no_map">The server does not describe this stove: nothing can be shown</string>
+    <string name="brand_title">Your stove\'s official app</string>
+    <string name="brand_search">Search</string>
+    <string name="brand_button">App: %1$s</string>
+    <string name="brand_missing">Not in the list? Braisio does not support it yet.</string>
+    <string name="login_hint_brand">Log in with your %1$s account</string>
 </resources>

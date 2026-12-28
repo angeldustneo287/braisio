@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +46,10 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    // null = Piazzetta (toutes les fonctions) ; sinon une autre marque, en lecture seule
+    var brand by remember { mutableStateOf<app.openstove.data.Brand?>(null) }
+    var pickBrand by remember { mutableStateOf(false) }
+    if (pickBrand) BrandDialog(brand, onPick = { brand = it; error = null; pickBrand = false }, onDismiss = { pickBrand = false })
     var guide by remember { mutableStateOf(false) }
     if (guide) {
         SetupGuide(onBack = { guide = false })
@@ -61,15 +66,23 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         if (busy || email.isBlank() || password.isBlank()) return
         busy = true; error = null
         scope.launch {
-            runCatching { Bridge.login(email.trim(), password, Session.appId) }
+            val b = brand
+            if (b == null) runCatching { Bridge.login(email.trim(), password, Session.appId) }
                 .onSuccess { onLoggedIn() }
                 .onFailure { error = it.message ?: tr(R.string.login_failed) }
+            else runCatching { app.openstove.data.AguaClient(b, Session.appId, email.trim(), password).login() }
+                .onSuccess {
+                    app.openstove.data.Trial.save(app.openstove.PoeleApp.ctx, app.openstove.data.Trial.Account(b, email.trim(), password))
+                    onLoggedIn()
+                }
+                .onFailure { error = aguaError(it) }
             busy = false
         }
     }
 
     Column(
-        Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(32.dp),
+        Modifier.fillMaxSize().safeDrawingPadding().imePadding()
+            .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -77,11 +90,16 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         Text(androidx.compose.ui.res.stringResource(R.string.app_name), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = FlameSky)
         Spacer(Modifier.height(6.dp))
         Text(
-            tr(R.string.login_hint),
+            brand?.let { tr(R.string.login_hint_brand, it.label) } ?: tr(R.string.login_hint),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(20.dp))
+        androidx.compose.material3.OutlinedButton(onClick = { pickBrand = true }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+            Text(tr(R.string.brand_button, brand?.label ?: PIAZZETTA))
+        }
+        if (brand != null) { Spacer(Modifier.height(8.dp)); TrialNotice() }
+        Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             email, { email = it }, Modifier.fillMaxWidth(),
             label = { Text(tr(R.string.email)) }, singleLine = true,
@@ -104,7 +122,8 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
             else Text(tr(R.string.login), fontSize = 16.sp)
         }
         Spacer(Modifier.height(8.dp))
-        androidx.compose.material3.TextButton(onClick = { guide = true }) {
+        // Le guide d'installation ne concerne que MyPiazzetta
+        if (brand == null) androidx.compose.material3.TextButton(onClick = { guide = true }) {
             Text(tr(R.string.login_no_account), color = FlameSky, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }

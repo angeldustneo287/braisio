@@ -34,6 +34,7 @@ Pour mettre à jour, télécharge et installe le nouvel APK de la même façon :
 |---|---|---|---|
 | Piazzetta | MyPiazzetta (Agua IOT / Micronova) | P122 T TOP | ✅ testé au quotidien |
 | Piazzetta | MyPiazzetta | autres modèles | 🟡 devrait fonctionner : l'appli lit la carte des registres de chaque poêle |
+| 35 autres applis (Cadel, Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta1, **lecture seule** : jamais testée avec un vrai compte |
 
 Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un modèle](CONTRIBUTING.md).
 
@@ -107,6 +108,10 @@ Signaler un problème, relire une traduction ou envoyer le rapport technique de 
 ## Licence
 
 [GPL-3.0](LICENSE). Fourni sans aucune garantie. Respecte toujours la notice de ton poêle.
+
+La liste des serveurs des autres marques (`data/Brands.kt`) vient du projet
+[home_assistant_micronova_agua_iot](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot)
+de Vincent Wolsink, sous licence [Apache-2.0](LICENSES/Apache-2.0.txt), convertie en Kotlin.
 
 ---
 

@@ -403,4 +403,22 @@
     <string name="probe_lost_text">Der Ofen empfängt die Raumtemperatur nicht mehr. Er heizt eventuell weiter, ohne dein Ziel zu beachten. Bring die Fernbedienung näher an den Ofen oder wechsle die Batterien. Wenn du nicht zu Hause bist, verringere die Leistung oder schalte den Ofen aus.</string>
     <string name="probe_remote">Angezeigte Temperatur: letzter Wert der Fernbedienung, eventuell veraltet.</string>
     <string name="notif_probe">Raumtemperatur fehlt</string>
+    <string name="trial_title">Testversion, nur Anzeige</string>
+    <string name="trial_text">Braisio zeigt an, was dein Ofen meldet, kann ihn aber nicht steuern. Die Steuerung funktioniert vorerst nur mit Piazzetta.</string>
+    <string name="trial_report_text">Teile diesen technischen Bericht, damit dein Ofen unterstützt werden kann. Er enthält weder E-Mail noch Ofenname noch Seriennummer.</string>
+    <string name="trial_alarm">Alarm</string>
+    <string name="trial_alarm_hint">Die Bedeutung steht in der Anleitung deines Ofens.</string>
+    <string name="trial_power_set">Gewählte Leistung</string>
+    <string name="trial_power_real">Aktuelle Leistung</string>
+    <string name="trial_water">Wasser</string>
+    <string name="trial_water_set">Wasser-Ziel</string>
+    <string name="trial_hours">Stunden gesamt</string>
+    <string name="trial_bad_login">E-Mail oder Passwort falsch, oder Konto einer anderen Marke</string>
+    <string name="trial_server_error">Der Server des Herstellers meldet einen Fehler (%1$s)</string>
+    <string name="trial_no_map">Der Server beschreibt diesen Ofen nicht: keine Anzeige möglich</string>
+    <string name="brand_title">Die offizielle App deines Ofens</string>
+    <string name="brand_search">Suchen</string>
+    <string name="brand_button">App: %1$s</string>
+    <string name="brand_missing">Nicht in der Liste? Braisio unterstützt sie noch nicht.</string>
+    <string name="login_hint_brand">Melde dich mit deinem Konto von %1$s an</string>
 </resources>

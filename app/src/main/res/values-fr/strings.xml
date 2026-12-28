@@ -403,4 +403,22 @@
     <string name="probe_lost_text">Le poêle ne reçoit plus la température de la pièce. Il peut chauffer sans tenir compte de ton objectif. Rapproche la télécommande du poêle ou change ses piles. Si tu es absent, baisse la puissance ou éteins le poêle.</string>
     <string name="probe_remote">Température affichée : dernière valeur de la télécommande, peut-être ancienne.</string>
     <string name="notif_probe">Température de la pièce perdue</string>
+    <string name="trial_title">Version d\'essai, lecture seule</string>
+    <string name="trial_text">Braisio affiche ce que ton poêle indique, mais ne peut pas le commander. Pour l\'instant, les commandes ne marchent qu\'avec Piazzetta.</string>
+    <string name="trial_report_text">Pour aider à prendre en charge ton poêle, partage ce rapport technique. Il ne contient ni e-mail, ni nom du poêle, ni numéro de série.</string>
+    <string name="trial_alarm">Alarme</string>
+    <string name="trial_alarm_hint">Regarde sa signification dans la notice de ton poêle.</string>
+    <string name="trial_power_set">Puissance choisie</string>
+    <string name="trial_power_real">Puissance actuelle</string>
+    <string name="trial_water">Eau</string>
+    <string name="trial_water_set">Objectif de l\'eau</string>
+    <string name="trial_hours">Heures totales</string>
+    <string name="trial_bad_login">E-mail ou mot de passe incorrect, ou compte d\'une autre marque</string>
+    <string name="trial_server_error">Le serveur du fabricant a renvoyé une erreur (%1$s)</string>
+    <string name="trial_no_map">Le serveur ne décrit pas ce poêle : rien ne peut être affiché</string>
+    <string name="brand_title">L\'appli officielle de ton poêle</string>
+    <string name="brand_search">Rechercher</string>
+    <string name="brand_button">Appli : %1$s</string>
+    <string name="brand_missing">Pas dans la liste ? Braisio ne la gère pas encore.</string>
+    <string name="login_hint_brand">Connecte-toi avec ton compte %1$s</string>
 </resources>

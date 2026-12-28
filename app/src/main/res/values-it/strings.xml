@@ -403,4 +403,22 @@
     <string name="probe_lost_text">La stufa non riceve più la temperatura della stanza. Può continuare a scaldare senza tener conto dell\'obiettivo. Avvicina il telecomando alla stufa o cambia le pile. Se sei fuori casa, abbassa la potenza o spegni la stufa.</string>
     <string name="probe_remote">Temperatura mostrata: ultimo valore del telecomando, forse non aggiornato.</string>
     <string name="notif_probe">Temperatura ambiente persa</string>
+    <string name="trial_title">Versione di prova, sola lettura</string>
+    <string name="trial_text">Braisio mostra ciò che indica la tua stufa, ma non può comandarla. Per ora i comandi funzionano solo con Piazzetta.</string>
+    <string name="trial_report_text">Per aiutare a supportare la tua stufa, condividi questo report tecnico. Non contiene e-mail, nome della stufa né numero di serie.</string>
+    <string name="trial_alarm">Allarme</string>
+    <string name="trial_alarm_hint">Controlla il significato nel manuale della stufa.</string>
+    <string name="trial_power_set">Potenza scelta</string>
+    <string name="trial_power_real">Potenza attuale</string>
+    <string name="trial_water">Acqua</string>
+    <string name="trial_water_set">Obiettivo acqua</string>
+    <string name="trial_hours">Ore totali</string>
+    <string name="trial_bad_login">E-mail o password errati, oppure account di un\'altra marca</string>
+    <string name="trial_server_error">Il server del produttore ha restituito un errore (%1$s)</string>
+    <string name="trial_no_map">Il server non descrive questa stufa: impossibile mostrare i dati</string>
+    <string name="brand_title">L\'app ufficiale della tua stufa</string>
+    <string name="brand_search">Cerca</string>
+    <string name="brand_button">App: %1$s</string>
+    <string name="brand_missing">Non è nell\'elenco? Braisio non la supporta ancora.</string>
+    <string name="login_hint_brand">Accedi con il tuo account %1$s</string>
 </resources>

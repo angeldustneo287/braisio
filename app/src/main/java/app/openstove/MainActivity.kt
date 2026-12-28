@@ -46,12 +46,20 @@ class MainActivity : ComponentActivity() {
                 },
             ) { PoeleTheme(theme) {
                 var logged by remember { mutableStateOf(Session.credentials != null) }
-                if (logged) {
+                // Autre marque que Piazzetta : écran à part, en lecture seule
+                var trial by remember { mutableStateOf(app.openstove.data.Trial.account(this@MainActivity) != null) }
+                if (trial && !logged) {
+                    app.openstove.ui.TrialScreen(onLogout = {
+                        app.openstove.data.Trial.logout(this@MainActivity); viewModelStore.clear(); trial = false
+                    })
+                } else if (logged) {
                     StoveScreen(onLogout = { Session.logout(); logged = false })
                 } else {
                     LoginScreen(onLoggedIn = {
-                        logged = true
-                        app.openstove.widget.WidgetJobs.schedulePeriodic(this@MainActivity)
+                        if (Session.credentials == null) trial = true else {
+                            logged = true
+                            app.openstove.widget.WidgetJobs.schedulePeriodic(this@MainActivity)
+                        }
                     })
                 }
             } }

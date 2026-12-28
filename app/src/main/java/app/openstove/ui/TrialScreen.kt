@@ -56,9 +56,12 @@ import app.openstove.data.AguaReading
 import app.openstove.data.AguaRegister
 import app.openstove.data.Brand
 import app.openstove.data.Brands
+import app.openstove.data.CadelAlarms
 import app.openstove.data.Report
 import app.openstove.data.Session
 import app.openstove.data.Trial
+import app.openstove.data.TrialMonitor
+import app.openstove.data.alarm
 import app.openstove.tr
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -121,6 +124,7 @@ class TrialVM : ViewModel() {
             val raw = c.read(d)
             if (d == device) { reading = AguaReading(map, raw); at = System.currentTimeMillis() }
             error = null
+            app.openstove.data.TrialMonitor.loginOk(PoeleApp.ctx)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -147,7 +151,14 @@ private fun statusText(t: String): String = when (t.uppercase()) {
     "FINAL CLEAN" -> R.string.sl_6
     "STAND-BY" -> R.string.sl_7
     "ALARM" -> R.string.sl_8
-    "MEM-ALARM" -> R.string.sl_9
+    "MEM-ALARM", "MEM. ALARM" -> R.string.sl_9
+    // Cadel (Easy Connect Plus)
+    "ON" -> R.string.trial_on
+    "IGNITION" -> R.string.trial_ignition
+    "AWAITING FLAME" -> R.string.trial_flame
+    "STARTING" -> R.string.trial_starting
+    "CLEANING" -> R.string.sl_5
+    "SHUT OFF" -> R.string.trial_shutoff
     else -> null
 }?.let { tr(it) } ?: t
 
@@ -160,6 +171,13 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
     val brand = vm.account?.brand
     var about by remember { mutableStateOf(false) }
     if (about) AboutDialog { about = false }
+    NotificationPermission()
+    var codes by remember { mutableStateOf(false) }
+    if (codes) {
+        AlarmsScreen(vm.reading?.alarm(Trial.lang)?.code, CadelAlarms.all,
+            tr(R.string.ca_intro) + "\n\n" + CadelAlarms.HOW_TO_CLEAR) { codes = false }
+        return
+    }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -186,16 +204,18 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
             if (vm.error == null) Text(tr(R.string.asking), color = muted)
         } else {
             val lang = Trial.lang
-            val alarm = r.value("alarms_get")
+            val alarm = r.alarm(lang)
             Box1 {
                 Text(tr(R.string.room), fontSize = 13.sp, color = muted)
                 Text(r.room?.let { num(it) + " °C" } ?: "—", fontSize = 44.sp, fontWeight = FontWeight.Light, color = Ink)
                 val status = r.text("status_get", lang)?.let(::statusText) ?: r.value("status_get")?.let { tr(R.string.st_unknown, num(it)) }
                 Text(status ?: "—", fontSize = 16.sp, fontWeight = FontWeight.Medium, color = FlamePale)
             }
-            if (alarm != null && alarm != 0.0) Box1 {
-                Line(tr(R.string.trial_alarm), r.text("alarms_get", lang) ?: num(alarm), Danger)
-                Text(tr(R.string.trial_alarm_hint), fontSize = 12.sp, color = muted)
+            if (alarm != null) {
+                val info = CadelAlarms.info(brand, alarm.code)
+                AlarmCard(alarm.code ?: "!", alarm.memory, info,
+                    note = if (info != null) null else TrialMonitor.unknownText(alarm),
+                    clear = if (CadelAlarms.covers(brand)) CadelAlarms.HOW_TO_CLEAR else tr(R.string.trial_alarm_hint))
             }
             Box1 {
                 // Seulement ce que ce poêle fournit vraiment
@@ -212,6 +232,7 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
                 Text("⟳ " + java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(vm.at)),
                     fontSize = 12.sp, color = muted)
             }
+            Box1 { NotificationSettings(alarmOnly = true) }
             Box1 {
                 Text(tr(R.string.trial_report_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                 Button(onClick = {
@@ -220,6 +241,7 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
                 }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.share_report)) }
             }
         }
+        if (CadelAlarms.covers(brand)) TextButton(onClick = { codes = true }) { Text(tr(R.string.menu_codes)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { about = true }) { Text(tr(R.string.menu_about)) }
             TextButton(onClick = { vm.stop(); onLogout() }) { Text(tr(R.string.menu_logout)) }

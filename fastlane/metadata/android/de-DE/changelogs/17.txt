@@ -1,0 +1,1 @@
+Testversion, andere Marken (nur Anzeige): Benachrichtigung bei einem Ofenalarm, mit Erklärung der Codes A01 bis A09 für Cadel. Ofenzustände besser übersetzt. Anzeige an einem echten Cadel Perla3 bestätigt. Für Piazzetta ändert sich nichts.

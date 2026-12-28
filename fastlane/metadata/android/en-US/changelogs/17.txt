@@ -1,0 +1,1 @@
+Test version, other brands (read-only): notification when the stove goes into alarm, with codes A01 to A09 explained for Cadel. Better translated stove states. Reading confirmed on a real Cadel Perla3. Nothing changes for Piazzetta.

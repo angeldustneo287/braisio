@@ -147,7 +147,7 @@ private fun JournalLine(e: app.openstove.data.JournalEntry, onCode: (String) -> 
 
 /** Interrupteurs des notifications (anciennement dans une fenêtre). */
 @Composable
-private fun NotificationSettings() {
+internal fun NotificationSettings(alarmOnly: Boolean = false) {
     val ctx = LocalContext.current
     with(app.openstove.data.Alerts) {
         var alarm by remember { mutableStateOf(ctx.alarmOn) }
@@ -169,9 +169,11 @@ private fun NotificationSettings() {
                 }
             }
             line(tr(R.string.notif_alarm), alarm) { alarm = it; ctx.alarmOn = it }
-            line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
-            line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
-            line(tr(R.string.notif_probe), probe) { probe = it; ctx.probeOn = it }
+            if (!alarmOnly) {
+                line(tr(R.string.notif_pellets), pellets) { pellets = it; ctx.pelletsOn = it }
+                line(tr(R.string.notif_service), service) { service = it; ctx.serviceOn = it }
+                line(tr(R.string.notif_probe), probe) { probe = it; ctx.probeOn = it }
+            }
             if (!allowed) {
                 Spacer(Modifier.height(8.dp))
                 Text(tr(R.string.notif_blocked), fontSize = 13.sp, color = Ember)

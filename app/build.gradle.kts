@@ -15,8 +15,8 @@ android {
         applicationId = "app.openstove"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "0.4.0-beta1"
+        versionCode = 17
+        versionName = "0.4.0-beta2"
     }
 
     // Signature de la version publiée : keystore.properties (jamais dans le dépôt), voir README.

@@ -1,0 +1,1 @@
+Versão de teste, outras marcas (só leitura): notificação quando a salamandra entra em alarme, com os códigos A01 a A09 explicados para a Cadel. Estados da salamandra mais bem traduzidos. Leitura confirmada numa Cadel Perla3 real. Nada muda para a Piazzetta.

@@ -1,0 +1,1 @@
+Versión de prueba, otras marcas (solo lectura): notificación cuando la estufa entra en alarma, con los códigos A01 a A09 explicados para Cadel. Estados de la estufa mejor traducidos. Lectura confirmada en una Cadel Perla3 real. Nada cambia para Piazzetta.

@@ -28,9 +28,11 @@ object Watch {
     )
 
     /** Après chaque lecture : reprogramme si le poêle tourne (ou est en alarme), sinon annule. */
-    fun arm(ctx: Context, s: Stove) {
+    fun arm(ctx: Context, s: Stove) = arm(ctx, s.status != 0)
+
+    fun arm(ctx: Context, running: Boolean) {
         val am = ctx.getSystemService(AlarmManager::class.java)
-        if (s.status == 0) { am.cancel(intent(ctx)); return }
+        if (!running) { am.cancel(intent(ctx)); return }
         val at = System.currentTimeMillis() + EVERY_MS
         if (android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms())
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent(ctx))

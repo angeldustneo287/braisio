@@ -45,8 +45,10 @@ import app.openstove.data.Alarms
 
 /** Carte affichée sur l'écran principal quand le poêle est en alarme. */
 @Composable
-fun AlarmCard(code: String?, memory: Boolean) {
-    val info = Alarms.info(code)
+fun AlarmCard(
+    code: String?, memory: Boolean, info: AlarmInfo? = Alarms.info(code),
+    note: String? = null, clear: String = Alarms.HOW_TO_CLEAR,
+) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
             .background(Danger.copy(alpha = 0.10f))
@@ -63,9 +65,10 @@ fun AlarmCard(code: String?, memory: Boolean) {
             Spacer(Modifier.height(6.dp))
             Text(tr(R.string.alarm_memory), fontSize = 13.sp, color = Danger)
         }
+        note?.let { Text(it, Modifier.padding(top = 10.dp), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface) }
         if (info != null) AlarmDetails(info)
         Spacer(Modifier.height(12.dp))
-        Text(Alarms.HOW_TO_CLEAR, fontSize = 13.sp, color = FlamePale)
+        Text(clear, fontSize = 13.sp, color = FlamePale)
     }
 }
 
@@ -108,7 +111,9 @@ private fun CodeBadge(code: String, color: Color) {
 
 /** Liste de tous les codes, dépliables. */
 @Composable
-fun AlarmsScreen(current: String?, onBack: () -> Unit) {
+fun AlarmsScreen(
+    current: String?, list: List<AlarmInfo> = Alarms.all, intro: String = Alarms.HOW_TO_CLEAR, onBack: () -> Unit,
+) {
     BackHandler(onBack = onBack)
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -122,10 +127,10 @@ fun AlarmsScreen(current: String?, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
-                Text(Alarms.HOW_TO_CLEAR, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Text(intro, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp))
             }
-            items(Alarms.all, key = { it.code }) { a ->
+            items(list, key = { it.code }) { a ->
                 var open by remember { mutableStateOf(a.code == current) }
                 val accent = if (a.code == current) Danger else FlameBlue
                 Column(

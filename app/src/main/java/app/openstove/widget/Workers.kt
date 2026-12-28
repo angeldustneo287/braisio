@@ -28,7 +28,9 @@ class RefreshWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
     override suspend fun doWork(): Result {
         if (Session.credentials == null) {
             WidgetState.update(applicationContext) { WidgetState(headline = tr(R.string.open_to_login)) }
-            return Result.success()
+            // Autre marque : lecture seule, pour les notifications d'alarme
+            val ok = app.openstove.data.TrialMonitor.check(applicationContext)
+            return if (!ok && runAttemptCount < 2) Result.retry() else Result.success()
         }
         return try {
             val dev = Bridge.devices().firstOrNull() ?: throw BridgeException(tr(R.string.no_stove))
@@ -77,6 +79,11 @@ object WidgetJobs {
         wm.cancelUniqueWork("widget-refresh") // ancien nom (0.4.x)
         val req = PeriodicWorkRequestBuilder<RefreshWorker>(15, TimeUnit.MINUTES).build()
         wm.enqueueUniquePeriodicWork("monitor", ExistingPeriodicWorkPolicy.KEEP, req)
+    }
+
+    /** Déconnexion d'une autre marque : plus rien à surveiller. */
+    fun stopMonitor(ctx: Context) = WorkManager.getInstance(ctx).run {
+        cancelUniqueWork("monitor"); cancelUniqueWork("watch"); Unit
     }
 
     fun refreshNow(ctx: Context) {

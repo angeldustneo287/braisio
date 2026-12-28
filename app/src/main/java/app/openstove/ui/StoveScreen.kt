@@ -711,7 +711,7 @@ private fun BigButton(label: String, color: Color, busy: Boolean, content: Color
 
 /** Demande l'autorisation des notifications (Android 13+), une seule fois. */
 @Composable
-private fun NotificationPermission() {
+internal fun NotificationPermission() {
     if (android.os.Build.VERSION.SDK_INT < 33) return
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val launcher = androidx.activity.compose.rememberLauncherForActivityResult(

@@ -32,6 +32,9 @@ object Alerts {
     /** Ancienne notification « poêle injoignable » (supprimée en 0.2.1), à effacer si elle traîne. */
     private const val ID_OFFLINE_OLD = 3
     private const val ID_PROBE = 9
+    /** Autres marques (version d'essai) : une notification par poêle, à partir de ce numéro. */
+    private const val ID_TRIAL = 200
+    private const val ID_TRIAL_LOGIN = 10
     /** Une seule lecture à 0 ne suffit pas : la sonde doit rester perdue ce temps-là. */
     private const val PROBE_DELAY_MS = 10 * 60_000L
 
@@ -104,6 +107,19 @@ object Alerts {
         val pct = Math.round((factor - 1) * 100).toInt()
         post(ctx, 8, tr(R.string.calib_t), tr(R.string.calib_text, (if (pct >= 0) "+" else "") + pct,
             "%.2f".format(lo), "%.2f".format(hi)))
+    }
+
+    /** Alarme d'un poêle d'une autre marque ; [n] = rang du poêle dans le compte. */
+    fun trialAlarm(ctx: Context, n: Int, title: String, text: String, code: String?) =
+        post(ctx, ID_TRIAL + n, title, text, code)
+
+    /** Compte refusé plusieurs fois : la surveillance s'arrête, il faut le dire. */
+    fun trialLogin(ctx: Context) =
+        post(ctx, ID_TRIAL_LOGIN, tr(R.string.trial_stopped_t), tr(R.string.trial_stopped_text))
+
+    fun clearTrial(ctx: Context) {
+        cancel(ctx, ID_TRIAL_LOGIN)
+        for (n in 0 until 10) cancel(ctx, ID_TRIAL + n)
     }
 
     fun test(ctx: Context) = post(ctx, 99, tr(R.string.test_title), tr(R.string.test_text))

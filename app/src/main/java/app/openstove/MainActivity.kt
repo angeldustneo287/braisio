@@ -50,16 +50,14 @@ class MainActivity : ComponentActivity() {
                 var trial by remember { mutableStateOf(app.openstove.data.Trial.account(this@MainActivity) != null) }
                 if (trial && !logged) {
                     app.openstove.ui.TrialScreen(onLogout = {
-                        app.openstove.data.Trial.logout(this@MainActivity); viewModelStore.clear(); trial = false
+                        app.openstove.data.TrialMonitor.stop(this@MainActivity); viewModelStore.clear(); trial = false
                     })
                 } else if (logged) {
                     StoveScreen(onLogout = { Session.logout(); logged = false })
                 } else {
                     LoginScreen(onLoggedIn = {
-                        if (Session.credentials == null) trial = true else {
-                            logged = true
-                            app.openstove.widget.WidgetJobs.schedulePeriodic(this@MainActivity)
-                        }
+                        if (Session.credentials == null) trial = true else logged = true
+                        app.openstove.widget.WidgetJobs.schedulePeriodic(this@MainActivity)
                     })
                 }
             } }

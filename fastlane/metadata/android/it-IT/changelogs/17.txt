@@ -1,0 +1,1 @@
+Versione di prova, altre marche (sola lettura): notifica quando la stufa va in allarme, con la spiegazione dei codici da A01 a A09 per Cadel. Stati della stufa tradotti meglio. Lettura confermata su una vera Cadel Perla3. Nulla cambia per Piazzetta.

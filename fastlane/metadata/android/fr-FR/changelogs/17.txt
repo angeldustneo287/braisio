@@ -1,0 +1,1 @@
+Version de test, autres marques (lecture seule) : notification quand le poêle se met en alarme, avec l'explication des codes A01 à A09 pour Cadel. États du poêle mieux traduits. Lecture confirmée sur un vrai Cadel Perla3. Rien ne change pour Piazzetta.

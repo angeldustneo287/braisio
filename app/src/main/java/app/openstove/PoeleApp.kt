@@ -16,6 +16,7 @@ class PoeleApp : Application() {
         app.openstove.data.Reg.load(this)
         app.openstove.data.History.init(this)
         app.openstove.data.Alerts.createChannel(this)
-        if (Session.credentials != null) app.openstove.widget.WidgetJobs.schedulePeriodic(this)
+        if (Session.credentials != null || app.openstove.data.Trial.account(this) != null)
+            app.openstove.widget.WidgetJobs.schedulePeriodic(this)
     }
 }

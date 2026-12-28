@@ -34,7 +34,8 @@ Pour mettre à jour, télécharge et installe le nouvel APK de la même façon :
 |---|---|---|---|
 | Piazzetta | MyPiazzetta (Agua IOT / Micronova) | P122 T TOP | ✅ testé au quotidien |
 | Piazzetta | MyPiazzetta | autres modèles | 🟡 devrait fonctionner : l'appli lit la carte des registres de chaque poêle |
-| 35 autres applis (Cadel, Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta1, **lecture seule** : jamais testée avec un vrai compte |
+| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta2, **lecture seule** : valeurs confirmées par un propriétaire ; notifications d'alarme pas encore vues en vrai |
+| 34 autres applis (Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta2, **lecture seule** : jamais testée avec un vrai compte |
 
 Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un modèle](CONTRIBUTING.md).
 

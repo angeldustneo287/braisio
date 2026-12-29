@@ -199,4 +199,50 @@ class AguaTest {
         // Jamais renvoyé tout seul
         assertEquals(1, seen.count { "Writing" in it.url.toString() })
     }
+
+    // Allumage et arrêt
+    private fun eng(vararg p: Pair<Int, String>) = p.map { Triple(it.first.toDouble(), "ENG", it.second) }
+    private fun power(status: Int, alarm: Int = 0, change: (AguaRegister) -> AguaRegister = { it }): app.openstove.data.AguaSwitch? {
+        val map = listOf(
+            AguaRegister("alarms_get", 51, 65535, "#", "GET", "0", "255"),
+            AguaRegister("status_get", 33, 65535, "#", "GET", "0", "255", eng(0 to "Off", 1 to "Ignition", 2 to "Awaiting flame",
+                3 to "Starting", 4 to "On", 5 to "Cleaning", 6 to "Shut Off", 7 to "Stand-by", 8 to "Alarm", 9 to "Mem. Alarm")),
+            AguaRegister("status_managed_get", 232, 65535, "#", "GET", "0", "255", eng(85 to "ON", 170 to "OFF"), inverse = "#"),
+            AguaRegister("status_managed_on_enable", 33, 65535, "#", "ENABLE", "0", "65535", enabledWhen = listOf(0.0)),
+            AguaRegister("status_managed_off_enable", 33, 65535, "#", "ENABLE", "0", "65535"),
+        ).map(change).associateBy { it.key }
+        return AguaReading(map, mapOf(33 to status, 51 to alarm, 232 to 32)).switch()
+    }
+
+    @Test
+    fun allumageEtArretSelonLEtat() {
+        assertEquals(85, power(0)!!.value)
+        for (s in listOf(1, 2, 3, 4, 7)) assertEquals(170, power(s)!!.value)
+        // Nettoyage, extinction, alarmes, état inconnu ou non lu : aucun ordre
+        for (s in listOf(5, 6, 8, 9, 42, 0x8000)) assertNull(power(s))
+        assertNull(power(0, alarm = 64))
+        assertNull(power(4, alarm = 0x8000))
+    }
+
+    @Test
+    fun allumageDouteuxRefuse() {
+        fun only(k: String, f: (AguaRegister) -> AguaRegister) = power(0) { if (it.key == k) f(it) else it }
+        val k = "status_managed_get"
+        assertNull(only(k) { it.copy(texts = eng(1 to "ON", 0 to "OFF")) })
+        assertNull(only(k) { it.copy(texts = emptyList()) })
+        assertNull(only(k) { it.copy(formula = "#/2") })
+        assertNull(only(k) { it.copy(offset = 0) })
+        assertNull(only("status_managed_on_enable") { it.copy(enabledWhen = listOf(3.0)) })
+    }
+
+    @Test
+    fun ordreEnvoyeUneFois() = runBlocking {
+        val c = writer("""{"jobAnswerStatus":"completed","jobAnswerData":{}}""")
+        try { c.switch(c.devices().single(), power(0)!!); fail() } catch (e: AguaException) {
+            assertEquals(AguaException.Kind.NOT_CONFIRMED, e.kind)
+        }
+        val sent = seen.filter { "Writing" in it.url.toString() }
+        assertEquals(1, sent.size)
+        assertTrue(""""Items":[232],"Masks":[65535],"Values":[85]""" in body(sent.single()))
+    }
 }

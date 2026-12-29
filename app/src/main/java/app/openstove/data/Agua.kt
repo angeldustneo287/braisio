@@ -43,12 +43,25 @@ data class AguaRegister(
     val hex: Boolean = false,
 )
 
+/** Ordre d'allumage ([on]) ou d'arrêt possible en ce moment. */
+class AguaSwitch internal constructor(val register: AguaRegister, val on: Boolean) {
+    val value get() = if (on) ON else OFF
+
+    companion object {
+        const val KEY = "status_managed_get"
+        const val ON = 85
+        const val OFF = 170
+        /** États, en toutes lettres, où l'arrêt a un sens. Nettoyage, extinction, alarme, inconnu : aucun ordre. */
+        val RUNNING = setOf("IGNITION", "AWAITING FLAME", "STARTING", "ON", "STAND-BY")
+    }
+}
+
 /** Réglage modifiable : son registre, sa valeur actuelle et les limites du fabricant. */
 class AguaControl internal constructor(val register: AguaRegister, val now: Int, val range: IntRange) {
     companion object {
         const val TEMP = "temp_air_set"
         const val POWER = "power_set"
-        /** Les seuls réglages que Braisio sait envoyer aux autres marques. Ni marche, ni arrêt. */
+        /** Les seuls réglages que Braisio sait envoyer aux autres marques. */
         val KEYS = setOf(TEMP, POWER)
     }
 }
@@ -95,6 +108,28 @@ class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
         return AguaControl(r, now, min..max)
     }
 
+    /** État du poêle, en anglais et en majuscules, tel que décrit par le fabricant. */
+    val status: String? get() = text("status_get", "ENG")?.uppercase()
+
+    /**
+     * Allumage ou arrêt, seulement si tout est clair : codes ON et OFF décrits par le fabricant pour CE
+     * poêle, état connu, pas d'alarme, et ordre permis en ce moment par le poêle. Sinon null.
+     */
+    fun switch(): AguaSwitch? {
+        val r = map[AguaSwitch.KEY] ?: return null
+        val plain = r.formula.trim() == "#" && (r.inverse.isNullOrBlank() || r.inverse.trim() == "#") && !r.hex
+        if (!plain || r.offset <= 0 || r.mask and 0xFF != 0xFF) return null
+        fun code(t: String) = r.texts.filter { it.second == "ENG" && it.third.trim().uppercase() == t }.map { it.first }
+        if (code("ON") != listOf(AguaSwitch.ON.toDouble()) || code("OFF") != listOf(AguaSwitch.OFF.toDouble())) return null
+        if (value("alarms_get") != 0.0) return null
+        val on = when (status) { "OFF" -> true; in AguaSwitch.RUNNING -> false; else -> return null }
+        map[if (on) "status_managed_on_enable" else "status_managed_off_enable"]?.let { e ->
+            val v = value(e) ?: return null
+            if (e.enabledWhen.isNotEmpty() && v !in e.enabledWhen) return null
+        }
+        return AguaSwitch(r, on)
+    }
+
     /** Texte donné par le fabricant pour la valeur actuelle, dans [lang] (« FRA ») sinon en anglais. */
     fun text(key: String, lang: String): String? {
         val r = find(key) ?: return null
@@ -126,8 +161,9 @@ class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
 /**
  * Client du service Agua IOT (Micronova) pour les autres marques que Piazzetta.
  *
- * Presque tout est en lecture. Le seul ordre possible est [set] : température ou puissance, dans les
- * limites du fabricant, et seulement si l'utilisateur a activé les commandes (voir [Trial.controls]).
+ * Presque tout est en lecture. Les seuls ordres possibles sont [set] (température ou puissance, dans les
+ * limites du fabricant) et [switch] (allumage ou arrêt), et seulement si l'utilisateur a activé les
+ * commandes (voir [Trial.controls]).
  * Les adresses et le sens des registres changent d'une marque à l'autre : rien d'autre n'est écrit.
  */
 class AguaClient(
@@ -249,22 +285,32 @@ class AguaClient(
      */
     suspend fun set(dev: AguaDevice, c: AguaControl, value: Int) {
         require(c.register.key in AguaControl.KEYS && value in c.range) { "réglage refusé" }
+        write(dev, c.register, value)
+    }
+
+    /** Allume ou éteint. Jamais renvoyé tout seul : l'appelant relit l'état du poêle. */
+    suspend fun switch(dev: AguaDevice, s: AguaSwitch) {
+        require(s.register.key == AguaSwitch.KEY) { "ordre refusé" }
+        write(dev, s.register, s.value)
+    }
+
+    private suspend fun write(dev: AguaDevice, r: AguaRegister, value: Int) {
         fun one(v: Int) = JsonArray(listOf(JsonPrimitive(v)))
         val id = call("deviceRequestWriting", dev.ids {
             put("Protocol", "RWMSmaster")
             put("BitData", one(8))
             put("Endianess", JsonArray(listOf(JsonPrimitive("L"))))
-            put("Items", one(c.register.offset))
-            put("Masks", one(c.register.mask))
+            put("Items", one(r.offset))
+            put("Masks", one(r.mask))
             put("Values", one(value))
         }).str("idRequest") ?: throw AguaException(AguaException.Kind.NOT_CONFIRMED)
         repeat((45_000 / pollMs.coerceAtLeast(1000L)).toInt()) {
             delay(pollMs)
-            val r = call("deviceJobStatus/$id", null)
-            when (r.str("jobAnswerStatus")?.lowercase()) {
+            val a = call("deviceJobStatus/$id", null)
+            when (a.str("jobAnswerStatus")?.lowercase()) {
                 "waiting", "missing job answer" -> Unit
                 "completed" -> {
-                    if ((r["jobAnswerData"] as? JsonObject)?.containsKey("Cmd") == true) return
+                    if ((a["jobAnswerData"] as? JsonObject)?.containsKey("Cmd") == true) return
                     throw AguaException(AguaException.Kind.NOT_CONFIRMED)
                 }
                 else -> throw AguaException(AguaException.Kind.NOT_CONFIRMED)

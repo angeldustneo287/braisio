@@ -455,12 +455,17 @@
     <string name="ca_a08_what">The flue gas fan is not working normally.</string>
     <string name="ca_a09_what">The flue gas temperature probe is faulty.</string>
     <string name="trial_title_ctl">Trial version</string>
-    <string name="trial_text_ctl">Braisio shows what your stove reports and warns you if there is an alarm. You can also try adjusting the temperature and the power: this is off by default. Turning the stove on and off is not possible.</string>
+    <string name="trial_text_ctl">Braisio shows what your stove reports and warns you if there is an alarm. You can also try the controls (temperature, power, on/off): they are off by default.</string>
     <string name="ctl_title">Controls (trial)</string>
-    <string name="ctl_text">Lets you adjust the temperature and the power. Turning on and off stays on the stove or in the official app.</string>
+    <string name="ctl_text">Lets you adjust the temperature and the power, and turn the stove on or off.</string>
     <string name="ctl_confirm_title">Turn on the controls?</string>
-    <string name="ctl_confirm_text">These settings really act on your stove. They have only been tested on a simulated stove, never on a real one of this brand.\n\nFor the first try, stay in front of the stove and check that it shows the same value.\n\nIf the stove is on standby, raising the temperature may make it light again.</string>
+    <string name="ctl_confirm_text">These controls really act on your stove. The owner of a Cadel Perla3 confirmed that temperature and power work. Turning on and off has only been tested on a simulated stove.\n\nFor the first try, stay in front of the stove and check that it does what you asked.\n\nIf the stove is on standby, raising the temperature may make it light again.</string>
     <string name="ctl_enable">Turn on</string>
     <string name="ctl_alarm">The stove is in alarm: settings are blocked until the alarm is cleared.</string>
     <string name="ctl_not_confirmed">The stove did not confirm the change. Check the value shown on the stove.</string>
+    <string name="ctl_on_text">The stove will light for real. If you are not next to it, only do this if you are sure everything is ready.\n\nNever light the stove if the burn pot is full or still hot.</string>
+    <string name="ctl_on_check">The burn pot is empty and clean, the door and the tank are closed, and nothing flammable is near the stove</string>
+    <string name="ctl_off_text">The stove will start its shutdown cycle, which takes a few minutes. Do not unplug it.</string>
+    <string name="ctl_pw_changed">The stove\'s state has changed: nothing was sent. Check it, then try again.</string>
+    <string name="ctl_pw_unconfirmed">The stove did not confirm. Go and look at it before trying again: the order may still have been received.</string>
 </resources>

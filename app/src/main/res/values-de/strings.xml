@@ -454,12 +454,17 @@
     <string name="ca_a08_what">Das Abgasgebläse arbeitet nicht normal.</string>
     <string name="ca_a09_what">Der Abgastemperaturfühler ist defekt.</string>
     <string name="trial_title_ctl">Testversion</string>
-    <string name="trial_text_ctl">Braisio zeigt an, was dein Ofen meldet, und warnt dich bei einem Alarm. Du kannst auch versuchen, Temperatur und Leistung einzustellen: Das ist standardmäßig ausgeschaltet. Ein- und Ausschalten ist nicht möglich.</string>
+    <string name="trial_text_ctl">Braisio zeigt an, was dein Ofen meldet, und warnt dich bei einem Alarm. Du kannst auch die Steuerung ausprobieren (Temperatur, Leistung, Ein- und Ausschalten): Sie ist standardmäßig ausgeschaltet.</string>
     <string name="ctl_title">Steuerung (Test)</string>
-    <string name="ctl_text">Damit kannst du Temperatur und Leistung einstellen. Ein- und Ausschalten geht weiterhin nur am Ofen oder in der offiziellen App.</string>
+    <string name="ctl_text">Damit kannst du Temperatur und Leistung einstellen und den Ofen ein- oder ausschalten.</string>
     <string name="ctl_confirm_title">Steuerung einschalten?</string>
-    <string name="ctl_confirm_text">Diese Einstellungen wirken wirklich auf deinen Ofen. Sie wurden nur mit einem simulierten Ofen getestet, nie mit einem echten Ofen dieser Marke.\n\nBleib beim ersten Versuch vor dem Ofen und prüfe, ob er denselben Wert anzeigt.\n\nIst der Ofen im Standby, kann eine höhere Temperatur ihn wieder zünden.</string>
+    <string name="ctl_confirm_text">Diese Befehle wirken wirklich auf deinen Ofen. Der Besitzer eines Cadel Perla3 hat bestätigt, dass Temperatur und Leistung funktionieren. Ein- und Ausschalten wurde nur mit einem simulierten Ofen getestet.\n\nBleib beim ersten Versuch vor dem Ofen und prüfe, ob er tut, was du verlangt hast.\n\nIst der Ofen im Standby, kann eine höhere Temperatur ihn wieder zünden.</string>
     <string name="ctl_enable">Einschalten</string>
     <string name="ctl_alarm">Der Ofen meldet einen Alarm: Die Einstellungen sind gesperrt, bis der Alarm gelöscht ist.</string>
     <string name="ctl_not_confirmed">Der Ofen hat die Änderung nicht bestätigt. Prüfe den Wert, der am Ofen angezeigt wird.</string>
+    <string name="ctl_on_text">Der Ofen wird wirklich gezündet. Wenn du nicht daneben stehst, tu das nur, wenn sicher alles bereit ist.\n\nZünde den Ofen nie, wenn die Brennschale voll oder noch heiß ist.</string>
+    <string name="ctl_on_check">Die Brennschale ist leer und sauber, Tür und Tank sind geschlossen, und nichts Brennbares ist in der Nähe des Ofens</string>
+    <string name="ctl_off_text">Der Ofen startet seinen Abschaltzyklus, der einige Minuten dauert. Zieh nicht den Stecker.</string>
+    <string name="ctl_pw_changed">Der Zustand des Ofens hat sich geändert: Es wurde nichts gesendet. Prüfe ihn und versuche es erneut.</string>
+    <string name="ctl_pw_unconfirmed">Der Ofen hat nicht bestätigt. Sieh nach ihm, bevor du es erneut versuchst: Er hat den Befehl vielleicht trotzdem erhalten.</string>
 </resources>

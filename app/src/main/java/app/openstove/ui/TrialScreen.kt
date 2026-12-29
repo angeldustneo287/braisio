@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +58,7 @@ import app.openstove.data.AguaDevice
 import app.openstove.data.AguaException
 import app.openstove.data.AguaReading
 import app.openstove.data.AguaRegister
+import app.openstove.data.AguaSwitch
 import app.openstove.data.Brand
 import app.openstove.data.Brands
 import app.openstove.data.CadelAlarms
@@ -64,6 +66,7 @@ import app.openstove.data.Report
 import app.openstove.data.Session
 import app.openstove.data.Trial
 import app.openstove.data.TrialMonitor
+import app.openstove.data.Watch
 import app.openstove.data.alarm
 import app.openstove.data.running
 import app.openstove.tr
@@ -158,6 +161,46 @@ class TrialVM : ViewModel() {
             setError = tr(R.string.ctl_not_confirmed)
         } finally {
             pending = emptyMap(); sending = false
+        }
+    }
+
+    /** Allume ou éteint, après confirmation à l'écran. [on] = ce que l'utilisateur a confirmé. */
+    fun switch(on: Boolean) {
+        val d = device ?: return
+        val cl = client ?: return
+        if (!controls || sending || pending.isNotEmpty()) return
+        setError = null; sending = true
+        setJob = viewModelScope.launch {
+            try {
+                io.withLock {
+                    val map = maps[d.idDevice] ?: return@withLock
+                    // Relu juste avant : si l'état a changé depuis la confirmation, on n'envoie rien
+                    val before = AguaReading(map, cl.read(d))
+                    show(d, before)
+                    val s = before.switch()
+                    if (!controls || s == null || s.on != on) { setError = tr(R.string.ctl_pw_changed); return@withLock }
+                    cl.switch(d, s)
+                    // Seul le changement d'état du poêle fait foi (30 s environ), jamais d'autre envoi
+                    repeat(6) {
+                        delay(4_000)
+                        val r = AguaReading(map, cl.read(d))
+                        show(d, r)
+                        val st = r.status
+                        val done = if (on) st in AguaSwitch.RUNNING else st != null && st !in AguaSwitch.RUNNING
+                        if (done) {
+                            if (on) Watch.arm(PoeleApp.ctx, true)
+                            return@withLock
+                        }
+                    }
+                    setError = tr(R.string.ctl_pw_unconfirmed)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                setError = tr(R.string.ctl_pw_unconfirmed)
+            } finally {
+                sending = false
+            }
         }
     }
 
@@ -323,13 +366,14 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
     }
 }
 
-/** Température et puissance d'une autre marque : à activer soi-même, avec un avertissement. */
+/** Commandes d'une autre marque : à activer soi-même, avec un avertissement. */
 @Composable
 private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
     val temp = r.control(AguaControl.TEMP)
     val power = r.control(AguaControl.POWER)
     if (temp == null && power == null) return
     var confirm by remember { mutableStateOf(false) }
+    var powerTo by remember { mutableStateOf<Boolean?>(null) }
     Box1 {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.ctl_title), Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
@@ -340,18 +384,51 @@ private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
         else {
             temp?.let { Stepper(tr(R.string.setpoint), vm, AguaControl.TEMP, it, " °C", !alarm) }
             power?.let { Stepper(tr(R.string.trial_power_set), vm, AguaControl.POWER, it, "", !alarm) }
+            if (!alarm) {
+                val s = r.switch()
+                if (s == null) Text(tr(R.string.busy_wait), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else Button(onClick = { powerTo = s.on }, enabled = !vm.sending && vm.pending.isEmpty(),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Text(tr(if (s.on) R.string.turn_on else R.string.turn_off))
+                }
+            }
             if (alarm) Text(tr(R.string.ctl_alarm), fontSize = 13.sp, color = Ember)
             else if (vm.sending || vm.pending.isNotEmpty())
                 Text(tr(R.string.sending_stove), fontSize = 13.sp, color = FlameSky)
         }
         vm.setError?.let { Text(it, fontSize = 13.sp, color = Danger) }
     }
+    powerTo?.let { on -> PowerDialog(on, { powerTo = null; vm.switch(on) }) { powerTo = null } }
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text(tr(R.string.ctl_confirm_title)) },
         text = { Text(tr(R.string.ctl_confirm_text), Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = { TextButton(onClick = { confirm = false; vm.enableControls(true) }) { Text(tr(R.string.ctl_enable)) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(tr(R.string.cancel)) } },
+    )
+}
+
+/** Confirmation à chaque fois ; pour allumer, il faut aussi cocher la vérification du brasier. */
+@Composable
+private fun PowerDialog(on: Boolean, onOk: () -> Unit, onDismiss: () -> Unit) {
+    var checked by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr(if (on) R.string.confirm_on_title else R.string.confirm_off_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(tr(if (on) R.string.ctl_on_text else R.string.ctl_off_text))
+                if (on) Row(Modifier.fillMaxWidth().clickable { checked = !checked }.padding(top = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked, { checked = it })
+                    Text(tr(R.string.ctl_on_check))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onOk, enabled = !on || checked) { Text(tr(if (on) R.string.turn_on else R.string.turn_off)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 

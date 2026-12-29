@@ -454,12 +454,17 @@
     <string name="ca_a08_what">O ventilador de fumos não funciona normalmente.</string>
     <string name="ca_a09_what">A sonda de temperatura dos fumos está avariada.</string>
     <string name="trial_title_ctl">Versão de teste</string>
-    <string name="trial_text_ctl">O Braisio mostra o que a sua salamandra indica e avisa-o em caso de alarme. Também pode experimentar regular a temperatura e a potência: está desativado por predefinição. Não é possível ligar nem desligar a salamandra.</string>
+    <string name="trial_text_ctl">O Braisio mostra o que a sua salamandra indica e avisa-o em caso de alarme. Também pode experimentar os comandos (temperatura, potência, ligar e desligar): estão desativados por predefinição.</string>
     <string name="ctl_title">Comandos (teste)</string>
-    <string name="ctl_text">Permite regular a temperatura e a potência. Ligar e desligar faz-se na salamandra ou na app oficial.</string>
+    <string name="ctl_text">Permite regular a temperatura e a potência, e ligar ou desligar a salamandra.</string>
     <string name="ctl_confirm_title">Ativar os comandos?</string>
-    <string name="ctl_confirm_text">Estas regulações atuam mesmo na sua salamandra. Só foram testadas numa salamandra simulada, nunca numa salamandra real desta marca.\n\nNa primeira tentativa, fique em frente da salamandra e verifique se ela mostra o mesmo valor.\n\nSe a salamandra estiver em espera, aumentar a temperatura pode voltar a acendê-la.</string>
+    <string name="ctl_confirm_text">Estes comandos atuam mesmo na sua salamandra. O proprietário de uma Cadel Perla3 confirmou que a temperatura e a potência funcionam. Ligar e desligar só foi testado numa salamandra simulada.\n\nNa primeira tentativa, fique em frente da salamandra e verifique se ela faz o que pediu.\n\nSe a salamandra estiver em espera, aumentar a temperatura pode voltar a acendê-la.</string>
     <string name="ctl_enable">Ativar</string>
     <string name="ctl_alarm">A salamandra está em alarme: as regulações estão bloqueadas até o alarme ser anulado.</string>
     <string name="ctl_not_confirmed">A salamandra não confirmou a alteração. Verifique o valor indicado na salamandra.</string>
+    <string name="ctl_on_text">A salamandra vai mesmo acender. Se não estiver ao lado dela, faça-o apenas se tiver a certeza de que está tudo pronto.\n\nNunca acenda a salamandra se o cadinho estiver cheio ou ainda quente.</string>
+    <string name="ctl_on_check">O cadinho está vazio e limpo, a porta e o depósito estão fechados, e não há nada inflamável perto da salamandra</string>
+    <string name="ctl_off_text">A salamandra vai iniciar o ciclo de extinção, que dura alguns minutos. Não a desligue da tomada.</string>
+    <string name="ctl_pw_changed">O estado da salamandra mudou: nada foi enviado. Verifique-a e tente novamente.</string>
+    <string name="ctl_pw_unconfirmed">A salamandra não confirmou. Vá vê-la antes de tentar de novo: pode ter recebido a ordem na mesma.</string>
 </resources>

@@ -454,12 +454,17 @@
     <string name="ca_a08_what">Le ventilateur des fumées ne fonctionne pas normalement.</string>
     <string name="ca_a09_what">La sonde de température des fumées est en défaut.</string>
     <string name="trial_title_ctl">Version d\'essai</string>
-    <string name="trial_text_ctl">Braisio affiche ce que ton poêle indique et te prévient en cas d\'alarme. Tu peux aussi essayer de régler la température et la puissance : c\'est désactivé par défaut. L\'allumage et l\'arrêt ne sont pas possibles.</string>
+    <string name="trial_text_ctl">Braisio affiche ce que ton poêle indique et te prévient en cas d\'alarme. Tu peux aussi essayer les commandes (température, puissance, allumage et arrêt) : elles sont désactivées par défaut.</string>
     <string name="ctl_title">Commandes (essai)</string>
-    <string name="ctl_text">Permet de régler la température et la puissance. L\'allumage et l\'arrêt se font toujours sur le poêle ou dans l\'appli officielle.</string>
+    <string name="ctl_text">Permet de régler la température et la puissance, et d\'allumer ou d\'éteindre le poêle.</string>
     <string name="ctl_confirm_title">Activer les commandes ?</string>
-    <string name="ctl_confirm_text">Ces réglages agissent vraiment sur ton poêle. Ils n\'ont été testés que sur un poêle simulé, jamais sur un vrai poêle de cette marque.\n\nPour le premier essai, reste devant le poêle et vérifie qu\'il affiche la même valeur.\n\nSi le poêle est en veille, augmenter la température peut le rallumer.</string>
+    <string name="ctl_confirm_text">Ces commandes agissent vraiment sur ton poêle. Le propriétaire d\'un Cadel Perla3 a confirmé que la température et la puissance fonctionnent. L\'allumage et l\'arrêt n\'ont été testés que sur un poêle simulé.\n\nPour le premier essai, reste devant le poêle et vérifie qu\'il fait bien ce que tu as demandé.\n\nSi le poêle est en veille, augmenter la température peut le rallumer.</string>
     <string name="ctl_enable">Activer</string>
     <string name="ctl_alarm">Le poêle est en alarme : les réglages sont bloqués jusqu\'à ce que l\'alarme soit effacée.</string>
     <string name="ctl_not_confirmed">Le poêle n\'a pas confirmé le changement. Vérifie la valeur affichée sur le poêle.</string>
+    <string name="ctl_on_text">Le poêle va vraiment s\'allumer. Si tu n\'es pas à côté, fais-le seulement si tu es sûr que tout est prêt.\n\nN\'allume jamais le poêle si le brasier est plein ou encore chaud.</string>
+    <string name="ctl_on_check">Le brasier est vide et propre, la porte et le réservoir sont fermés, et rien d\'inflammable n\'est près du poêle</string>
+    <string name="ctl_off_text">Le poêle va lancer son cycle d\'extinction, qui dure quelques minutes. Ne le débranche pas.</string>
+    <string name="ctl_pw_changed">L\'état du poêle a changé : rien n\'a été envoyé. Vérifie-le, puis réessaie.</string>
+    <string name="ctl_pw_unconfirmed">Le poêle n\'a pas confirmé. Va le voir avant de réessayer : il a peut-être quand même reçu l\'ordre.</string>
 </resources>

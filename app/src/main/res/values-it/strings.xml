@@ -454,12 +454,17 @@
     <string name="ca_a08_what">Il ventilatore fumi non funziona normalmente.</string>
     <string name="ca_a09_what">La sonda di temperatura fumi è guasta.</string>
     <string name="trial_title_ctl">Versione di prova</string>
-    <string name="trial_text_ctl">Braisio mostra ciò che indica la tua stufa e ti avvisa in caso di allarme. Puoi anche provare a regolare la temperatura e la potenza: è disattivato per impostazione predefinita. Non è possibile accendere o spegnere la stufa.</string>
+    <string name="trial_text_ctl">Braisio mostra ciò che indica la tua stufa e ti avvisa in caso di allarme. Puoi anche provare i comandi (temperatura, potenza, accensione e spegnimento): sono disattivati per impostazione predefinita.</string>
     <string name="ctl_title">Comandi (prova)</string>
-    <string name="ctl_text">Permette di regolare la temperatura e la potenza. Accensione e spegnimento restano sulla stufa o nell\'app ufficiale.</string>
+    <string name="ctl_text">Permette di regolare la temperatura e la potenza, e di accendere o spegnere la stufa.</string>
     <string name="ctl_confirm_title">Attivare i comandi?</string>
-    <string name="ctl_confirm_text">Queste regolazioni agiscono davvero sulla tua stufa. Sono state provate solo su una stufa simulata, mai su una vera stufa di questa marca.\n\nPer la prima prova, resta davanti alla stufa e controlla che mostri lo stesso valore.\n\nSe la stufa è in standby, aumentare la temperatura può farla riaccendere.</string>
+    <string name="ctl_confirm_text">Questi comandi agiscono davvero sulla tua stufa. Il proprietario di una Cadel Perla3 ha confermato che temperatura e potenza funzionano. Accensione e spegnimento sono stati provati solo su una stufa simulata.\n\nPer la prima prova, resta davanti alla stufa e controlla che faccia ciò che hai chiesto.\n\nSe la stufa è in standby, aumentare la temperatura può farla riaccendere.</string>
     <string name="ctl_enable">Attiva</string>
     <string name="ctl_alarm">La stufa è in allarme: le regolazioni sono bloccate finché l\'allarme non viene resettato.</string>
     <string name="ctl_not_confirmed">La stufa non ha confermato la modifica. Controlla il valore mostrato sulla stufa.</string>
+    <string name="ctl_on_text">La stufa si accenderà davvero. Se non sei vicino, fallo solo se hai la certezza che tutto è pronto.\n\nNon accendere mai la stufa se il braciere è pieno o ancora caldo.</string>
+    <string name="ctl_on_check">Il braciere è vuoto e pulito, la porta e il serbatoio sono chiusi, e non c\'è nulla di infiammabile vicino alla stufa</string>
+    <string name="ctl_off_text">La stufa avvierà il ciclo di spegnimento, che dura alcuni minuti. Non scollegarla.</string>
+    <string name="ctl_pw_changed">Lo stato della stufa è cambiato: non è stato inviato nulla. Controllala, poi riprova.</string>
+    <string name="ctl_pw_unconfirmed">La stufa non ha confermato. Vai a vederla prima di riprovare: potrebbe aver ricevuto comunque il comando.</string>
 </resources>

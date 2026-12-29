@@ -26,7 +26,7 @@ object Trial {
     fun save(ctx: Context, a: Account) = prefs(ctx).edit()
         .putString("brand", a.brand.id).putString("email", a.email).putString("password", a.password).apply()
 
-    /** Marques où l'on peut essayer de régler la température et la puissance. Les autres : lecture seule. */
+    /** Marques où l'on peut essayer les commandes. Les autres : lecture seule. */
     fun canControl(b: Brand?) = CadelAlarms.covers(b)
 
     /** Commandes activées par l'utilisateur, après avertissement. Non par défaut ; oublié à la déconnexion. */
@@ -52,10 +52,10 @@ object Trial {
         appendLine("Product: ${product ?: "?"}")
         appendLine("Stove model: (please fill in)")
         appendLine()
-        appendLine("# Register map (${r.map.size} entries): key;offset;mask;formula;min..max;raw value;type;inverse;hex;texts")
+        appendLine("# Register map (${r.map.size} entries): key;offset;mask;formula;min..max;raw value;type;inverse;hex;enabled when;texts")
         r.map.values.sortedBy { it.key }.forEach { e ->
             val texts = e.texts.filter { it.second == "ENG" }.joinToString(",") { "${it.first.toInt()}=${it.third}" }
-            appendLine("${e.key};${e.offset};${e.mask};${e.formula};${e.min}..${e.max};${r.raw[e.offset] ?: ""};${e.type};${e.inverse ?: ""};${if (e.hex) 1 else 0};$texts")
+            appendLine("${e.key};${e.offset};${e.mask};${e.formula};${e.min}..${e.max};${r.raw[e.offset] ?: ""};${e.type};${e.inverse ?: ""};${if (e.hex) 1 else 0};${e.enabledWhen.joinToString(",") { it.toInt().toString() }};$texts")
         }
         val known = r.map.values.map { it.offset }.toSet()
         val others = r.raw.filterKeys { it !in known }.toSortedMap()

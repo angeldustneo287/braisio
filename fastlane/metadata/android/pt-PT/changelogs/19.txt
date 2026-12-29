@@ -1,0 +1,1 @@
+Versão de teste, outras marcas. Cadel: ligar e desligar, com confirmação de cada vez (ainda nunca testado numa Cadel real: fique em frente da salamandra na primeira vez). Temperatura e potência: confirmadas pelo proprietário de uma Perla3. Comandos desativados por predefinição. Outras marcas: só leitura. Nada muda para a Piazzetta.

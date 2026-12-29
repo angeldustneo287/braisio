@@ -1,0 +1,1 @@
+Version de test, autres marques. Cadel : allumage et arrêt, avec confirmation à chaque fois (jamais encore essayés sur un vrai Cadel : reste devant le poêle la première fois). Température et puissance : confirmées par un propriétaire de Perla3. Commandes toujours désactivées par défaut. Autres marques : lecture seule. Rien ne change pour Piazzetta.

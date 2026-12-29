@@ -1,0 +1,1 @@
+Versione di prova, altre marche. Cadel: regolazione di temperatura e potenza, da attivare da soli (mai ancora provata su una vera Cadel: resta davanti alla stufa la prima volta). Niente accensione né spegnimento. Altre marche: sempre in sola lettura. Corretto: la potenza attuale non appare più a stufa spenta. Nulla cambia per Piazzetta.

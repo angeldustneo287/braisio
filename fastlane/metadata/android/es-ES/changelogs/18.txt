@@ -1,0 +1,1 @@
+Versión de prueba, otras marcas. Cadel: ajuste de temperatura y potencia, que activas tú (nunca probado aún en una Cadel real: quédate delante de la estufa la primera vez). Sin encendido ni apagado. Otras marcas: solo lectura. Corregido: la potencia actual ya no aparece con la estufa apagada. Nada cambia para Piazzetta.

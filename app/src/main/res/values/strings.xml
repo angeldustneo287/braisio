@@ -454,4 +454,13 @@
     <string name="ca_a06_you">With the stove off and cold, clean the burn pot and remove whatever is blocking the mechanism</string>
     <string name="ca_a08_what">The flue gas fan is not working normally.</string>
     <string name="ca_a09_what">The flue gas temperature probe is faulty.</string>
+    <string name="trial_title_ctl">Trial version</string>
+    <string name="trial_text_ctl">Braisio shows what your stove reports and warns you if there is an alarm. You can also try adjusting the temperature and the power: this is off by default. Turning the stove on and off is not possible.</string>
+    <string name="ctl_title">Controls (trial)</string>
+    <string name="ctl_text">Lets you adjust the temperature and the power. Turning on and off stays on the stove or in the official app.</string>
+    <string name="ctl_confirm_title">Turn on the controls?</string>
+    <string name="ctl_confirm_text">These settings really act on your stove. They have only been tested on a simulated stove, never on a real one of this brand.\n\nFor the first try, stay in front of the stove and check that it shows the same value.\n\nIf the stove is on standby, raising the temperature may make it light again.</string>
+    <string name="ctl_enable">Turn on</string>
+    <string name="ctl_alarm">The stove is in alarm: settings are blocked until the alarm is cleared.</string>
+    <string name="ctl_not_confirmed">The stove did not confirm the change. Check the value shown on the stove.</string>
 </resources>

@@ -1,0 +1,1 @@
+Test version, other brands. Cadel: temperature and power settings, which you turn on yourself (never tried on a real Cadel yet: stay in front of the stove the first time). No on/off. Other brands: still read-only. Fixed: current power is no longer shown when the stove is off. Nothing changes for Piazzetta.

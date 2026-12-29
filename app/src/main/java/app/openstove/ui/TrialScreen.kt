@@ -29,6 +29,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -50,6 +52,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.openstove.PoeleApp
 import app.openstove.R
 import app.openstove.data.AguaClient
+import app.openstove.data.AguaControl
 import app.openstove.data.AguaDevice
 import app.openstove.data.AguaException
 import app.openstove.data.AguaReading
@@ -62,11 +65,14 @@ import app.openstove.data.Session
 import app.openstove.data.Trial
 import app.openstove.data.TrialMonitor
 import app.openstove.data.alarm
+import app.openstove.data.running
 import app.openstove.tr
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** Message clair pour une erreur du service Agua IOT. */
 fun aguaError(e: Throwable): String = when ((e as? AguaException)?.kind) {
@@ -77,10 +83,11 @@ fun aguaError(e: Throwable): String = when ((e as? AguaException)?.kind) {
     AguaException.Kind.SERVER -> tr(R.string.trial_server_error, e.detail.orEmpty())
     AguaException.Kind.NO_ANSWER -> tr(R.string.no_answer)
     AguaException.Kind.NO_MAP -> tr(R.string.trial_no_map)
+    AguaException.Kind.NOT_CONFIRMED -> tr(R.string.ctl_not_confirmed)
     null -> tr(R.string.no_connection)
 }
 
-/** Lecture périodique d'un poêle d'une autre marque. Aucune commande : [AguaClient] n'en a pas. */
+/** Lecture périodique d'un poêle d'une autre marque, et réglages si l'utilisateur les a activés. */
 class TrialVM : ViewModel() {
     val account = Trial.account(PoeleApp.ctx)
     private val client = account?.let { AguaClient(it.brand, Session.appId, it.email, it.password) }
@@ -95,6 +102,69 @@ class TrialVM : ViewModel() {
     var loading by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
 
+    var controls by mutableStateOf(Trial.controls(PoeleApp.ctx)); private set
+    /** Réglages choisis, pas encore confirmés par le poêle. */
+    var pending by mutableStateOf<Map<String, Int>>(emptyMap()); private set
+    var sending by mutableStateOf(false); private set
+    var setError by mutableStateOf<String?>(null); private set
+    private var setJob: Job? = null
+    private val io = Mutex()
+
+    fun enableControls(on: Boolean) {
+        if (!on && !sending) { setJob?.cancel(); pending = emptyMap() }
+        setError = null
+        Trial.setControls(PoeleApp.ctx, on); controls = Trial.controls(PoeleApp.ctx)
+    }
+
+    /**
+     * Les appuis rapides sont regroupés en un seul envoi : le poêle garde ces réglages dans une mémoire
+     * qui s'use à chaque écriture.
+     */
+    fun change(key: String, delta: Int) {
+        val d = device ?: return
+        val c = reading?.control(key) ?: return
+        if (!controls || sending || reading?.alarm("ENG") != null) return
+        setError = null
+        pending = pending + (key to ((pending[key] ?: c.now) + delta).coerceIn(c.range))
+        setJob?.cancel()
+        setJob = viewModelScope.launch { delay(2_000); send(d) }
+    }
+
+    private suspend fun send(d: AguaDevice) {
+        val cl = client ?: return
+        sending = true
+        try {
+            io.withLock {
+                val map = maps[d.idDevice] ?: return
+                for ((key, v) in pending) {
+                    // Relu juste avant : alarme survenue ou réglage déjà changé ailleurs
+                    val r = AguaReading(map, cl.read(d))
+                    show(d, r)
+                    if (!controls || r.alarm("ENG") != null) return
+                    val c = r.control(key) ?: throw AguaException(AguaException.Kind.NOT_CONFIRMED)
+                    if (c.now == v) continue
+                    cl.set(d, c, v)
+                    // C'est la valeur relue sur le poêle qui fait foi, pas l'accusé de réception
+                    var after = AguaReading(map, cl.read(d))
+                    if (after.control(key)?.now != v) { delay(3_000); after = AguaReading(map, cl.read(d)) }
+                    show(d, after)
+                    if (after.control(key)?.now != v) throw AguaException(AguaException.Kind.NOT_CONFIRMED)
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Envoi interrompu : on ne sait pas si le poêle l'a reçu, donc on demande de vérifier
+            setError = tr(R.string.ctl_not_confirmed)
+        } finally {
+            pending = emptyMap(); sending = false
+        }
+    }
+
+    private fun show(d: AguaDevice, r: AguaReading) {
+        if (d == device) { reading = r; at = System.currentTimeMillis() }
+    }
+
     fun start() {
         if (auto?.isActive == true) return
         auto = viewModelScope.launch { while (isActive) { load(); delay(60_000) } }
@@ -107,7 +177,8 @@ class TrialVM : ViewModel() {
     }
 
     fun select(d: AguaDevice) {
-        if (d == device) return
+        if (d == device || sending) return
+        setJob?.cancel(); pending = emptyMap(); setError = null
         device = d; reading = null; at = 0L
         stop(); once?.cancel(); loading = false; start()
     }
@@ -116,16 +187,16 @@ class TrialVM : ViewModel() {
         val c = client ?: return
         if (loading) return
         loading = true
-        try {
+        try { io.withLock {
             if (devices.isEmpty()) devices = c.devices()
             val d = device ?: devices.firstOrNull()?.also { device = it }
             if (d == null) { error = tr(R.string.no_stove_account); return }
             val map = maps[d.idDevice] ?: c.registers(d).also { maps[d.idDevice] = it }
             val raw = c.read(d)
-            if (d == device) { reading = AguaReading(map, raw); at = System.currentTimeMillis() }
+            show(d, AguaReading(map, raw))
             error = null
-            app.openstove.data.TrialMonitor.loginOk(PoeleApp.ctx)
-        } catch (e: kotlinx.coroutines.CancellationException) {
+            TrialMonitor.loginOk(PoeleApp.ctx)
+        } } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             error = aguaError(e)
@@ -190,7 +261,7 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
             if (vm.loading) CircularProgressIndicator(Modifier.padding(12.dp).height(20.dp), strokeWidth = 2.dp)
             else IconButton(onClick = vm::refresh) { Icon(Icons.Default.Refresh, tr(R.string.refresh), tint = FlameSky) }
         }
-        TrialNotice()
+        TrialNotice(brand)
         if (vm.devices.size > 1) Box1 {
             vm.devices.forEach { d ->
                 Text((if (d == vm.device) "● " else "○ ") + d.name.ifBlank { d.product ?: d.idProduct },
@@ -221,9 +292,11 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
                 // Seulement ce que ce poêle fournit vraiment
                 fun deg(k: String) = r.value(k)?.let { num(it) + " °C" }
                 listOf(
-                    R.string.setpoint to deg("temp_air_set"),
-                    R.string.trial_power_set to r.value("power_set")?.let(::num),
-                    R.string.trial_power_real to r.value("real_power_get")?.let(::num),
+                    R.string.setpoint to deg("temp_air_set").takeIf { !vm.controls || r.control(AguaControl.TEMP) == null },
+                    R.string.trial_power_set to r.value("power_set")?.let(::num)
+                        .takeIf { !vm.controls || r.control(AguaControl.POWER) == null },
+                    // Poêle éteint : la formule du fabricant donne quand même 1
+                    R.string.trial_power_real to r.value("real_power_get")?.let(::num).takeIf { r.running },
                     R.string.flue to deg("temp_gas_flue_get"),
                     R.string.trial_water to deg("temp_water_get"),
                     R.string.trial_water_set to deg("temp_water_set"),
@@ -232,6 +305,7 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
                 Text("⟳ " + java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(vm.at)),
                     fontSize = 12.sp, color = muted)
             }
+            if (Trial.canControl(brand)) Controls(vm, r, alarm != null)
             Box1 { NotificationSettings(alarmOnly = true) }
             Box1 {
                 Text(tr(R.string.trial_report_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
@@ -249,12 +323,56 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
     }
 }
 
+/** Température et puissance d'une autre marque : à activer soi-même, avec un avertissement. */
 @Composable
-fun TrialNotice() = Column(
+private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
+    val temp = r.control(AguaControl.TEMP)
+    val power = r.control(AguaControl.POWER)
+    if (temp == null && power == null) return
+    var confirm by remember { mutableStateOf(false) }
+    Box1 {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(tr(R.string.ctl_title), Modifier.weight(1f), fontSize = 15.sp, color = FlamePale)
+            Switch(vm.controls, { if (it) confirm = true else vm.enableControls(false) }, enabled = !vm.sending,
+                colors = SwitchDefaults.colors(checkedTrackColor = FlameBlue))
+        }
+        if (!vm.controls) Text(tr(R.string.ctl_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        else {
+            temp?.let { Stepper(tr(R.string.setpoint), vm, AguaControl.TEMP, it, " °C", !alarm) }
+            power?.let { Stepper(tr(R.string.trial_power_set), vm, AguaControl.POWER, it, "", !alarm) }
+            if (alarm) Text(tr(R.string.ctl_alarm), fontSize = 13.sp, color = Ember)
+            else if (vm.sending || vm.pending.isNotEmpty())
+                Text(tr(R.string.sending_stove), fontSize = 13.sp, color = FlameSky)
+        }
+        vm.setError?.let { Text(it, fontSize = 13.sp, color = Danger) }
+    }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(tr(R.string.ctl_confirm_title)) },
+        text = { Text(tr(R.string.ctl_confirm_text), Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = { TextButton(onClick = { confirm = false; vm.enableControls(true) }) { Text(tr(R.string.ctl_enable)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(tr(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun Stepper(name: String, vm: TrialVM, key: String, c: AguaControl, unit: String, on: Boolean) =
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val v = vm.pending[key] ?: c.now
+        val ok = on && !vm.sending
+        Text(name, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(onClick = { vm.change(key, -1) }, enabled = ok && v > c.range.first) { Text("−", fontSize = 24.sp) }
+        Text("$v$unit", color = if (key in vm.pending) FlamePale else FlameSky, fontWeight = FontWeight.SemiBold)
+        TextButton(onClick = { vm.change(key, 1) }, enabled = ok && v < c.range.last) { Text("+", fontSize = 24.sp) }
+    }
+
+@Composable
+fun TrialNotice(brand: Brand?) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ember.copy(alpha = 0.12f)).padding(12.dp),
 ) {
-    Text(tr(R.string.trial_title), color = Ember, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-    Text(tr(R.string.trial_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+    val control = Trial.canControl(brand)
+    Text(tr(if (control) R.string.trial_title_ctl else R.string.trial_title), color = Ember, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    Text(tr(if (control) R.string.trial_text_ctl else R.string.trial_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
 }
 
 @Composable

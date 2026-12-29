@@ -453,4 +453,13 @@
     <string name="ca_a06_you">A stufa spenta e fredda, pulisci il braciere e rimuovi ciò che blocca il meccanismo</string>
     <string name="ca_a08_what">Il ventilatore fumi non funziona normalmente.</string>
     <string name="ca_a09_what">La sonda di temperatura fumi è guasta.</string>
+    <string name="trial_title_ctl">Versione di prova</string>
+    <string name="trial_text_ctl">Braisio mostra ciò che indica la tua stufa e ti avvisa in caso di allarme. Puoi anche provare a regolare la temperatura e la potenza: è disattivato per impostazione predefinita. Non è possibile accendere o spegnere la stufa.</string>
+    <string name="ctl_title">Comandi (prova)</string>
+    <string name="ctl_text">Permette di regolare la temperatura e la potenza. Accensione e spegnimento restano sulla stufa o nell\'app ufficiale.</string>
+    <string name="ctl_confirm_title">Attivare i comandi?</string>
+    <string name="ctl_confirm_text">Queste regolazioni agiscono davvero sulla tua stufa. Sono state provate solo su una stufa simulata, mai su una vera stufa di questa marca.\n\nPer la prima prova, resta davanti alla stufa e controlla che mostri lo stesso valore.\n\nSe la stufa è in standby, aumentare la temperatura può farla riaccendere.</string>
+    <string name="ctl_enable">Attiva</string>
+    <string name="ctl_alarm">La stufa è in allarme: le regolazioni sono bloccate finché l\'allarme non viene resettato.</string>
+    <string name="ctl_not_confirmed">La stufa non ha confermato la modifica. Controlla il valore mostrato sulla stufa.</string>
 </resources>

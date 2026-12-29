@@ -1,0 +1,1 @@
+Versão de teste, outras marcas. Cadel: regulação da temperatura e da potência, a ativar por si (ainda nunca testada numa Cadel real: fique em frente da salamandra na primeira vez). Sem ligar nem desligar. Outras marcas: só leitura. Corrigido: a potência atual já não aparece com a salamandra desligada. Nada muda para a Piazzetta.

@@ -98,7 +98,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         androidx.compose.material3.OutlinedButton(onClick = { pickBrand = true }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
             Text(tr(R.string.brand_button, brand?.label ?: PIAZZETTA))
         }
-        if (brand != null) { Spacer(Modifier.height(8.dp)); TrialNotice() }
+        if (brand != null) { Spacer(Modifier.height(8.dp)); TrialNotice(brand) }
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             email, { email = it }, Modifier.fillMaxWidth(),

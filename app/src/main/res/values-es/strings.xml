@@ -453,4 +453,13 @@
     <string name="ca_a06_you">Con la estufa apagada y fría, limpia el brasero y retira lo que bloquea el mecanismo</string>
     <string name="ca_a08_what">El ventilador de humos no funciona con normalidad.</string>
     <string name="ca_a09_what">La sonda de temperatura de humos está averiada.</string>
+    <string name="trial_title_ctl">Versión de prueba</string>
+    <string name="trial_text_ctl">Braisio muestra lo que indica tu estufa y te avisa si hay una alarma. También puedes probar a ajustar la temperatura y la potencia: está desactivado por defecto. No es posible encender ni apagar la estufa.</string>
+    <string name="ctl_title">Controles (prueba)</string>
+    <string name="ctl_text">Permite ajustar la temperatura y la potencia. El encendido y el apagado se hacen en la estufa o en la app oficial.</string>
+    <string name="ctl_confirm_title">¿Activar los controles?</string>
+    <string name="ctl_confirm_text">Estos ajustes actúan de verdad sobre tu estufa. Solo se han probado con una estufa simulada, nunca con una estufa real de esta marca.\n\nPara la primera prueba, quédate delante de la estufa y comprueba que muestra el mismo valor.\n\nSi la estufa está en espera, subir la temperatura puede volver a encenderla.</string>
+    <string name="ctl_enable">Activar</string>
+    <string name="ctl_alarm">La estufa está en alarma: los ajustes están bloqueados hasta que se borre la alarma.</string>
+    <string name="ctl_not_confirmed">La estufa no ha confirmado el cambio. Comprueba el valor que aparece en la estufa.</string>
 </resources>

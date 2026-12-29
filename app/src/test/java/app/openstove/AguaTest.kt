@@ -129,4 +129,74 @@ class AguaTest {
         assertTrue(Brands.all.none { "piazzetta" in it.url })
         assertEquals("746318", Brands.all.single { "Cadel" in it.label }.customerCode)
     }
+
+    // Réglages repris du rapport d'un vrai Cadel Perla3 7
+    private fun cadel(change: (AguaRegister) -> AguaRegister = { it }) = listOf(
+        AguaRegister("temp_air_set", 32893, 255, "#", "SET", "5", "35", inverse = "#"),
+        AguaRegister("power_set", 32895, 255, "#", "SET", "1", "5", inverse = "#"),
+        AguaRegister("eco_stop_set", 32798, 65535, "#", "SET", "0", "1", inverse = "#"),
+        AguaRegister("status_managed_get", 232, 65535, "#", "GET", "0", "255"),
+    ).map(change).associateBy { it.key }
+
+    private val values = mapOf(32893 to 18, 32895 to 3, 32798 to 0, 232 to 32)
+    private fun control(key: String, raw: Map<Int, Int> = values, change: (AguaRegister) -> AguaRegister = { it }) =
+        AguaReading(cadel(change), raw).control(key)
+
+    @Test
+    fun reglagesAutorises() {
+        assertEquals(5..35, control("temp_air_set")!!.range)
+        assertEquals(18, control("temp_air_set")!!.now)
+        assertEquals(1..5, control("power_set")!!.range)
+        // Ni marche, ni arrêt, ni rien d'autre
+        assertNull(control("status_managed_get"))
+        assertNull(control("eco_stop_set"))
+    }
+
+    /** Au moindre doute sur le registre, aucun réglage n'est proposé. */
+    @Test
+    fun reglagesDouteuxRefuses() {
+        val k = "temp_air_set"
+        assertNull(control(k) { it.copy(formula = "#/2") })
+        assertNull(control(k) { it.copy(inverse = "#*2") })
+        assertNull(control(k) { it.copy(hex = true) })
+        assertNull(control(k) { it.copy(type = "GET") })
+        assertNull(control(k) { it.copy(max = "") })
+        assertNull(control(k) { it.copy(min = "35", max = "5") })
+        assertNull(control(k) { it.copy(mask = 1) })
+        assertNull(control(k, values - 32893))
+        assertNull(control(k, values + (32893 to 0x8000)))
+        assertNull(control(k, values + (32893 to 200)))
+    }
+
+    private fun body(r: Request) = okio.Buffer().also { r.body!!.writeTo(it) }.readUtf8()
+    private fun writer(answer: String) = client { a, n -> when (a) {
+        "deviceRequestWriting" -> 200 to """{"idRequest":"W"}"""
+        "deviceJobStatus/W" -> 200 to answer
+        else -> server(a, n)
+    } }
+
+    @Test
+    fun envoiDUnReglage() = runBlocking {
+        val c = writer("""{"jobAnswerStatus":"completed","jobAnswerData":{"Cmd":1}}""")
+        c.set(c.devices().single(), control("temp_air_set")!!, 19)
+        val sent = seen.filter { it.url.encodedPath == "/deviceRequestWriting" }
+        assertEquals(1, sent.size)
+        assertEquals("""{"id_device":"D","id_product":"P","Protocol":"RWMSmaster","BitData":[8],"Endianess":["L"],""" +
+            """"Items":[32893],"Masks":[255],"Values":[19]}""", body(sent.single()))
+    }
+
+    @Test
+    fun reglageHorsLimitesOuNonConfirme() = runBlocking {
+        val c = writer("""{"jobAnswerStatus":"completed","jobAnswerData":{}}""")
+        val d = c.devices().single()
+        for (v in listOf(4, 36, -1, 300)) {
+            try { c.set(d, control("temp_air_set")!!, v); fail() } catch (_: IllegalArgumentException) { }
+        }
+        assertFalse(seen.any { "Writing" in it.url.toString() })
+        try { c.set(d, control("power_set")!!, 2); fail() } catch (e: AguaException) {
+            assertEquals(AguaException.Kind.NOT_CONFIRMED, e.kind)
+        }
+        // Jamais renvoyé tout seul
+        assertEquals(1, seen.count { "Writing" in it.url.toString() })
+    }
 }

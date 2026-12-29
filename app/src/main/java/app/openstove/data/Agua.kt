@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit
 
 /** Erreur du service Agua IOT ; [detail] = code renvoyé par le serveur, s'il y en a un. */
 class AguaException(val kind: Kind, val detail: String? = null) : IOException("$kind ${detail.orEmpty()}") {
-    enum class Kind { AUTH, SERVER, NO_ANSWER, NO_MAP }
+    enum class Kind { AUTH, SERVER, NO_ANSWER, NO_MAP, NOT_CONFIRMED }
 }
 
 data class AguaDevice(val idDevice: String, val idProduct: String, val name: String, val product: String?)
@@ -37,7 +37,21 @@ data class AguaRegister(
     val texts: List<Triple<Double, String, String>> = emptyList(),
     /** Valeurs qui veulent dire « activé » (registres ENABLE). */
     val enabledWhen: List<Double> = emptyList(),
+    /** Formule pour écrire ; null si le serveur n'en donne pas. */
+    val inverse: String? = null,
+    /** Valeur codée en BCD (horloge). */
+    val hex: Boolean = false,
 )
+
+/** Réglage modifiable : son registre, sa valeur actuelle et les limites du fabricant. */
+class AguaControl internal constructor(val register: AguaRegister, val now: Int, val range: IntRange) {
+    companion object {
+        const val TEMP = "temp_air_set"
+        const val POWER = "power_set"
+        /** Les seuls réglages que Braisio sait envoyer aux autres marques. Ni marche, ni arrêt. */
+        val KEYS = setOf(TEMP, POWER)
+    }
+}
 
 /** Une lecture du poêle : la carte des registres et les valeurs brutes (offset → valeur). */
 class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
@@ -64,6 +78,22 @@ class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
     }
 
     fun value(key: String): Double? = find(key)?.let(::value)
+
+    /**
+     * Réglage que l'on peut modifier sans deviner : registre décrit et lu sur CE poêle, valeur écrite
+     * telle quelle, limites données par le fabricant. Sinon null, et rien n'est proposé.
+     */
+    fun control(key: String): AguaControl? {
+        if (key !in AguaControl.KEYS) return null
+        val r = map[key]?.takeIf { enabled(key) } ?: return null
+        val plain = r.formula.trim() == "#" && (r.inverse.isNullOrBlank() || r.inverse.trim() == "#") && !r.hex
+        if (!plain || r.type != "SET" || r.offset <= 0 || r.mask and 0xFF != 0xFF) return null
+        val min = r.min.toDoubleOrNull()?.toInt() ?: return null
+        val max = r.max.toDoubleOrNull()?.toInt() ?: return null
+        val now = value(r)?.toInt() ?: return null
+        if (min < 0 || max > 255 || min >= max || now !in min..max) return null
+        return AguaControl(r, now, min..max)
+    }
 
     /** Texte donné par le fabricant pour la valeur actuelle, dans [lang] (« FRA ») sinon en anglais. */
     fun text(key: String, lang: String): String? {
@@ -96,9 +126,9 @@ class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
 /**
  * Client du service Agua IOT (Micronova) pour les autres marques que Piazzetta.
  *
- * LECTURE SEULE, volontairement : aucune fonction ici n'envoie d'ordre au poêle. Les adresses et le
- * sens des registres changent d'une marque à l'autre ; écrire sans l'avoir vérifié sur un vrai poêle
- * serait dangereux.
+ * Presque tout est en lecture. Le seul ordre possible est [set] : température ou puissance, dans les
+ * limites du fabricant, et seulement si l'utilisateur a activé les commandes (voir [Trial.controls]).
+ * Les adresses et le sens des registres changent d'une marque à l'autre : rien d'autre n'est écrit.
  */
 class AguaClient(
     private val brand: Brand,
@@ -184,6 +214,8 @@ class AguaClient(
                     Triple(e.str("value")?.toDoubleOrNull() ?: return@mapNotNull null,
                         e.str("lang").orEmpty(), e.str("description").orEmpty())
                 },
+                inverse = o.str("formula_inverse"),
+                hex = o.str("is_hex").let { it == "true" || it == "1" },
                 enabledWhen = o.list("enable_val").mapNotNull { it.str("value")?.toDoubleOrNull() },
             )
         }.associateBy { it.key }.ifEmpty { throw AguaException(AguaException.Kind.NO_MAP) }
@@ -209,6 +241,36 @@ class AguaClient(
             }
         }
         throw AguaException(AguaException.Kind.NO_ANSWER)
+    }
+
+    /**
+     * Change un réglage, puis attend que le poêle confirme (45 s au plus). Jamais renvoyé tout seul en
+     * cas de doute : l'appelant relit le poêle pour savoir ce qu'il en est.
+     */
+    suspend fun set(dev: AguaDevice, c: AguaControl, value: Int) {
+        require(c.register.key in AguaControl.KEYS && value in c.range) { "réglage refusé" }
+        fun one(v: Int) = JsonArray(listOf(JsonPrimitive(v)))
+        val id = call("deviceRequestWriting", dev.ids {
+            put("Protocol", "RWMSmaster")
+            put("BitData", one(8))
+            put("Endianess", JsonArray(listOf(JsonPrimitive("L"))))
+            put("Items", one(c.register.offset))
+            put("Masks", one(c.register.mask))
+            put("Values", one(value))
+        }).str("idRequest") ?: throw AguaException(AguaException.Kind.NOT_CONFIRMED)
+        repeat((45_000 / pollMs.coerceAtLeast(1000L)).toInt()) {
+            delay(pollMs)
+            val r = call("deviceJobStatus/$id", null)
+            when (r.str("jobAnswerStatus")?.lowercase()) {
+                "waiting", "missing job answer" -> Unit
+                "completed" -> {
+                    if ((r["jobAnswerData"] as? JsonObject)?.containsKey("Cmd") == true) return
+                    throw AguaException(AguaException.Kind.NOT_CONFIRMED)
+                }
+                else -> throw AguaException(AguaException.Kind.NOT_CONFIRMED)
+            }
+        }
+        throw AguaException(AguaException.Kind.NOT_CONFIRMED)
     }
 
     companion object {

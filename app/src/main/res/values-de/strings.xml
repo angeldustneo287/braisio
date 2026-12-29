@@ -453,4 +453,13 @@
     <string name="ca_a06_you">Bei ausgeschaltetem, kaltem Ofen die Brennschale reinigen und entfernen, was den Mechanismus blockiert</string>
     <string name="ca_a08_what">Das Abgasgebläse arbeitet nicht normal.</string>
     <string name="ca_a09_what">Der Abgastemperaturfühler ist defekt.</string>
+    <string name="trial_title_ctl">Testversion</string>
+    <string name="trial_text_ctl">Braisio zeigt an, was dein Ofen meldet, und warnt dich bei einem Alarm. Du kannst auch versuchen, Temperatur und Leistung einzustellen: Das ist standardmäßig ausgeschaltet. Ein- und Ausschalten ist nicht möglich.</string>
+    <string name="ctl_title">Steuerung (Test)</string>
+    <string name="ctl_text">Damit kannst du Temperatur und Leistung einstellen. Ein- und Ausschalten geht weiterhin nur am Ofen oder in der offiziellen App.</string>
+    <string name="ctl_confirm_title">Steuerung einschalten?</string>
+    <string name="ctl_confirm_text">Diese Einstellungen wirken wirklich auf deinen Ofen. Sie wurden nur mit einem simulierten Ofen getestet, nie mit einem echten Ofen dieser Marke.\n\nBleib beim ersten Versuch vor dem Ofen und prüfe, ob er denselben Wert anzeigt.\n\nIst der Ofen im Standby, kann eine höhere Temperatur ihn wieder zünden.</string>
+    <string name="ctl_enable">Einschalten</string>
+    <string name="ctl_alarm">Der Ofen meldet einen Alarm: Die Einstellungen sind gesperrt, bis der Alarm gelöscht ist.</string>
+    <string name="ctl_not_confirmed">Der Ofen hat die Änderung nicht bestätigt. Prüfe den Wert, der am Ofen angezeigt wird.</string>
 </resources>

@@ -1,0 +1,1 @@
+Version de test, autres marques. Cadel : réglage de la température et de la puissance, à activer soi-même (jamais encore essayé sur un vrai Cadel : reste devant le poêle la première fois). Pas d'allumage ni d'arrêt. Autres marques : toujours en lecture seule. Corrigé : la puissance actuelle n'est plus affichée poêle éteint. Rien ne change pour Piazzetta.

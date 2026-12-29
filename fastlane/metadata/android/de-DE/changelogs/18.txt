@@ -1,0 +1,1 @@
+Testversion, andere Marken. Cadel: Temperatur und Leistung einstellbar, selbst einzuschalten (noch nie an einem echten Cadel getestet: beim ersten Mal vor dem Ofen bleiben). Kein Ein-/Ausschalten. Andere Marken: weiterhin nur Anzeige. Behoben: aktuelle Leistung wird bei ausgeschaltetem Ofen nicht mehr angezeigt. Für Piazzetta ändert sich nichts.

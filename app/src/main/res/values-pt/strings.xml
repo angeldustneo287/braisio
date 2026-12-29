@@ -453,4 +453,13 @@
     <string name="ca_a06_you">Com a salamandra desligada e fria, limpe o cadinho e retire o que bloqueia o mecanismo</string>
     <string name="ca_a08_what">O ventilador de fumos não funciona normalmente.</string>
     <string name="ca_a09_what">A sonda de temperatura dos fumos está avariada.</string>
+    <string name="trial_title_ctl">Versão de teste</string>
+    <string name="trial_text_ctl">O Braisio mostra o que a sua salamandra indica e avisa-o em caso de alarme. Também pode experimentar regular a temperatura e a potência: está desativado por predefinição. Não é possível ligar nem desligar a salamandra.</string>
+    <string name="ctl_title">Comandos (teste)</string>
+    <string name="ctl_text">Permite regular a temperatura e a potência. Ligar e desligar faz-se na salamandra ou na app oficial.</string>
+    <string name="ctl_confirm_title">Ativar os comandos?</string>
+    <string name="ctl_confirm_text">Estas regulações atuam mesmo na sua salamandra. Só foram testadas numa salamandra simulada, nunca numa salamandra real desta marca.\n\nNa primeira tentativa, fique em frente da salamandra e verifique se ela mostra o mesmo valor.\n\nSe a salamandra estiver em espera, aumentar a temperatura pode voltar a acendê-la.</string>
+    <string name="ctl_enable">Ativar</string>
+    <string name="ctl_alarm">A salamandra está em alarme: as regulações estão bloqueadas até o alarme ser anulado.</string>
+    <string name="ctl_not_confirmed">A salamandra não confirmou a alteração. Verifique o valor indicado na salamandra.</string>
 </resources>

@@ -1,0 +1,1 @@
+Versão de teste. Novidade: leitura da salamandra por Bluetooth, sem Internet nem servidor do fabricante (Android 12+, perto da salamandra). Só leitura, nenhuma ordem é enviada. Confirmado numa Piazzetta P122, nunca testado em Cadel. Cadel: ligar e desligar continua a passar pela Internet, com confirmação; fica em frente da salamandra na primeira vez.

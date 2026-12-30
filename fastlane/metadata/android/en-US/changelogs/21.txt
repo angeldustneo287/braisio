@@ -1,0 +1,1 @@
+Test version. New: read the stove over Bluetooth, without Internet or the manufacturer's server (Android 12+, near the stove). Reading only, no command is sent this way. Confirmed on a Piazzetta P122; never tried yet on Cadel. Cadel: trying to turn on and off still goes through the Internet, with a confirmation each time; stay in front of the stove the first time.

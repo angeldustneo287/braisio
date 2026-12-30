@@ -468,4 +468,16 @@
     <string name="ctl_pw_changed">L\'état du poêle a changé : rien n\'a été envoyé. Vérifie-le, puis réessaie.</string>
     <string name="ctl_pw_unconfirmed">Le poêle n\'a pas confirmé. Va le voir avant de réessayer : il a peut-être quand même reçu l\'ordre.</string>
     <string name="ctl_pw_unavailable">Allumage et arrêt impossibles pour le moment : Braisio n\'est pas sûr de l\'état du poêle. Utilise ses boutons ou l\'appli officielle.</string>
+    <string name="bt_title">Lecture en Bluetooth</string>
+    <string name="bt_read">Lire le poêle en Bluetooth</string>
+    <string name="bt_text">Près du poêle, Braisio peut lire ses valeurs en Bluetooth, sans internet ni serveur du fabricant. Lecture seule : aucun ordre n\'est envoyé. Ferme d\'abord l\'appli officielle.</string>
+    <string name="bt_untested">Pas encore essayé sur un poêle de cette marque. En cas d\'échec, le rapport ci-dessous aidera à comprendre pourquoi.</string>
+    <string name="bt_busy">Lecture en cours, environ 20 secondes. Reste près du poêle…</string>
+    <string name="bt_done">%1$d valeurs lues en Bluetooth à %2$s</string>
+    <string name="bt_off">Le Bluetooth est éteint. Allume-le, puis réessaie.</string>
+    <string name="bt_not_found">Poêle introuvable en Bluetooth. Rapproche-toi et ferme l\'appli officielle.</string>
+    <string name="bt_link">La connexion Bluetooth a échoué. Attends quelques secondes, puis réessaie.</string>
+    <string name="bt_refused">Le poêle a répondu, mais Braisio n\'a pas pu lire ses valeurs.</string>
+    <string name="bt_no_info">Ouvre d\'abord Braisio une fois avec internet : il gardera ce qu\'il faut pour trouver ton poêle.</string>
+    <string name="bt_permission">Autorise les appareils à proximité pour Braisio dans les réglages d\'Android pour utiliser le Bluetooth.</string>
 </resources>

@@ -1,0 +1,1 @@
+Versión de prueba. Novedad: lectura de la estufa por Bluetooth, sin Internet ni servidor del fabricante (Android 12+, cerca de la estufa). Solo lectura, no se envía ninguna orden. Confirmado en una Piazzetta P122, nunca probado en Cadel. Cadel: encender y apagar sigue pasando por Internet, con confirmación; quédate delante de la estufa la primera vez.

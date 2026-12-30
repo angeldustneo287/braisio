@@ -469,4 +469,16 @@
     <string name="ctl_pw_changed">The stove\'s state has changed: nothing was sent. Check it, then try again.</string>
     <string name="ctl_pw_unconfirmed">The stove did not confirm. Go and look at it before trying again: the order may still have been received.</string>
     <string name="ctl_pw_unavailable">On/off is not possible right now: Braisio is not sure of the stove\'s state. Use its buttons or the official app.</string>
+    <string name="bt_title">Bluetooth reading</string>
+    <string name="bt_read">Read the stove over Bluetooth</string>
+    <string name="bt_text">Near the stove, Braisio can read its values over Bluetooth, without Internet or the manufacturer\'s server. Reading only: no command is sent. Close the official app first.</string>
+    <string name="bt_untested">Not tried yet on a stove of this brand. If it fails, the report below will help to understand why.</string>
+    <string name="bt_busy">Reading, about 20 seconds. Stay near the stove…</string>
+    <string name="bt_done">%1$d values read over Bluetooth at %2$s</string>
+    <string name="bt_off">Bluetooth is off. Turn it on, then try again.</string>
+    <string name="bt_not_found">Stove not found over Bluetooth. Move closer and close the official app.</string>
+    <string name="bt_link">The Bluetooth connection failed. Wait a few seconds, then try again.</string>
+    <string name="bt_refused">The stove answered, but Braisio could not read its values.</string>
+    <string name="bt_no_info">Open Braisio once with Internet first: it will keep what it needs to find your stove.</string>
+    <string name="bt_permission">Allow nearby devices for Braisio in Android settings to use Bluetooth.</string>
 </resources>

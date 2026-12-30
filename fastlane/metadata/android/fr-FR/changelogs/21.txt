@@ -1,0 +1,1 @@
+Version de test. Nouveau : lecture du poêle en Bluetooth, sans internet ni serveur du fabricant (Android 12 et plus, près du poêle). Lecture seule, aucun ordre n'est envoyé ainsi. Confirmé sur un Piazzetta P122, jamais encore essayé sur Cadel. Cadel : l'essai d'allumage et d'arrêt passe toujours par internet, avec confirmation ; reste devant le poêle la première fois.

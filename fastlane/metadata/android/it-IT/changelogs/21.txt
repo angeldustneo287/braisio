@@ -1,0 +1,1 @@
+Versione di prova. Novità: lettura della stufa via Bluetooth, senza Internet né server del produttore (Android 12+, vicino alla stufa). Sola lettura, nessun comando inviato. Confermato su una Piazzetta P122, mai provato su Cadel. Cadel: la prova di accensione e spegnimento passa ancora da Internet, con conferma; resta davanti alla stufa la prima volta.

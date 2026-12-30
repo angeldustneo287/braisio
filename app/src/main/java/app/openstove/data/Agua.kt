@@ -22,9 +22,11 @@ class AguaException(val kind: Kind, val detail: String? = null) : IOException("$
     enum class Kind { AUTH, SERVER, NO_ANSWER, NO_MAP, NOT_CONFIRMED }
 }
 
-data class AguaDevice(val idDevice: String, val idProduct: String, val name: String, val product: String?)
+data class AguaDevice(val idDevice: String, val idProduct: String, val name: String, val product: String?,
+    val mac: String? = null, val code: String? = null)
 
 /** Un registre de la carte fournie par le serveur pour CE poêle. */
+@kotlinx.serialization.Serializable
 data class AguaRegister(
     val key: String,
     val offset: Int,
@@ -226,6 +228,7 @@ class AguaClient(
                 idProduct = d.str("id_product") ?: return@mapNotNull null,
                 name = d.str("name").orEmpty(),
                 product = d.str("name_product"),
+                mac = d.str("mac"), code = d.str("security_code"),
             )
         }
 

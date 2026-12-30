@@ -468,4 +468,16 @@
     <string name="ctl_pw_changed">Der Zustand des Ofens hat sich geändert: Es wurde nichts gesendet. Prüfe ihn und versuche es erneut.</string>
     <string name="ctl_pw_unconfirmed">Der Ofen hat nicht bestätigt. Sieh nach ihm, bevor du es erneut versuchst: Er hat den Befehl vielleicht trotzdem erhalten.</string>
     <string name="ctl_pw_unavailable">Ein- und Ausschalten ist gerade nicht möglich: Braisio ist sich über den Zustand des Ofens nicht sicher. Nutze die Tasten am Ofen oder die offizielle App.</string>
+    <string name="bt_title">Bluetooth-Abfrage</string>
+    <string name="bt_read">Ofen über Bluetooth auslesen</string>
+    <string name="bt_text">In der Nähe des Ofens kann Braisio seine Werte über Bluetooth lesen, ohne Internet und ohne den Server des Herstellers. Nur Lesen: Es wird kein Befehl gesendet. Schließe vorher die offizielle App.</string>
+    <string name="bt_untested">Mit einem Ofen dieser Marke noch nicht getestet. Falls es nicht klappt, hilft der Bericht unten, den Grund zu finden.</string>
+    <string name="bt_busy">Wird gelesen, etwa 20 Sekunden. Bleib in der Nähe des Ofens…</string>
+    <string name="bt_done">%1$d Werte über Bluetooth gelesen um %2$s</string>
+    <string name="bt_off">Bluetooth ist aus. Schalte es ein und versuche es erneut.</string>
+    <string name="bt_not_found">Ofen über Bluetooth nicht gefunden. Geh näher heran und schließe die offizielle App.</string>
+    <string name="bt_link">Die Bluetooth-Verbindung ist fehlgeschlagen. Warte ein paar Sekunden und versuche es erneut.</string>
+    <string name="bt_refused">Der Ofen hat geantwortet, aber Braisio konnte seine Werte nicht lesen.</string>
+    <string name="bt_no_info">Öffne Braisio zuerst einmal mit Internet: Es merkt sich, was nötig ist, um deinen Ofen zu finden.</string>
+    <string name="bt_permission">Erlaube Braisio in den Android-Einstellungen Geräte in der Nähe, um Bluetooth zu nutzen.</string>
 </resources>

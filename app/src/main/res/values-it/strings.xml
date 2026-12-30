@@ -468,4 +468,16 @@
     <string name="ctl_pw_changed">Lo stato della stufa è cambiato: non è stato inviato nulla. Controllala, poi riprova.</string>
     <string name="ctl_pw_unconfirmed">La stufa non ha confermato. Vai a vederla prima di riprovare: potrebbe aver ricevuto comunque il comando.</string>
     <string name="ctl_pw_unavailable">Accensione e spegnimento non disponibili al momento: Braisio non è sicuro dello stato della stufa. Usa i suoi pulsanti o l\'app ufficiale.</string>
+    <string name="bt_title">Lettura Bluetooth</string>
+    <string name="bt_read">Leggi la stufa via Bluetooth</string>
+    <string name="bt_text">Vicino alla stufa, Braisio può leggerne i valori via Bluetooth, senza Internet né server del produttore. Sola lettura: nessun comando viene inviato. Chiudi prima l\'app ufficiale.</string>
+    <string name="bt_untested">Non ancora provato su una stufa di questa marca. Se non riesce, il rapporto qui sotto aiuterà a capire perché.</string>
+    <string name="bt_busy">Lettura in corso, circa 20 secondi. Resta vicino alla stufa…</string>
+    <string name="bt_done">%1$d valori letti via Bluetooth alle %2$s</string>
+    <string name="bt_off">Il Bluetooth è spento. Accendilo e riprova.</string>
+    <string name="bt_not_found">Stufa non trovata via Bluetooth. Avvicinati e chiudi l\'app ufficiale.</string>
+    <string name="bt_link">La connessione Bluetooth non è riuscita. Aspetta qualche secondo e riprova.</string>
+    <string name="bt_refused">La stufa ha risposto, ma Braisio non è riuscito a leggerne i valori.</string>
+    <string name="bt_no_info">Apri prima Braisio una volta con Internet: conserverà ciò che serve per trovare la stufa.</string>
+    <string name="bt_permission">Consenti i dispositivi nelle vicinanze per Braisio nelle impostazioni di Android per usare il Bluetooth.</string>
 </resources>

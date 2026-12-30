@@ -468,4 +468,16 @@
     <string name="ctl_pw_changed">O estado da salamandra mudou: nada foi enviado. Verifique-a e tente novamente.</string>
     <string name="ctl_pw_unconfirmed">A salamandra não confirmou. Vá vê-la antes de tentar de novo: pode ter recebido a ordem na mesma.</string>
     <string name="ctl_pw_unavailable">Não é possível ligar ou desligar neste momento: o Braisio não tem a certeza do estado da salamandra. Use os botões dela ou a app oficial.</string>
+    <string name="bt_title">Leitura por Bluetooth</string>
+    <string name="bt_read">Ler a salamandra por Bluetooth</string>
+    <string name="bt_text">Perto da salamandra, o Braisio pode ler os seus valores por Bluetooth, sem Internet nem servidor do fabricante. Só leitura: nenhuma ordem é enviada. Fecha primeiro a app oficial.</string>
+    <string name="bt_untested">Ainda não foi testado numa salamandra desta marca. Se falhar, o relatório abaixo ajudará a perceber porquê.</string>
+    <string name="bt_busy">A ler, cerca de 20 segundos. Fica perto da salamandra…</string>
+    <string name="bt_done">%1$d valores lidos por Bluetooth às %2$s</string>
+    <string name="bt_off">O Bluetooth está desligado. Liga-o e tenta de novo.</string>
+    <string name="bt_not_found">Salamandra não encontrada por Bluetooth. Aproxima-te e fecha a app oficial.</string>
+    <string name="bt_link">A ligação Bluetooth falhou. Espera uns segundos e tenta de novo.</string>
+    <string name="bt_refused">A salamandra respondeu, mas o Braisio não conseguiu ler os seus valores.</string>
+    <string name="bt_no_info">Abre primeiro o Braisio uma vez com Internet: guardará o necessário para encontrar a tua salamandra.</string>
+    <string name="bt_permission">Permite dispositivos próximos para o Braisio nas definições do Android para usar o Bluetooth.</string>
 </resources>

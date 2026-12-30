@@ -35,6 +35,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,8 +60,10 @@ import app.openstove.data.AguaException
 import app.openstove.data.AguaReading
 import app.openstove.data.AguaRegister
 import app.openstove.data.AguaSwitch
+import app.openstove.data.Bluetooth
 import app.openstove.data.Brand
 import app.openstove.data.Brands
+import app.openstove.data.BtStove
 import app.openstove.data.CadelAlarms
 import app.openstove.data.Report
 import app.openstove.data.Session
@@ -234,7 +237,12 @@ class TrialVM : ViewModel() {
             if (devices.isEmpty()) devices = c.devices()
             val d = device ?: devices.firstOrNull()?.also { device = it }
             if (d == null) { error = tr(R.string.no_stove_account); return }
-            val map = maps[d.idDevice] ?: c.registers(d).also { maps[d.idDevice] = it }
+            val map = maps[d.idDevice] ?: c.registers(d).also { m ->
+                maps[d.idDevice] = m
+                if (CadelAlarms.covers(account?.brand)) runCatching {
+                    Bluetooth.save(PoeleApp.ctx, BtStove(account?.brand?.id, d.idDevice, d.idProduct, null, d.name, d.mac, d.code, m.values.toList()))
+                }
+            }
             val raw = c.read(d)
             show(d, AguaReading(map, raw))
             error = null
@@ -249,13 +257,13 @@ class TrialVM : ViewModel() {
     }
 }
 
-private fun num(v: Double) = String.format(java.util.Locale.getDefault(), if (v % 1.0 == 0.0) "%.0f" else "%.1f", v)
+internal fun num(v: Double) = String.format(java.util.Locale.getDefault(), if (v % 1.0 == 0.0) "%.0f" else "%.1f", v)
 
 /**
  * Beaucoup de cartes ne donnent les états qu'en anglais : on traduit les textes standard Micronova.
  * On se fie au texte, jamais au numéro, qui change d'une marque à l'autre. Sinon : texte d'origine.
  */
-private fun statusText(t: String): String = when (t.uppercase()) {
+internal fun statusText(t: String): String = when (t.uppercase()) {
     "OFF" -> R.string.sl_0
     "CONTROL" -> R.string.sl_1
     "START PHASE I" -> R.string.sl_2
@@ -290,6 +298,14 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
     if (codes) {
         AlarmsScreen(vm.reading?.alarm(Trial.lang)?.code, CadelAlarms.all,
             tr(R.string.ca_intro) + "\n\n" + CadelAlarms.HOW_TO_CLEAR) { codes = false }
+        return
+    }
+
+    var bt by remember { mutableStateOf(false) }
+    if (bt) {
+        // Un seul lien à la fois avec le module du poêle
+        DisposableEffect(Unit) { vm.stop(); onDispose { vm.start() } }
+        BluetoothScreen { bt = false }
         return
     }
 
@@ -358,10 +374,11 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
                 }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.share_report)) }
             }
         }
+        if (CadelAlarms.covers(brand) && Bluetooth.supported(ctx)) TextButton(onClick = { bt = true }, enabled = !vm.sending) { Text(tr(R.string.bt_title)) }
         if (CadelAlarms.covers(brand)) TextButton(onClick = { codes = true }) { Text(tr(R.string.menu_codes)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { about = true }) { Text(tr(R.string.menu_about)) }
-            TextButton(onClick = { vm.stop(); onLogout() }) { Text(tr(R.string.menu_logout)) }
+            TextButton(onClick = { vm.stop(); Bluetooth.clear(ctx); onLogout() }) { Text(tr(R.string.menu_logout)) }
         }
     }
 }
@@ -453,14 +470,14 @@ fun TrialNotice(brand: Brand?) = Column(
 }
 
 @Composable
-private fun Line(name: String, value: String, color: androidx.compose.ui.graphics.Color = FlameSky) =
+internal fun Line(name: String, value: String, color: androidx.compose.ui.graphics.Color = FlameSky) =
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Text(name, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, color = color, fontWeight = FontWeight.SemiBold)
     }
 
 @Composable
-private fun Box1(content: @Composable ColumnScope.() -> Unit) = Column(
+internal fun Box1(content: @Composable ColumnScope.() -> Unit) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
         .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp)).padding(16.dp),
     content = content,

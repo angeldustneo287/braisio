@@ -1,0 +1,1 @@
+Testversion. Neu: Ofen über Bluetooth auslesen, ohne Internet und Herstellerserver (ab Android 12, in Ofennähe). Nur Lesen, kein Befehl wird so gesendet. Bestätigt mit einem Piazzetta P122, mit Cadel noch nie getestet. Cadel: Ein- und Ausschalten läuft weiter über das Internet, mit Bestätigung; bleib beim ersten Mal vor dem Ofen.

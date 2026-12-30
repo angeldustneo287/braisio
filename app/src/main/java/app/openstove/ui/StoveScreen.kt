@@ -105,6 +105,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     var showNotifs by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var showVacation by remember { mutableStateOf(false) }
+    var showBt by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showDuct by remember { mutableStateOf(app.openstove.data.Session.showLeftDuct) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -120,6 +121,12 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
 
     if (showPlans) {
         WithBar(tab, go) { PlansScreen(vm, onBack = { showPlans = false }) }
+        return
+    }
+
+    if (showBt) {
+        androidx.compose.runtime.DisposableEffect(Unit) { vm.stopAuto(); onDispose { vm.startAuto() } }
+        BluetoothScreen { showBt = false }
         return
     }
 
@@ -173,6 +180,9 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     DropdownMenuItem(text = { Text(tr(R.string.menu_codes)) }, onClick = {
                         menu = false; showCodes = true
                     })
+                    if (app.openstove.data.Bluetooth.supported(ctx)) DropdownMenuItem(text = { Text(tr(R.string.bt_title)) }, onClick = {
+                        menu = false; showBt = true
+                    })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_report)) }, onClick = {
                         menu = false; vm.report { app.openstove.data.Report.share(ctx, it) }
                     })
@@ -180,11 +190,14 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                         menu = false; showAbout = true
                     })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_logout)) }, onClick = {
-                        menu = false; onLogout()
+                        menu = false; app.openstove.data.Bluetooth.clear(ctx); onLogout()
                     })
                 }
             }
         }
+        // Le serveur ne répond plus : le poêle reste lisible de près
+        if (vm.offline && app.openstove.data.Bluetooth.supported(ctx))
+            TextButton(onClick = { showBt = true }, modifier = Modifier.padding(horizontal = 12.dp)) { Text(tr(R.string.bt_read), color = FlameSky) }
         vm.vacation?.let { VacationBanner(it, vm.sending != null) { vm.endVacation() } }
         // Commande en cours
         Box(Modifier.fillMaxWidth().height(22.dp).padding(horizontal = 20.dp)) {

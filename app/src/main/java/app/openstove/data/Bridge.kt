@@ -143,7 +143,13 @@ object Bridge {
 
     suspend fun devices(): List<DeviceIdent> = authed {
         val r = call("deviceList")
-        (r["device"] as? JsonArray).orEmpty().map { it.jsonObject }.map { d ->
+        val all = (r["device"] as? JsonArray).orEmpty().map { it.jsonObject }
+        // Pour pouvoir lire le poêle en Bluetooth plus tard, sans le serveur
+        all.firstOrNull()?.let { d -> runCatching {
+            Bluetooth.save(app.openstove.PoeleApp.ctx, BtStove(null, d.str("id_device")!!, d.str("id_product")!!,
+                d.str("product_serial"), d.str("name") ?: d.str("name_product").orEmpty(), d.str("mac"), d.str("security_code")))
+        } }
+        all.map { d ->
             DeviceIdent(
                 idProduct = d.str("id_product").orEmpty(),
                 idDevice = d.str("id_device"),

@@ -55,6 +55,14 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         SetupGuide(onBack = { guide = false })
         return
     }
+    // Serveur en panne au point de refuser la connexion : le poêle déjà connu reste lisible en Bluetooth
+    val appCtx = app.openstove.PoeleApp.ctx
+    val btKnown = remember { app.openstove.data.Bluetooth.supported(appCtx) && app.openstove.data.Bluetooth.stoves(appCtx).any { it.ready } }
+    var bt by remember { mutableStateOf(false) }
+    if (bt) {
+        BluetoothScreen { bt = false }
+        return
+    }
     var accepted by remember { mutableStateOf(Session.disclaimerAccepted) }
     val activity = androidx.activity.compose.LocalActivity.current
     if (!accepted) DisclaimerDialog(
@@ -122,6 +130,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
             else Text(tr(R.string.login), fontSize = 16.sp)
         }
         Spacer(Modifier.height(8.dp))
+        if (btKnown) androidx.compose.material3.TextButton(onClick = { bt = true }) { Text(tr(R.string.bt_read), color = FlameSky) }
         // Le guide d'installation ne concerne que MyPiazzetta
         if (brand == null) androidx.compose.material3.TextButton(onClick = { guide = true }) {
             Text(tr(R.string.login_no_account), color = FlameSky, textAlign = androidx.compose.ui.text.style.TextAlign.Center)

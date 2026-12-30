@@ -468,4 +468,16 @@
     <string name="ctl_pw_changed">El estado de la estufa ha cambiado: no se ha enviado nada. Compruébala y vuelve a intentarlo.</string>
     <string name="ctl_pw_unconfirmed">La estufa no ha confirmado. Ve a verla antes de reintentarlo: puede que haya recibido la orden.</string>
     <string name="ctl_pw_unavailable">Encendido y apagado no disponibles ahora: Braisio no está seguro del estado de la estufa. Usa sus botones o la app oficial.</string>
+    <string name="bt_title">Lectura por Bluetooth</string>
+    <string name="bt_read">Leer la estufa por Bluetooth</string>
+    <string name="bt_text">Cerca de la estufa, Braisio puede leer sus valores por Bluetooth, sin Internet ni servidor del fabricante. Solo lectura: no se envía ninguna orden. Cierra antes la app oficial.</string>
+    <string name="bt_untested">Aún no se ha probado en una estufa de esta marca. Si falla, el informe de abajo ayudará a entender por qué.</string>
+    <string name="bt_busy">Leyendo, unos 20 segundos. Quédate cerca de la estufa…</string>
+    <string name="bt_done">%1$d valores leídos por Bluetooth a las %2$s</string>
+    <string name="bt_off">El Bluetooth está apagado. Enciéndelo y vuelve a intentarlo.</string>
+    <string name="bt_not_found">No se encuentra la estufa por Bluetooth. Acércate y cierra la app oficial.</string>
+    <string name="bt_link">La conexión Bluetooth ha fallado. Espera unos segundos y vuelve a intentarlo.</string>
+    <string name="bt_refused">La estufa ha respondido, pero Braisio no ha podido leer sus valores.</string>
+    <string name="bt_no_info">Abre antes Braisio una vez con Internet: guardará lo necesario para encontrar tu estufa.</string>
+    <string name="bt_permission">Permite los dispositivos cercanos para Braisio en los ajustes de Android para usar el Bluetooth.</string>
 </resources>

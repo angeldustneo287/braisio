@@ -1,0 +1,1 @@
+Versão de teste, outras marcas. Cadel: corrigido o botão de ligar e desligar, que nunca aparecia numa salamandra real (ainda não testado: fique em frente da salamandra na primeira vez). Confirmação de cada vez, comandos desativados por predefinição. Outras marcas: só leitura. Nada muda para a Piazzetta.

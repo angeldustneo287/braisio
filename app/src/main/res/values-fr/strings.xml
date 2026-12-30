@@ -467,4 +467,5 @@
     <string name="ctl_off_text">Le poêle va lancer son cycle d\'extinction, qui dure quelques minutes. Ne le débranche pas.</string>
     <string name="ctl_pw_changed">L\'état du poêle a changé : rien n\'a été envoyé. Vérifie-le, puis réessaie.</string>
     <string name="ctl_pw_unconfirmed">Le poêle n\'a pas confirmé. Va le voir avant de réessayer : il a peut-être quand même reçu l\'ordre.</string>
+    <string name="ctl_pw_unavailable">Allumage et arrêt impossibles pour le moment : Braisio n\'est pas sûr de l\'état du poêle. Utilise ses boutons ou l\'appli officielle.</string>
 </resources>

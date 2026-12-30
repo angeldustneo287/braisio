@@ -467,4 +467,5 @@
     <string name="ctl_off_text">La estufa iniciará su ciclo de apagado, que dura unos minutos. No la desenchufes.</string>
     <string name="ctl_pw_changed">El estado de la estufa ha cambiado: no se ha enviado nada. Compruébala y vuelve a intentarlo.</string>
     <string name="ctl_pw_unconfirmed">La estufa no ha confirmado. Ve a verla antes de reintentarlo: puede que haya recibido la orden.</string>
+    <string name="ctl_pw_unavailable">Encendido y apagado no disponibles ahora: Braisio no está seguro del estado de la estufa. Usa sus botones o la app oficial.</string>
 </resources>

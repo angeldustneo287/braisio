@@ -1,0 +1,1 @@
+Version de test, autres marques. Cadel : corrige le bouton d'allumage et d'arrêt, qui n'apparaissait jamais sur un vrai poêle (jamais encore essayé : reste devant le poêle la première fois). Confirmation à chaque fois, commandes désactivées par défaut. Autres marques : lecture seule. Rien ne change pour Piazzetta.

@@ -1,0 +1,1 @@
+Versione di prova, altre marche. Cadel: corretto il pulsante di accensione e spegnimento, che non appariva mai su una vera stufa (mai ancora provato: resta davanti alla stufa la prima volta). Conferma ogni volta, comandi disattivati di base. Altre marche: sola lettura. Nulla cambia per Piazzetta.

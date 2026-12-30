@@ -205,11 +205,14 @@ class AguaTest {
     private fun power(status: Int, alarm: Int = 0, change: (AguaRegister) -> AguaRegister = { it }): app.openstove.data.AguaSwitch? {
         val map = listOf(
             AguaRegister("alarms_get", 51, 65535, "#", "GET", "0", "255"),
+            // Vrai Cadel : le code d'alarme n'est déclaré valable que pendant une alarme (états 8 et 9)
+            AguaRegister("alarms_enable", 33, 65535, "#", "ENABLE", "0", "255", enabledWhen = listOf(8.0, 9.0)),
             AguaRegister("status_get", 33, 65535, "#", "GET", "0", "255", eng(0 to "Off", 1 to "Ignition", 2 to "Awaiting flame",
                 3 to "Starting", 4 to "On", 5 to "Cleaning", 6 to "Shut Off", 7 to "Stand-by", 8 to "Alarm", 9 to "Mem. Alarm")),
             AguaRegister("status_managed_get", 232, 65535, "#", "GET", "0", "255", eng(85 to "ON", 170 to "OFF"), inverse = "#"),
             AguaRegister("status_managed_on_enable", 33, 65535, "#", "ENABLE", "0", "65535", enabledWhen = listOf(0.0)),
-            AguaRegister("status_managed_off_enable", 33, 65535, "#", "ENABLE", "0", "65535"),
+            AguaRegister("status_managed_off_enable", 33, 65535, "#", "ENABLE", "0", "65535",
+                enabledWhen = listOf(1.0, 2.0, 3.0, 4.0, 5.0, 7.0)),
         ).map(change).associateBy { it.key }
         return AguaReading(map, mapOf(33 to status, 51 to alarm, 232 to 32)).switch()
     }

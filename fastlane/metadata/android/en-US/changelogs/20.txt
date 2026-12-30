@@ -1,0 +1,1 @@
+Test version, other brands. Cadel: fixes the on/off button, which never appeared on a real stove (still untried: stay in front of the stove the first time). Confirmation every time, controls off by default. Other brands: read-only. Nothing changes for Piazzetta.

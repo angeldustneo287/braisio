@@ -386,7 +386,7 @@ private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
             power?.let { Stepper(tr(R.string.trial_power_set), vm, AguaControl.POWER, it, "", !alarm) }
             if (!alarm) {
                 val s = r.switch()
-                if (s == null) Text(tr(R.string.busy_wait), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (s == null) Text(tr(if (r.status in AguaSwitch.BUSY) R.string.busy_wait else R.string.ctl_pw_unavailable), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else Button(onClick = { powerTo = s.on }, enabled = !vm.sending && vm.pending.isEmpty(),
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                     Text(tr(if (s.on) R.string.turn_on else R.string.turn_off))

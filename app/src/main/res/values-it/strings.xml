@@ -467,4 +467,5 @@
     <string name="ctl_off_text">La stufa avvierà il ciclo di spegnimento, che dura alcuni minuti. Non scollegarla.</string>
     <string name="ctl_pw_changed">Lo stato della stufa è cambiato: non è stato inviato nulla. Controllala, poi riprova.</string>
     <string name="ctl_pw_unconfirmed">La stufa non ha confermato. Vai a vederla prima di riprovare: potrebbe aver ricevuto comunque il comando.</string>
+    <string name="ctl_pw_unavailable">Accensione e spegnimento non disponibili al momento: Braisio non è sicuro dello stato della stufa. Usa i suoi pulsanti o l\'app ufficiale.</string>
 </resources>

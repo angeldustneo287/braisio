@@ -468,4 +468,5 @@
     <string name="ctl_off_text">The stove will start its shutdown cycle, which takes a few minutes. Do not unplug it.</string>
     <string name="ctl_pw_changed">The stove\'s state has changed: nothing was sent. Check it, then try again.</string>
     <string name="ctl_pw_unconfirmed">The stove did not confirm. Go and look at it before trying again: the order may still have been received.</string>
+    <string name="ctl_pw_unavailable">On/off is not possible right now: Braisio is not sure of the stove\'s state. Use its buttons or the official app.</string>
 </resources>

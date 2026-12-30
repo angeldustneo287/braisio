@@ -467,4 +467,5 @@
     <string name="ctl_off_text">Der Ofen startet seinen Abschaltzyklus, der einige Minuten dauert. Zieh nicht den Stecker.</string>
     <string name="ctl_pw_changed">Der Zustand des Ofens hat sich geändert: Es wurde nichts gesendet. Prüfe ihn und versuche es erneut.</string>
     <string name="ctl_pw_unconfirmed">Der Ofen hat nicht bestätigt. Sieh nach ihm, bevor du es erneut versuchst: Er hat den Befehl vielleicht trotzdem erhalten.</string>
+    <string name="ctl_pw_unavailable">Ein- und Ausschalten ist gerade nicht möglich: Braisio ist sich über den Zustand des Ofens nicht sicher. Nutze die Tasten am Ofen oder die offizielle App.</string>
 </resources>

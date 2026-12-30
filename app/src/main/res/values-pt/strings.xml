@@ -467,4 +467,5 @@
     <string name="ctl_off_text">A salamandra vai iniciar o ciclo de extinção, que dura alguns minutos. Não a desligue da tomada.</string>
     <string name="ctl_pw_changed">O estado da salamandra mudou: nada foi enviado. Verifique-a e tente novamente.</string>
     <string name="ctl_pw_unconfirmed">A salamandra não confirmou. Vá vê-la antes de tentar de novo: pode ter recebido a ordem na mesma.</string>
+    <string name="ctl_pw_unavailable">Não é possível ligar ou desligar neste momento: o Braisio não tem a certeza do estado da salamandra. Use os botões dela ou a app oficial.</string>
 </resources>

@@ -53,6 +53,8 @@ class AguaSwitch internal constructor(val register: AguaRegister, val on: Boolea
         const val OFF = 170
         /** États, en toutes lettres, où l'arrêt a un sens. Nettoyage, extinction, alarme, inconnu : aucun ordre. */
         val RUNNING = setOf("IGNITION", "AWAITING FLAME", "STARTING", "ON", "STAND-BY")
+        /** Cycles qui se terminent tout seuls : il suffit d'attendre. */
+        val BUSY = setOf("CLEANING", "SHUT OFF")
     }
 }
 
@@ -121,7 +123,8 @@ class AguaReading(val map: Map<String, AguaRegister>, val raw: Map<Int, Int>) {
         if (!plain || r.offset <= 0 || r.mask and 0xFF != 0xFF) return null
         fun code(t: String) = r.texts.filter { it.second == "ENG" && it.third.trim().uppercase() == t }.map { it.first }
         if (code("ON") != listOf(AguaSwitch.ON.toDouble()) || code("OFF") != listOf(AguaSwitch.OFF.toDouble())) return null
-        if (value("alarms_get") != 0.0) return null
+        // Valeur brute exprès : Cadel ne déclare ce registre « activé » que pendant une alarme. Non lu = refus.
+        if (map["alarms_get"]?.let(::rawOf) != 0) return null
         val on = when (status) { "OFF" -> true; in AguaSwitch.RUNNING -> false; else -> return null }
         map[if (on) "status_managed_on_enable" else "status_managed_off_enable"]?.let { e ->
             val v = value(e) ?: return null

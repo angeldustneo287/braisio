@@ -1,0 +1,1 @@
+Versión de prueba, otras marcas. Cadel: corregido el botón de encendido y apagado, que nunca aparecía en una estufa real (aún sin probar: quédate delante de la estufa la primera vez). Confirmación cada vez, controles desactivados por defecto. Otras marcas: solo lectura. Nada cambia para Piazzetta.

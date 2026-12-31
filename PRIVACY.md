@@ -22,7 +22,7 @@ L'appli communique **uniquement** avec le serveur du fabricant du poêle (pour P
 `piazzetta-iot.app2cloud.it`), exactement comme l'application officielle : identifiants pour se connecter,
 lectures et commandes du poêle. Ce traitement relève de la politique de confidentialité du fabricant.
 
-En Bluetooth (Android 12 et plus), l'appli parle directement au poêle, à ta demande : elle lit ses valeurs et, sur Piazzetta, envoie tes réglages, sans passer par internet.
+En Bluetooth (Android 12 et plus), l'appli parle directement au poêle, à ta demande : elle lit ses valeurs et, sur Piazzetta et Cadel, envoie tes réglages, sans passer par internet.
 Elle ne se connecte qu'à ton poêle.
 
 ## Rapport technique

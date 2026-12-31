@@ -41,7 +41,7 @@ class TestsVM : ViewModel() {
     fun open(idDevice: String?) { if (!busy) { wanted = idDevice; results = Tests.results(ctx); undo = Tests.undo(ctx); allowed = Tests.allowed(ctx) } }
 
     fun visible(id: TestId): Boolean = (!id.bt || Bluetooth.supported(ctx)) &&
-        (!id.acts || brand == null || Trial.canControl(brand) && (!id.bt || BT_ORDERS_OTHER_BRANDS))
+        (!id.acts || brand == null || Trial.canControl(brand))
 
     fun allow(on: Boolean) { Tests.allow(ctx, on); allowed = on }
 
@@ -54,14 +54,14 @@ class TestsVM : ViewModel() {
                 ?: throw BtException(BtException.Kind.NO_INFO, "no stove known")
             if (a == null) return Bluetooth.link(ctx, s, step) {}.let { PiazzettaTester(it, it.device) }
             map = s.map
-            return AguaBtTester(s, AguaBtTester.Conn(s, Session.appId) { Bluetooth.open(ctx, s, step) })
+            return Bluetooth.agua(ctx, s, step) {}.let { AguaTester(it.map, it) }
         }
         if (a == null) {
             val all = Bridge.devices()
             return PiazzettaTester(Bridge, all.firstOrNull { it.idDevice == wanted } ?: all.firstOrNull() ?: throw BridgeException(tr(R.string.no_stove_account)))
         }
         val (d, m) = registers(client!!)
-        return AguaNetTester(client, d, m)
+        return AguaTester(m, AguaNetLink(client, d))
     }
 
     private suspend fun registers(c: AguaClient): Pair<AguaDevice, Map<String, AguaRegister>> {
@@ -197,10 +197,5 @@ class TestsVM : ViewModel() {
                 Report.share(ctx, Tests.report(version(), brand?.let { "${it.label} (${it.id})" } ?: "MyPiazzetta", product, results, m))
             } finally { busy = false }
         }
-    }
-
-    companion object {
-        /** Ordres en Bluetooth sur les autres marques : prêts et testés sur un poêle simulé, cachés tant qu'un propriétaire n'a pas accepté d'essayer. */
-        const val BT_ORDERS_OTHER_BRANDS = false
     }
 }

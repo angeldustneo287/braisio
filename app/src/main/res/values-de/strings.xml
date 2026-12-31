@@ -509,4 +509,5 @@
     <string name="tests_not_restored">Deine Einstellung wurde vielleicht nicht zurückgestellt. Prüfe sie am Ofen.</string>
     <string name="tests_undo">Ein Test hat eine Einstellung geändert gelassen. %1$s: Der richtige Wert ist %2$d.</string>
     <string name="tests_undo_do">Zurückstellen</string>
+    <string name="bt_orders_new">Befehle über Bluetooth wurden bei dieser Marke noch nie ausprobiert: Bleib vor dem Ofen.</string>
 </resources>

@@ -1,0 +1,1 @@
+Versión de prueba. Cadel (Easy Connect Plus): control por Bluetooth, sin internet (Android 12 o superior, cerca de la estufa): temperatura, potencia, encendido y apagado, desde la pantalla principal o «Pruebas e informe». Nunca probado en una Cadel real: quédate delante de la estufa. Piazzetta: conexión Bluetooth más segura al salir de la pantalla durante una lectura.

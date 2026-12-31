@@ -34,9 +34,19 @@ class TestsTest {
         AguaRegister("chrono_p2_start_set", 32836, 255, "#", "SET", "0", "144"),
     ) + listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday").mapIndexed { i, d ->
         AguaRegister("chrono_p1_day_${d}_set", 32828 + i, 1, "#", "SET", "0", "1") }
-    private fun cadel(m: FakeModule): AguaBtTester {
-        val s = ids.copy(brand = "cadel", map = cadelMap)
-        return AguaBtTester(s, AguaBtTester.Conn(s, "app", 1) { m.connected = true; m })
+    private fun cadelLink(m: FakeModule) = AguaBtLink(ids.copy(brand = "cadel", map = cadelMap), "app", 1) { m.connected = true; m }
+    private fun cadel(m: FakeModule) = cadelLink(m).let { AguaTester(it.map, it) }
+
+    @Test fun cadelCoupureJamaisDeDeuxiemeEnvoi() = runBlocking {
+        val m = FakeModule(state = 4); val l = cadelLink(m)
+        val r = AguaReading(l.map, l.read())
+        m.cut = "RequestWriting"
+        try { l.switch(r.switch()!!); fail() } catch (e: BtException) { assertEquals(BtException.Kind.LINK, e.kind) }
+        assertEquals(1, m.writes.size)
+        assertEquals(4, AguaReading(l.map, l.read()).raw[33]) // reconnecté pour lire, rien renvoyé
+        assertEquals(1, m.writes.size)
+        try { l.set(r.control(AguaControl.TEMP)!!, 36); fail() } catch (_: IllegalArgumentException) { }
+        assertEquals(1, m.writes.size)
     }
 
     /** Poêle qui obéit, sauf ce que le test casse. */
@@ -137,5 +147,16 @@ class TestsTest {
         assertTrue("## BT_READ: OK (Braisio 9.9)" in text); assertTrue("## NET_TEMP: FAILED" in text); assertTrue("## NET_READ: not done" in text)
         assertTrue(text, "temp_air_set;32893;255;#;5..35;20;;20;SET" in text)
         assertEquals("OFF address", Tests.short(BtException(BtException.Kind.OFF, "address")))
+    }
+
+    @Test fun lectureAbandonneeFermeLaConnexion() = runBlocking {
+        val m = FakeModule(state = 4); var opened = 0
+        val slow = object : BtSession by m {
+            override suspend fun read(): ByteArray { if (opened == 1) kotlinx.coroutines.awaitCancellation(); return m.read() }
+        }
+        val l = AguaBtLink(ids.copy(brand = "cadel", map = cadelMap), "app", 1) { opened++; m.connected = true; slow }
+        assertNull(kotlinx.coroutines.withTimeoutOrNull(100) { l.read() })
+        assertFalse(m.connected)
+        assertEquals(4, l.read()[33]); assertEquals(2, opened)
     }
 }

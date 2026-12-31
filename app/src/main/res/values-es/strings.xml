@@ -509,4 +509,5 @@
     <string name="tests_not_restored">Puede que tu ajuste no se haya restablecido. Compruébalo en la estufa.</string>
     <string name="tests_undo">Una prueba dejó un ajuste cambiado. %1$s: el valor correcto es %2$d.</string>
     <string name="tests_undo_do">Restablecer</string>
+    <string name="bt_orders_new">Las órdenes por Bluetooth nunca se han probado en esta marca: quédate delante de la estufa.</string>
 </resources>

@@ -1,0 +1,1 @@
+Versione di prova. Cadel (Easy Connect Plus): comandi via Bluetooth, senza internet (Android 12 e successivi, vicino alla stufa): temperatura, potenza, accensione e spegnimento, dalla schermata principale o da «Prove e rapporto». Mai provato su una vera Cadel: resta davanti alla stufa. Piazzetta: connessione Bluetooth più sicura se esci dalla schermata durante una lettura.

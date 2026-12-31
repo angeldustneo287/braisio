@@ -509,4 +509,5 @@
     <string name="tests_not_restored">A sua definição pode não ter sido reposta. Verifique-a na salamandra.</string>
     <string name="tests_undo">Um teste deixou uma definição alterada. %1$s: o valor certo é %2$d.</string>
     <string name="tests_undo_do">Repor</string>
+    <string name="bt_orders_new">Os comandos por Bluetooth nunca foram experimentados nesta marca: fique em frente da salamandra.</string>
 </resources>

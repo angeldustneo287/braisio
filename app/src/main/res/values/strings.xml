@@ -510,4 +510,5 @@
     <string name="tests_not_restored">Your setting may not have been put back. Check it on the stove.</string>
     <string name="tests_undo">A test left a setting changed. %1$s should be %2$d.</string>
     <string name="tests_undo_do">Put it back</string>
+    <string name="bt_orders_new">Commands over Bluetooth have never been tried on this brand: stay in front of the stove.</string>
 </resources>

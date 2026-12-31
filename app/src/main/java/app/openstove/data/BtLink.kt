@@ -119,6 +119,10 @@ open class BtConn(
 
     open suspend fun values(): Map<Int, Int> = try {
         talk().values()
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        // Lecture abandonnée au milieu d'une réponse : cette connexion ne doit plus servir
+        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { close() }
+        throw e
     } catch (e: BtException) {
         // Une lecture ne change rien : on peut la refaire une fois avec une connexion neuve
         close()

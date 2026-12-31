@@ -1,0 +1,1 @@
+Testversion. Cadel (Easy Connect Plus): Steuerung über Bluetooth, ohne Internet (ab Android 12, nahe am Ofen): Temperatur, Leistung, Ein- und Ausschalten, im Hauptbildschirm oder unter „Tests und Bericht“. Noch nie an einem echten Cadel getestet: Bleib vor dem Ofen. Piazzetta: sicherere Bluetooth-Verbindung, wenn du den Bildschirm beim Auslesen verlässt.

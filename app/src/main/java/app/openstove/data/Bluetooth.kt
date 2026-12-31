@@ -58,6 +58,12 @@ object Bluetooth {
         return BtLink(s, Session.appId, { RegisterMap.device(app) }, onSwitchOff = { runCatching { Incidents.commandedOff(app) } }, connecting = connecting) { open(app, s, step) }
     }
 
+    /** Poêle d'une autre marque en Bluetooth : mêmes ordres que par internet. */
+    fun agua(ctx: Context, s: BtStove, step: (String) -> Unit = {}, connecting: (Boolean) -> Unit): AguaBtLink {
+        val app = ctx.applicationContext
+        return AguaBtLink(s, Session.appId, connecting = connecting) { open(app, s, step) }
+    }
+
     /** Cherche le poêle de l'utilisateur et s'y connecte. */
     suspend fun open(ctx: Context, s: BtStove, step: (String) -> Unit = {}): BtSession {
         val mac = s.mac ?: throw BtException(BtException.Kind.NO_INFO, "no address")

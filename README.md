@@ -34,7 +34,7 @@ Pour mettre à jour, télécharge et installe le nouvel APK de la même façon :
 |---|---|---|---|
 | Piazzetta | MyPiazzetta (Agua IOT / Micronova) | P122 T TOP | ✅ testé au quotidien |
 | Piazzetta | MyPiazzetta | autres modèles | 🟡 devrait fonctionner : l'appli lit la carte des registres de chaque poêle |
-| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta7 : lecture (internet et Bluetooth), température, puissance et allumage confirmés par un propriétaire ; arrêt et notifications d'alarme pas encore essayés sur un vrai poêle ; en Bluetooth, lecture seule |
+| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta8 : lecture (internet et Bluetooth), température, puissance et allumage confirmés par un propriétaire ; arrêt et notifications d'alarme pas encore essayés sur un vrai poêle ; commandes en Bluetooth pas encore essayées sur un vrai Cadel |
 | 34 autres applis (Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta4, **lecture seule** : jamais testée avec un vrai compte |
 
 Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un modèle](CONTRIBUTING.md).
@@ -49,7 +49,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Notifications : alarme, réserve de granulés, entretien, sonde de température perdue.
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable.
-- Version d'essai 0.4.0 : pilotage d'un Piazzetta en Bluetooth, sans internet (Android 12 et plus, près du poêle), et écran « Essais et rapport ».
+- Version d'essai 0.4.0 : pilotage d'un Piazzetta ou d'un Cadel en Bluetooth, sans internet (Android 12 et plus, près du poêle), et écran « Essais et rapport ».
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.
 
 ## Premier démarrage : compte et poêle

@@ -165,19 +165,17 @@ class PiazzettaTester(private val link: StoveLink, private val dev: DeviceIdent)
 }
 
 /** Autres marques : tout vient de la carte des registres de ce poêle. */
-abstract class AguaTester(private val map: Map<String, AguaRegister>) : Tester {
-    protected abstract suspend fun raw(): Map<Int, Int>
-    protected abstract suspend fun send(c: AguaControl, value: Int)
-    protected abstract suspend fun send(s: AguaSwitch)
+class AguaTester(private val map: Map<String, AguaRegister>, private val link: AguaLink) : Tester {
     private var last: AguaReading? = null
 
-    override suspend fun read(): Snap = AguaReading(map, raw()).also { last = it }.let(::snap)
+    override suspend fun read(): Snap = AguaReading(map, link.read()).also { last = it }.let(::snap)
     override suspend fun set(s: Setting, value: Int) {
         val c = last?.control(key(s))?.takeIf { value in it.range } ?: throw TestException(TestException.Kind.BLOCKED, "$s refused")
-        send(c, value)
+        link.set(c, value)
     }
     override suspend fun switch(on: Boolean) =
-        send(last?.switch()?.takeIf { it.on == on } ?: throw TestException(TestException.Kind.BLOCKED, "switch refused"))
+        link.switch(last?.switch()?.takeIf { it.on == on } ?: throw TestException(TestException.Kind.BLOCKED, "switch refused"))
+    override suspend fun close() = link.close()
 
     companion object {
         fun key(s: Setting) = if (s == Setting.TEMP) AguaControl.TEMP else AguaControl.POWER
@@ -205,26 +203,6 @@ abstract class AguaTester(private val map: Map<String, AguaRegister>) : Tester {
             else Program(n - 1, on == 1, start, stop, temp = 0, power = 0, days = days)
         }
     }
-}
-
-class AguaNetTester(private val client: AguaClient, private val dev: AguaDevice, map: Map<String, AguaRegister>) : AguaTester(map) {
-    override suspend fun raw() = client.read(dev)
-    override suspend fun send(c: AguaControl, value: Int) = client.set(dev, c, value)
-    override suspend fun send(s: AguaSwitch) = client.switch(dev, s)
-}
-
-class AguaBtTester(s: BtStove, private val conn: Conn) : AguaTester(s.map.associateBy { it.key }) {
-    /** Un ordre part en entier, une seule fois. */
-    class Conn(s: BtStove, appId: String, pauseMs: Long = 1_500, open: suspend () -> BtSession) : BtConn(s, appId, pauseMs, {}, open) {
-        suspend fun order(o: Order) {
-            val n = talk()
-            try { kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { n.write(listOf(o)) } } catch (e: BtException) { close(); throw e }
-        }
-    }
-    override suspend fun raw() = conn.values()
-    override suspend fun send(c: AguaControl, value: Int) = conn.order(Triple(c.register.offset, 255, value))
-    override suspend fun send(s: AguaSwitch) = conn.order(Triple(s.register.offset, 255, s.value))
-    override suspend fun close() = conn.close()
 }
 
 @Serializable

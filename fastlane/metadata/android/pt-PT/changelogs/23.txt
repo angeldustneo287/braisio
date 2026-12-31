@@ -1,0 +1,1 @@
+Versão de teste. Cadel (Easy Connect Plus): comandos por Bluetooth, sem internet (Android 12 ou superior, perto da salamandra): temperatura, potência, ligar e desligar, no ecrã principal ou em «Testes e relatório». Nunca testado numa Cadel real: fique em frente da salamandra. Piazzetta: ligação Bluetooth mais segura ao sair do ecrã durante uma leitura.

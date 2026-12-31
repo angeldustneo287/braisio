@@ -56,6 +56,9 @@ import app.openstove.data.AguaClient
 import app.openstove.data.AguaControl
 import app.openstove.data.AguaDevice
 import app.openstove.data.AguaException
+import app.openstove.data.AguaBtLink
+import app.openstove.data.AguaLink
+import app.openstove.data.AguaNetLink
 import app.openstove.data.AguaReading
 import app.openstove.data.AguaRegister
 import app.openstove.data.AguaSwitch
@@ -79,7 +82,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** Message clair pour une erreur du service Agua IOT. */
-fun aguaError(e: Throwable): String = when ((e as? AguaException)?.kind) {
+fun aguaError(e: Throwable): String = if (e is app.openstove.data.BtException) btError(e) else when ((e as? AguaException)?.kind) {
     AguaException.Kind.AUTH -> e.detail.orEmpty().let { d ->
         if (listOf("USER", "PASSWORD", "CREDENTIAL", "401", "404").any { it in d }) tr(R.string.trial_bad_login)
         else tr(R.string.login_refused_code, d)
@@ -114,6 +117,42 @@ class TrialVM : ViewModel() {
     private var setJob: Job? = null
     private val io = Mutex()
 
+    /** Mode Bluetooth : même écran et mêmes ordres, sans internet. null = par internet. */
+    private var bt by mutableStateOf<AguaBtLink?>(null)
+    val btMode get() = bt != null
+    var btConnecting by mutableStateOf(false); private set
+    private var visible = false
+    private fun link(cl: AguaClient, d: AguaDevice): AguaLink = bt ?: AguaNetLink(cl, d)
+
+    /** Passe en Bluetooth ([on]) ou revient à internet. L'écran repart d'une lecture neuve. */
+    fun useBluetooth(on: Boolean) {
+        if (on == btMode || sending || pending.isNotEmpty()) return
+        val ctx = PoeleApp.ctx
+        val known = Bluetooth.stoves(ctx).filter { it.brand == account?.brand?.id && it.ready && it.map.isNotEmpty() }
+        val s = if (on) device?.let { d -> known.firstOrNull { it.idDevice == d.idDevice } } ?: known.firstOrNull().takeIf { device == null } else null
+        if (on && s == null) { error = tr(R.string.bt_no_info); return }
+        auto?.cancel(); auto = null; once?.cancel()
+        reading = null; error = null; setError = null
+        viewModelScope.launch {
+            io.withLock {
+                bt?.close()
+                bt = s?.let { Bluetooth.agua(ctx, it) { c -> btConnecting = c } }
+                val b = bt
+                if (b != null) { maps[b.device.idDevice] = b.map; if (device == null) device = b.device }
+                else if (devices.isEmpty()) device = null
+                reading = null; at = 0L; loading = false
+            }
+            if (visible) start()
+        }
+    }
+
+    fun bluetoothDenied() { error = tr(R.string.bt_permission) }
+
+    override fun onCleared() {
+        val b = bt ?: return
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch { b.close() }
+    }
+
     fun enableControls(on: Boolean) {
         if (!on && !sending) { setJob?.cancel(); pending = emptyMap() }
         setError = null
@@ -140,17 +179,18 @@ class TrialVM : ViewModel() {
         try {
             io.withLock {
                 val map = maps[d.idDevice] ?: return
+                val l = link(cl, d)
                 for ((key, v) in pending) {
                     // Relu juste avant : alarme survenue ou réglage déjà changé ailleurs
-                    val r = AguaReading(map, cl.read(d))
+                    val r = AguaReading(map, l.read())
                     show(d, r)
                     if (!controls || r.alarm("ENG") != null) return
                     val c = r.control(key) ?: throw AguaException(AguaException.Kind.NOT_CONFIRMED)
                     if (c.now == v) continue
-                    cl.set(d, c, v)
+                    l.set(c, v)
                     // C'est la valeur relue sur le poêle qui fait foi, pas l'accusé de réception
-                    var after = AguaReading(map, cl.read(d))
-                    if (after.control(key)?.now != v) { delay(3_000); after = AguaReading(map, cl.read(d)) }
+                    var after = AguaReading(map, l.read())
+                    if (after.control(key)?.now != v) { delay(3_000); after = AguaReading(map, l.read()) }
                     show(d, after)
                     if (after.control(key)?.now != v) throw AguaException(AguaException.Kind.NOT_CONFIRMED)
                 }
@@ -175,16 +215,17 @@ class TrialVM : ViewModel() {
             try {
                 io.withLock {
                     val map = maps[d.idDevice] ?: return@withLock
+                    val l = link(cl, d)
                     // Relu juste avant : si l'état a changé depuis la confirmation, on n'envoie rien
-                    val before = AguaReading(map, cl.read(d))
+                    val before = AguaReading(map, l.read())
                     show(d, before)
                     val s = before.switch()
                     if (!controls || s == null || s.on != on) { setError = tr(R.string.ctl_pw_changed); return@withLock }
-                    cl.switch(d, s)
+                    l.switch(s)
                     // Seul le changement d'état du poêle fait foi (30 s environ), jamais d'autre envoi
                     repeat(6) {
                         delay(4_000)
-                        val r = AguaReading(map, cl.read(d))
+                        val r = AguaReading(map, l.read())
                         show(d, r)
                         val st = r.status
                         val done = if (on) st in AguaSwitch.RUNNING else st != null && st !in AguaSwitch.RUNNING
@@ -210,18 +251,23 @@ class TrialVM : ViewModel() {
     }
 
     fun start() {
+        visible = true
         if (auto?.isActive == true) return
         auto = viewModelScope.launch { while (isActive) { load(); delay(60_000) } }
     }
 
-    fun stop() { auto?.cancel(); auto = null }
+    fun stop() {
+        visible = false; auto?.cancel(); auto = null
+        // Écran quitté : on libère le poêle, après l'ordre en cours s'il y en a un
+        bt?.let { b -> viewModelScope.launch { io.withLock { if (!visible) b.close() } } }
+    }
 
     fun refresh() {
         if (once?.isActive != true) once = viewModelScope.launch { load() }
     }
 
     fun select(d: AguaDevice) {
-        if (d == device || sending) return
+        if (d == device || sending || btMode) return
         setJob?.cancel(); pending = emptyMap(); setError = null
         device = d; reading = null; at = 0L
         stop(); once?.cancel(); loading = false; start()
@@ -232,6 +278,11 @@ class TrialVM : ViewModel() {
         if (loading) return
         loading = true
         try { io.withLock {
+            bt?.let { b ->
+                val d = device ?: return
+                show(d, AguaReading(b.map, b.read())); error = null
+                return
+            }
             if (devices.isEmpty()) devices = c.devices()
             val d = device ?: devices.firstOrNull()?.also { device = it }
             if (d == null) { error = tr(R.string.no_stove_account); return }
@@ -285,10 +336,10 @@ internal fun statusText(t: String): String = when (t.uppercase()) {
 /** Écran des autres marques : ce que le poêle indique, et le rapport technique à partager. */
 @Composable
 fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
-    var bt by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val startBt = rememberBluetooth(vm::bluetoothDenied) { vm.useBluetooth(true) }
     var tests by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // Un seul lien à la fois avec le module du poêle
-    LifecycleResumeEffect(bt || tests) { if (!bt && !tests) vm.start(); onPauseOrDispose { vm.stop() } }
+    LifecycleResumeEffect(tests) { if (!tests) vm.start(); onPauseOrDispose { vm.stop() } }
     val ctx = LocalContext.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val brand = vm.account?.brand
@@ -306,10 +357,6 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
         TestsScreen(vm.device?.idDevice, onBack = { tests = false })
         return
     }
-    if (bt) {
-        BluetoothScreen { bt = false }
-        return
-    }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -317,23 +364,29 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
             Column(Modifier.weight(1f)) {
                 Text(vm.device?.name?.ifBlank { null } ?: tr(R.string.stove), fontSize = 20.sp,
                     fontWeight = FontWeight.Bold, color = FlameSky)
-                Text(brand?.label.orEmpty(), fontSize = 12.sp, color = muted)
+                Text(brand?.label.orEmpty() + if (!vm.btMode) "" else " · " + tr(if (vm.btConnecting) R.string.bt_connecting else R.string.bt_status),
+                    fontSize = 12.sp, color = if (vm.btMode) FlamePale else muted)
             }
             if (vm.loading) CircularProgressIndicator(Modifier.padding(12.dp).height(20.dp), strokeWidth = 2.dp)
             else IconButton(onClick = vm::refresh) { Icon(Icons.Default.Refresh, tr(R.string.refresh), tint = FlameSky) }
         }
         TrialNotice(brand)
-        if (vm.devices.size > 1) Box1 {
+        if (vm.devices.size > 1 && !vm.btMode) Box1 {
             vm.devices.forEach { d ->
                 Text((if (d == vm.device) "● " else "○ ") + d.name.ifBlank { d.product ?: d.idProduct },
                     Modifier.fillMaxWidth().clickable { vm.select(d) }.padding(vertical = 8.dp), color = FlameSky)
             }
         }
         vm.error?.let { Text(it, color = Danger, fontSize = 14.sp) }
+        // En haut : c'est quand le serveur ne répond plus qu'on en a besoin
+        if (CadelAlarms.covers(brand) && Bluetooth.supported(ctx))
+            TextButton(onClick = { if (vm.btMode) vm.useBluetooth(false) else startBt() }, enabled = !vm.sending && vm.pending.isEmpty()) {
+                Text(tr(if (vm.btMode) R.string.bt_leave else R.string.bt_use))
+            }
 
         val r = vm.reading
         if (r == null) {
-            if (vm.error == null) Text(tr(R.string.asking), color = muted)
+            if (vm.error == null) Text(tr(if (vm.btMode) R.string.bt_wait else R.string.asking), color = muted)
         } else {
             val lang = Trial.lang
             val alarm = r.alarm(lang)
@@ -375,7 +428,6 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
             Button(onClick = { tests = true }, enabled = !vm.sending && vm.pending.isEmpty(),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.menu_report)) }
         }
-        if (CadelAlarms.covers(brand) && Bluetooth.supported(ctx)) TextButton(onClick = { bt = true }, enabled = !vm.sending) { Text(tr(R.string.bt_title)) }
         if (CadelAlarms.covers(brand)) TextButton(onClick = { codes = true }) { Text(tr(R.string.menu_codes)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { about = true }) { Text(tr(R.string.menu_about)) }
@@ -410,6 +462,7 @@ private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
                     Text(tr(if (s.on) R.string.turn_on else R.string.turn_off))
                 }
             }
+            if (vm.btMode) Text(tr(R.string.bt_orders_new), fontSize = 13.sp, color = Ember)
             if (alarm) Text(tr(R.string.ctl_alarm), fontSize = 13.sp, color = Ember)
             else if (vm.sending || vm.pending.isNotEmpty())
                 Text(tr(R.string.sending_stove), fontSize = 13.sp, color = FlameSky)

@@ -509,4 +509,5 @@
     <string name="tests_not_restored">La tua impostazione potrebbe non essere stata ripristinata. Controllala sulla stufa.</string>
     <string name="tests_undo">Una prova ha lasciato un\'impostazione modificata. %1$s: il valore giusto è %2$d.</string>
     <string name="tests_undo_do">Ripristina</string>
+    <string name="bt_orders_new">I comandi via Bluetooth non sono mai stati provati su questa marca: resta davanti alla stufa.</string>
 </resources>

@@ -1,0 +1,1 @@
+Version de test. Cadel (Easy Connect Plus) : commandes en Bluetooth, sans internet (Android 12 et plus, près du poêle) : température, puissance, allumage et arrêt, depuis l'écran principal ou « Essais et rapport ». Jamais encore essayé sur un vrai Cadel : reste devant le poêle. Piazzetta : connexion Bluetooth plus sûre quand tu quittes l'écran en pleine lecture.

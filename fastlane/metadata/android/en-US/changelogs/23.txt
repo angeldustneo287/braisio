@@ -1,0 +1,1 @@
+Test version. Cadel (Easy Connect Plus): control over Bluetooth, without Internet (Android 12+, near the stove): temperature, power, turning on and off, from the main screen or "Tests and report". Never tried yet on a real Cadel: stay in front of the stove. Piazzetta: safer Bluetooth connection when you leave the screen during a reading.

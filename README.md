@@ -50,7 +50,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable.
 - Pilotage d'un Piazzetta ou d'un Cadel en Bluetooth, sans internet ni serveur du fabricant (Android 12 et plus, près du poêle).
-- Raison du dernier arrêt : température atteinte, objectif baissé, fin de planning, réservoir vide…
+- Raison du dernier arrêt (Piazzetta uniquement) : température atteinte, objectif baissé, fin de planning, réservoir vide…
 - « Essais et rapport » : tous les essais sur un écran et un seul rapport anonyme, pour ajouter un modèle.
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.
 

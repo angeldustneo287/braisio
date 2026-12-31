@@ -24,7 +24,7 @@ Application Android libre pour piloter un poêle à granulés connecté, en remp
    `Braisio-x.y.z.apk` (dans « Assets »).
 2. Ouvre le fichier téléchargé. Android demande d'autoriser l'installation depuis ton navigateur
    (ou ton gestionnaire de fichiers) : accepte, puis touche **Installer**.
-3. Connecte-toi avec ton compte **MyPiazzetta**. Pas encore de compte ? Voir [Premier démarrage](#premier-démarrage--compte-et-poêle).
+3. Connecte-toi avec ton compte **MyPiazzetta** (ou celui de l'appli de ton poêle : choisis-la sur l'écran de connexion). Pas encore de compte ? Voir [Premier démarrage](#premier-démarrage--compte-et-poêle).
 
 Pour mettre à jour, télécharge et installe le nouvel APK de la même façon : tes réglages sont conservés.
 
@@ -34,8 +34,8 @@ Pour mettre à jour, télécharge et installe le nouvel APK de la même façon :
 |---|---|---|---|
 | Piazzetta | MyPiazzetta (Agua IOT / Micronova) | P122 T TOP | ✅ testé au quotidien |
 | Piazzetta | MyPiazzetta | autres modèles | 🟡 devrait fonctionner : l'appli lit la carte des registres de chaque poêle |
-| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta8 : lecture (internet et Bluetooth), température, puissance et allumage confirmés par un propriétaire ; arrêt et notifications d'alarme pas encore essayés sur un vrai poêle ; commandes en Bluetooth pas encore essayées sur un vrai Cadel |
-| 34 autres applis (Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta4, **lecture seule** : jamais testée avec un vrai compte |
+| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🟢 confirmé par un propriétaire : lecture, température, puissance, allumage et arrêt par internet ; lecture, température et puissance en Bluetooth. Allumage et arrêt en Bluetooth, et notifications d'alarme : pas encore essayés sur un vrai poêle |
+| 34 autres applis (Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 **lecture seule** : jamais testée avec un vrai compte |
 
 Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un modèle](CONTRIBUTING.md).
 
@@ -49,7 +49,9 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Notifications : alarme, réserve de granulés, entretien, sonde de température perdue.
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable.
-- Version d'essai 0.4.0 : pilotage d'un Piazzetta ou d'un Cadel en Bluetooth, sans internet (Android 12 et plus, près du poêle), et écran « Essais et rapport ».
+- Pilotage d'un Piazzetta ou d'un Cadel en Bluetooth, sans internet ni serveur du fabricant (Android 12 et plus, près du poêle).
+- Raison du dernier arrêt : température atteinte, objectif baissé, fin de planning, réservoir vide…
+- « Essais et rapport » : tous les essais sur un écran et un seul rapport anonyme, pour ajouter un modèle.
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.
 
 ## Premier démarrage : compte et poêle
@@ -119,9 +121,10 @@ de Vincent Wolsink, sous licence [Apache-2.0](LICENSES/Apache-2.0.txt), converti
 
 ## English
 
-Braisio is a free, unofficial Android app for connected pellet stoves. It currently supports Piazzetta stoves
-through the MyPiazzetta cloud (Agua IOT by Micronova). It reads each stove's register map from the cloud, so other
-models from the same platform should work; please send a technical report (app menu → *Technical report*, or *Tests and report* in the 0.4.0 test versions) in a
+Braisio is a free, unofficial Android app for connected pellet stoves. It supports Piazzetta stoves
+through the MyPiazzetta cloud (Agua IOT by Micronova) and Cadel stoves (Easy Connect Plus, confirmed on a Perla3 7), over the
+Internet or over Bluetooth near the stove (Android 12+). 34 other Agua IOT apps can be tried, reading only. It reads each stove's register map from the cloud, so other
+models from the same platform should work; please send a technical report (app menu → *Tests and report*) in a
 GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. Available in
 English, French, Italian, Spanish, German and Portuguese; corrections and new languages are welcome.
 

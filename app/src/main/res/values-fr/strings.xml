@@ -403,7 +403,7 @@
     <string name="probe_remote">Température affichée : dernière valeur de la télécommande, peut-être ancienne.</string>
     <string name="notif_probe">Température de la pièce perdue</string>
     <string name="trial_title">Version d\'essai, lecture seule</string>
-    <string name="trial_text">Braisio affiche ce que ton poêle indique et te prévient en cas d\'alarme, mais ne peut pas le commander. Pour l\'instant, les commandes ne marchent qu\'avec Piazzetta.</string>
+    <string name="trial_text">Braisio affiche ce que ton poêle indique et te prévient en cas d\'alarme, mais ne peut pas le commander. Pour l\'instant, les commandes ne marchent qu\'avec Piazzetta et Cadel.</string>
     <string name="trial_report_text">Aide à prendre en charge ton poêle : lance les essais que tu veux, puis partage un seul rapport.</string>
     <string name="trial_alarm_hint">Regarde sa signification dans la notice de ton poêle.</string>
     <string name="trial_power_set">Puissance choisie</string>
@@ -457,7 +457,7 @@
     <string name="ctl_title">Commandes (essai)</string>
     <string name="ctl_text">Permet de régler la température et la puissance, et d\'allumer ou d\'éteindre le poêle.</string>
     <string name="ctl_confirm_title">Activer les commandes ?</string>
-    <string name="ctl_confirm_text">Ces commandes agissent vraiment sur ton poêle. Le propriétaire d\'un Cadel Perla3 a confirmé que la température et la puissance fonctionnent. L\'allumage aussi. L\'arrêt n\'a été testé que sur un poêle simulé.\n\nPour le premier essai, reste devant le poêle et vérifie qu\'il fait bien ce que tu as demandé.\n\nSi le poêle est en veille, augmenter la température peut le rallumer.</string>
+    <string name="ctl_confirm_text">Ces commandes agissent vraiment sur ton poêle. Le propriétaire d\'un Cadel Perla3 a confirmé que la température et la puissance fonctionnent. L\'allumage et l\'arrêt par internet aussi.\n\nPour le premier essai, reste devant le poêle et vérifie qu\'il fait bien ce que tu as demandé.\n\nSi le poêle est en veille, augmenter la température peut le rallumer.</string>
     <string name="ctl_enable">Activer</string>
     <string name="ctl_alarm">Le poêle est en alarme : les réglages sont bloqués jusqu\'à ce que l\'alarme soit effacée.</string>
     <string name="ctl_not_confirmed">Le poêle n\'a pas confirmé le changement. Vérifie la valeur affichée sur le poêle.</string>
@@ -509,5 +509,15 @@
     <string name="tests_not_restored">Ton réglage n\'a peut-être pas été remis. Vérifie-le sur le poêle.</string>
     <string name="tests_undo">Un essai a laissé un réglage changé. %1$s : la bonne valeur est %2$d.</string>
     <string name="tests_undo_do">Remettre</string>
-    <string name="bt_orders_new">Les commandes en Bluetooth n\'ont encore jamais été essayées sur cette marque : reste devant le poêle.</string>
+    <string name="bt_orders_new">En Bluetooth, la température et la puissance sont confirmées sur un Cadel Perla3. L\'allumage et l\'arrêt n\'ont pas encore été essayés : reste devant le poêle.</string>
+    <string name="stop_order">Tu l\'as éteint depuis Braisio.</string>
+    <string name="stop_plan">Un planning s\'est terminé.</string>
+    <string name="stop_empty">Le réservoir est vide, d\'après le capteur du poêle.</string>
+    <string name="stop_unknown">Le poêle s\'est arrêté sans alarme et il reste des granulés. Éteint au poêle, à la télécommande ou avec une autre appli ? Sinon, va le voir.</string>
+    <string name="stop_unknown_t">Le poêle s\'est arrêté</string>
+    <string name="stop_normal_t">Arrêt normal du poêle</string>
+    <string name="stop_lowered">Tu as baissé l\'objectif de %1$d à %2$d °C.</string>
+    <string name="stop_energy">Il fait %1$s °C et l\'économie d\'énergie coupe à %2$d °C.</string>
+    <string name="stop_restart">Il se rallumera à %1$d °C.</string>
+    <string name="stop_no_restart">Il ne se rallumera pas tout seul.</string>
 </resources>

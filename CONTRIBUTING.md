@@ -4,7 +4,7 @@
 
 1. Installe Braisio et connecte-toi avec ton compte MyPiazzetta.
 2. Vérifie le tableau de bord : température, objectif, puissance, état. Note ce qui est faux ou absent.
-3. Menu ⋮ → **Rapport technique (nouveau modèle)** → partage-le (le texte est anonyme : voir PRIVACY.md).
+3. Menu ⋮ → **Essais et rapport** → lance les lectures, puis partage le rapport (le texte est anonyme : voir PRIVACY.md).
 4. Ouvre un ticket avec le rapport, le **modèle exact** du poêle et, si tu les connais, la consommation
    (kg/h) à puissance mini et maxi et la capacité du réservoir (fiche technique).
 

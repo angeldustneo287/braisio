@@ -16,7 +16,7 @@ Braisio est une application libre et gratuite pour piloter un poêle à granulé
 </ul>
 
 <b>Poêles pris en charge</b>
-Testée au quotidien sur un Piazzetta P122 T TOP. L'appli télécharge la carte des registres de chaque poêle : les autres modèles de la même plateforme devraient fonctionner. Si le tien se comporte bizarrement, le menu « Rapport technique (nouveau modèle) » exporte un rapport anonyme pour aider à l'ajouter.
+Testée au quotidien sur un Piazzetta P122 T TOP. L'appli télécharge la carte des registres de chaque poêle : les autres modèles de la même plateforme devraient fonctionner. Si le tien se comporte bizarrement, le menu « Essais et rapport » exporte un rapport anonyme pour aider à l'ajouter.
 
 <b>Vie privée</b>
 Pas de pub, pas de pistage, aucune donnée collectée. Tes identifiants et ton historique restent sur ton téléphone ; l'appli ne parle qu'au serveur du fabricant.

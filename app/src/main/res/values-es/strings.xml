@@ -403,7 +403,7 @@
     <string name="probe_remote">Temperatura mostrada: último valor del mando, quizá antiguo.</string>
     <string name="notif_probe">Temperatura ambiente perdida</string>
     <string name="trial_title">Versión de prueba, solo lectura</string>
-    <string name="trial_text">Braisio muestra lo que indica tu estufa y te avisa si hay una alarma, pero no puede controlarla. Por ahora, los controles solo funcionan con Piazzetta.</string>
+    <string name="trial_text">Braisio muestra lo que indica tu estufa y te avisa si hay una alarma, pero no puede controlarla. Por ahora, los controles solo funcionan con Piazzetta y Cadel.</string>
     <string name="trial_report_text">Ayuda a que tu estufa sea compatible: haz las pruebas que quieras y comparte un solo informe.</string>
     <string name="trial_alarm_hint">Consulta su significado en el manual de tu estufa.</string>
     <string name="trial_power_set">Potencia elegida</string>
@@ -457,7 +457,7 @@
     <string name="ctl_title">Controles (prueba)</string>
     <string name="ctl_text">Permite ajustar la temperatura y la potencia, y encender o apagar la estufa.</string>
     <string name="ctl_confirm_title">¿Activar los controles?</string>
-    <string name="ctl_confirm_text">Estos controles actúan de verdad sobre tu estufa. El propietario de una Cadel Perla3 confirmó que la temperatura y la potencia funcionan. El encendido también. El apagado solo se ha probado con una estufa simulada.\n\nPara la primera prueba, quédate delante de la estufa y comprueba que hace lo que has pedido.\n\nSi la estufa está en espera, subir la temperatura puede volver a encenderla.</string>
+    <string name="ctl_confirm_text">Estos controles actúan de verdad sobre tu estufa. El propietario de una Cadel Perla3 confirmó que la temperatura y la potencia funcionan. El encendido y el apagado por internet también.\n\nPara la primera prueba, quédate delante de la estufa y comprueba que hace lo que has pedido.\n\nSi la estufa está en espera, subir la temperatura puede volver a encenderla.</string>
     <string name="ctl_enable">Activar</string>
     <string name="ctl_alarm">La estufa está en alarma: los ajustes están bloqueados hasta que se borre la alarma.</string>
     <string name="ctl_not_confirmed">La estufa no ha confirmado el cambio. Comprueba el valor que aparece en la estufa.</string>
@@ -509,5 +509,15 @@
     <string name="tests_not_restored">Puede que tu ajuste no se haya restablecido. Compruébalo en la estufa.</string>
     <string name="tests_undo">Una prueba dejó un ajuste cambiado. %1$s: el valor correcto es %2$d.</string>
     <string name="tests_undo_do">Restablecer</string>
-    <string name="bt_orders_new">Las órdenes por Bluetooth nunca se han probado en esta marca: quédate delante de la estufa.</string>
+    <string name="bt_orders_new">Por Bluetooth, la temperatura y la potencia están confirmadas en una Cadel Perla3. El encendido y el apagado aún no se han probado: quédate delante de la estufa.</string>
+    <string name="stop_order">La apagaste desde Braisio.</string>
+    <string name="stop_plan">Ha terminado un horario.</string>
+    <string name="stop_empty">El depósito está vacío, según el sensor de la estufa.</string>
+    <string name="stop_unknown">La estufa se detuvo sin alarma y quedan pellets. ¿Apagada en la estufa, con el mando o con otra aplicación? Si no, ve a verla.</string>
+    <string name="stop_unknown_t">La estufa se detuvo</string>
+    <string name="stop_normal_t">Parada normal de la estufa</string>
+    <string name="stop_lowered">Bajaste el objetivo de %1$d a %2$d °C.</string>
+    <string name="stop_energy">Hay %1$s °C y el ahorro de energía corta a %2$d °C.</string>
+    <string name="stop_restart">Volverá a encenderse a %1$d °C.</string>
+    <string name="stop_no_restart">No volverá a encenderse sola.</string>
 </resources>

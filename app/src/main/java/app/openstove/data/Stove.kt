@@ -179,6 +179,8 @@ data class Stove(
      * Le poêle ne lit plus la température de la pièce : il envoie 0 (télécommande hors de portée,
      * piles vides, sonde débranchée) ou 255. Aucune alarme n'est levée dans ce cas.
      */
+    /** Le capteur dit clairement qu'il reste des granulés (bit 16) ; faux si on ne sait pas. */
+    val hasPellets: Boolean get() = pelletFlags >= 0 && pelletFlags and 16 != 0 && pellets == Pellets.OK
     val probeLost: Boolean get() = !validRoom(roomTemp)
 
     /** Température à afficher : celle du poêle, sinon la dernière de la télécommande, sinon null. */
@@ -244,9 +246,10 @@ data class Stove(
             fun b(o: Int) = (v[o] ?: 0) and 0xFF
             val flags = b(Reg.FLAGS_57)
             val pellets = when {
-                v[Reg.PELLET_OK] == 1 -> Pellets.OK
+                // D'abord le capteur : l'autre registre reste à 1 même réservoir vide (vérifié sur 3 pannes d'un P122)
                 flags and 32 != 0 -> Pellets.EMPTY
                 flags and 128 != 0 -> Pellets.RESERVE
+                v[Reg.PELLET_OK] == 1 -> Pellets.OK
                 v.containsKey(Reg.PELLET_OK) -> Pellets.RESERVE
                 else -> Pellets.UNKNOWN
             }

@@ -1,6 +1,8 @@
 package app.openstove.data
 
 import android.content.Context
+import app.openstove.R
+import app.openstove.tr
 
 /** Un incident vu sur le poêle (alarme), affiché dans l'appli jusqu'à ce qu'on le marque « Vu ». */
 data class Incident(val at: Long, val code: String, val seen: Boolean)
@@ -31,18 +33,26 @@ object Incidents {
     @Synchronized
     fun record(ctx: Context, s: Stove, now: Long = System.currentTimeMillis()) {
         val p = prefs(ctx)
-        // Arrêt inattendu : de l'allumage / travail vers « Nettoyage final » ou « Éteint », sans ordre
-        // de Braisio ni fin de planning. Certains poêles s'arrêtent ainsi quand le réservoir est vide.
+        // Arrêt : de l'allumage / travail vers « Nettoyage final », « Éteint » ou la veille. Le poêle n'en donne
+        // pas la raison, et certains s'arrêtent sans alarme quand le réservoir est vide.
         val prev = p.getInt("last_status", -1)
         val prevAt = p.getLong("last_at", 0L)
+        val (before, prevRoom) = Stops.follow(ctx, s, now)
         p.edit().putInt("last_status", s.status).putLong("last_at", now).apply()
+        if (s.status in 1..5) Stops.save(ctx, null)
         // Variante : passage direct en veille, fumées froides, pièce sous l'objectif (flamme morte)
         val coldStandby = prev == 4 && s.status == 7 && s.flueTemp <= 40 && !s.probeLost && s.roomTemp < s.setpoint
-        if (prev in 2..5 && (s.status in setOf(0, 6) || coldStandby) && now - prevAt < 2 * 3_600_000L &&
-            p.getLong("cmd_off_at", 0L) < prevAt - 10 * 60_000L &&
-            !scheduleEnded(s.programs, prevAt, now)) {
-            save(ctx, all(ctx) + Incident(now, OUT, false))
-            runCatching { Alerts.stoppedAlone(ctx) }
+        if (prev in 2..5 && s.status in setOf(0, 6, 7) && now - prevAt < 2 * 3_600_000L) {
+            val stop = Stop.of(s, now, prevRoom, before, ordered = p.getLong("cmd_off_at", 0L) >= prevAt - 10 * 60_000L,
+                planEnded = scheduleEnded(s.programs, prevAt, now), coldStandby = coldStandby)
+            Stops.save(ctx, stop)
+            // Seule une panne de granulés, sûre ou probable, est un incident ; le reste est expliqué, sans alerter à tort
+            when (stop?.why) {
+                Why.EMPTY, Why.MAYBE_EMPTY -> { save(ctx, all(ctx) + Incident(now, OUT, false)); runCatching { Alerts.stoppedAlone(ctx) } }
+                Why.UNKNOWN -> runCatching { Alerts.stoppedUnknown(ctx, stop.text()) }
+                Why.ENERGY -> if (s.status != 7) runCatching { Journal.add(ctx, tr(R.string.stop_normal_t), stop.text()) }
+                else -> {}
+            }
         }
         if (!s.hasAlarm) {
             if (p.contains("active")) p.edit().remove("active").apply()
@@ -53,6 +63,8 @@ object Incidents {
         p.edit().putString("active", code).apply()
         save(ctx, all(ctx) + Incident(now, code, false))
         // Panne de granulés après un plein noté : on recale l'estimation de consommation
+        // Brasier sale, bougie… : une alarme avec des granulés dans le réservoir ne dit rien de la consommation
+        if (s.hasPellets) return
         runCatching { History.calibrateOnEmpty(ctx, code, now) }.getOrNull()?.let { f -> Alerts.calibrated(ctx, f) }
     }
 

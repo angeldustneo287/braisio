@@ -16,7 +16,7 @@ Braisio ist eine freie, kostenlose App zur Steuerung vernetzter Pelletöfen, als
 </ul>
 
 <b>Unterstützte Öfen</b>
-Täglich getestet mit einem Piazzetta P122 T TOP. Die App lädt die Registerkarte jedes Ofens herunter, daher sollten andere Modelle derselben Plattform funktionieren. Verhält sich deiner seltsam, exportiert das Menü „Technischer Bericht (neues Modell)“ einen anonymisierten Bericht, um ihn hinzuzufügen.
+Täglich getestet mit einem Piazzetta P122 T TOP. Die App lädt die Registerkarte jedes Ofens herunter, daher sollten andere Modelle derselben Plattform funktionieren. Verhält sich deiner seltsam, exportiert das Menü „Tests und Bericht“ einen anonymisierten Bericht, um ihn hinzuzufügen.
 
 <b>Datenschutz</b>
 Keine Werbung, kein Tracking, keine Datenerhebung. Zugangsdaten und Verlauf bleiben auf deinem Handy; die App kommuniziert nur mit dem Server des Herstellers.

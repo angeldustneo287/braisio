@@ -397,6 +397,11 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         Column(Modifier.fillMaxWidth().onSizeChanged { belowH = it.height }, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(s.headline, fontSize = 16.sp, fontWeight = FontWeight.Medium,
             color = if (s.hasAlarm) Danger else FlamePale, textAlign = TextAlign.Center)
+        // Le poêle vient de s'arrêter : dire pourquoi (la panne de granulés a déjà sa carte)
+        vm.stop?.takeIf { !s.hasAlarm && s.status in setOf(0, 6, 7) && it.why != app.openstove.data.Why.MAYBE_EMPTY && vm.incident == null }?.let {
+            Text(it.text(), Modifier.padding(top = 4.dp), fontSize = 13.sp, textAlign = TextAlign.Center,
+                color = if (it.why == app.openstove.data.Why.EMPTY) Ember else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
 
         if (s.probeLost) {
             Spacer(Modifier.height(12.dp))
@@ -460,7 +465,7 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
             val left = remember(vm.lastUpdate) {
                 app.openstove.data.History.remaining(ctx, app.openstove.data.History.load(ctx, app.openstove.data.History.startOfDay(31)))
             }
-            val tileTxt = if (left != null && s.pellets != Pellets.EMPTY) "≈ ${"%.0f".format(left)} kg" else pTxt
+            val tileTxt = if (left != null && s.pellets != Pellets.EMPTY && s.pellets != Pellets.RESERVE) "≈ ${"%.0f".format(left)} kg" else pTxt
             val tileCol = if (left != null && left < 3 && s.pellets == Pellets.OK) Ember else pCol
             Tile(tr(R.string.pellets), tileTxt, tileCol, Modifier.weight(1f).clickable(onClick = onHistory))
             Tile(tr(R.string.flue), "${s.flueTemp}°", FlamePale, Modifier.weight(1f))

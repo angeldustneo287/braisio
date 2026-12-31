@@ -16,7 +16,7 @@ Braisio is a free, open-source app to control connected pellet stoves, as an alt
 </ul>
 
 <b>Supported stoves</b>
-Tested daily on a Piazzetta P122 T TOP. The app downloads each stove's register map, so other models on the same platform should work. If yours behaves oddly, the menu "Technical report (new model)" exports an anonymised report to help add it.
+Tested daily on a Piazzetta P122 T TOP. The app downloads each stove's register map, so other models on the same platform should work. If yours behaves oddly, the menu "Tests and report" exports an anonymised report to help add it.
 
 <b>Privacy</b>
 No ads, no tracking, no data collected. Your credentials and history stay on your phone; the app only talks to the manufacturer's server.

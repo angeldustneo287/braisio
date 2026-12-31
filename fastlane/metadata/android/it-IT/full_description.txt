@@ -16,7 +16,7 @@ Braisio è un'app libera e gratuita per gestire le stufe a pellet connesse, in a
 </ul>
 
 <b>Stufe supportate</b>
-Testata ogni giorno su una Piazzetta P122 T TOP. L'app scarica la mappa dei registri di ogni stufa, quindi altri modelli della stessa piattaforma dovrebbero funzionare. Se la tua si comporta in modo strano, il menu «Rapporto tecnico (nuovo modello)» esporta un rapporto anonimo per aiutare ad aggiungerla.
+Testata ogni giorno su una Piazzetta P122 T TOP. L'app scarica la mappa dei registri di ogni stufa, quindi altri modelli della stessa piattaforma dovrebbero funzionare. Se la tua si comporta in modo strano, il menu «Prove e rapporto» esporta un rapporto anonimo per aiutare ad aggiungerla.
 
 <b>Privacy</b>
 Nessuna pubblicità, nessun tracciamento, nessun dato raccolto. Credenziali e storico restano sul telefono; l'app comunica solo con il server del produttore.

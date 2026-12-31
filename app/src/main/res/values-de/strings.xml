@@ -403,7 +403,7 @@
     <string name="probe_remote">Angezeigte Temperatur: letzter Wert der Fernbedienung, eventuell veraltet.</string>
     <string name="notif_probe">Raumtemperatur fehlt</string>
     <string name="trial_title">Testversion, nur Anzeige</string>
-    <string name="trial_text">Braisio zeigt an, was dein Ofen meldet, und warnt dich bei einem Alarm, kann ihn aber nicht steuern. Die Steuerung funktioniert vorerst nur mit Piazzetta.</string>
+    <string name="trial_text">Braisio zeigt an, was dein Ofen meldet, und warnt dich bei einem Alarm, kann ihn aber nicht steuern. Die Steuerung funktioniert vorerst nur mit Piazzetta und Cadel.</string>
     <string name="trial_report_text">Hilf mit, deinen Ofen zu unterstützen: Starte die gewünschten Tests und teile dann einen einzigen Bericht.</string>
     <string name="trial_alarm_hint">Die Bedeutung steht in der Anleitung deines Ofens.</string>
     <string name="trial_power_set">Gewählte Leistung</string>
@@ -457,7 +457,7 @@
     <string name="ctl_title">Steuerung (Test)</string>
     <string name="ctl_text">Damit kannst du Temperatur und Leistung einstellen und den Ofen ein- oder ausschalten.</string>
     <string name="ctl_confirm_title">Steuerung einschalten?</string>
-    <string name="ctl_confirm_text">Diese Befehle wirken wirklich auf deinen Ofen. Der Besitzer eines Cadel Perla3 hat bestätigt, dass Temperatur und Leistung funktionieren. Das Einschalten auch. Das Ausschalten wurde nur mit einem simulierten Ofen getestet.\n\nBleib beim ersten Versuch vor dem Ofen und prüfe, ob er tut, was du verlangt hast.\n\nIst der Ofen im Standby, kann eine höhere Temperatur ihn wieder zünden.</string>
+    <string name="ctl_confirm_text">Diese Befehle wirken wirklich auf deinen Ofen. Der Besitzer eines Cadel Perla3 hat bestätigt, dass Temperatur und Leistung funktionieren. Das Ein- und Ausschalten über das Internet auch.\n\nBleib beim ersten Versuch vor dem Ofen und prüfe, ob er tut, was du verlangt hast.\n\nIst der Ofen im Standby, kann eine höhere Temperatur ihn wieder zünden.</string>
     <string name="ctl_enable">Einschalten</string>
     <string name="ctl_alarm">Der Ofen meldet einen Alarm: Die Einstellungen sind gesperrt, bis der Alarm gelöscht ist.</string>
     <string name="ctl_not_confirmed">Der Ofen hat die Änderung nicht bestätigt. Prüfe den Wert, der am Ofen angezeigt wird.</string>
@@ -509,5 +509,15 @@
     <string name="tests_not_restored">Deine Einstellung wurde vielleicht nicht zurückgestellt. Prüfe sie am Ofen.</string>
     <string name="tests_undo">Ein Test hat eine Einstellung geändert gelassen. %1$s: Der richtige Wert ist %2$d.</string>
     <string name="tests_undo_do">Zurückstellen</string>
-    <string name="bt_orders_new">Befehle über Bluetooth wurden bei dieser Marke noch nie ausprobiert: Bleib vor dem Ofen.</string>
+    <string name="bt_orders_new">Über Bluetooth sind Temperatur und Leistung mit einem Cadel Perla3 bestätigt. Ein- und Ausschalten wurde noch nicht ausprobiert: Bleib vor dem Ofen.</string>
+    <string name="stop_order">Du hast ihn mit Braisio ausgeschaltet.</string>
+    <string name="stop_plan">Ein Zeitplan ist zu Ende.</string>
+    <string name="stop_empty">Laut Sensor des Ofens ist der Tank leer.</string>
+    <string name="stop_unknown">Der Ofen hat ohne Alarm gestoppt und es sind noch Pellets da. Am Ofen, mit der Fernbedienung oder einer anderen App ausgeschaltet? Sonst sieh nach.</string>
+    <string name="stop_unknown_t">Der Ofen hat gestoppt</string>
+    <string name="stop_normal_t">Normales Abschalten des Ofens</string>
+    <string name="stop_lowered">Du hast das Ziel von %1$d auf %2$d °C gesenkt.</string>
+    <string name="stop_energy">Es sind %1$s °C und der Energiesparmodus schaltet bei %2$d °C ab.</string>
+    <string name="stop_restart">Er startet bei %1$d °C wieder.</string>
+    <string name="stop_no_restart">Er startet nicht von selbst neu.</string>
 </resources>

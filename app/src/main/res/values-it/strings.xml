@@ -403,7 +403,7 @@
     <string name="probe_remote">Temperatura mostrata: ultimo valore del telecomando, forse non aggiornato.</string>
     <string name="notif_probe">Temperatura ambiente persa</string>
     <string name="trial_title">Versione di prova, sola lettura</string>
-    <string name="trial_text">Braisio mostra ciò che indica la tua stufa e ti avvisa in caso di allarme, ma non può comandarla. Per ora i comandi funzionano solo con Piazzetta.</string>
+    <string name="trial_text">Braisio mostra ciò che indica la tua stufa e ti avvisa in caso di allarme, ma non può comandarla. Per ora i comandi funzionano solo con Piazzetta e Cadel.</string>
     <string name="trial_report_text">Aiuta a supportare la tua stufa: esegui le prove che vuoi, poi condividi un solo rapporto.</string>
     <string name="trial_alarm_hint">Controlla il significato nel manuale della stufa.</string>
     <string name="trial_power_set">Potenza scelta</string>
@@ -457,7 +457,7 @@
     <string name="ctl_title">Comandi (prova)</string>
     <string name="ctl_text">Permette di regolare la temperatura e la potenza, e di accendere o spegnere la stufa.</string>
     <string name="ctl_confirm_title">Attivare i comandi?</string>
-    <string name="ctl_confirm_text">Questi comandi agiscono davvero sulla tua stufa. Il proprietario di una Cadel Perla3 ha confermato che temperatura e potenza funzionano. Anche l\'accensione. Lo spegnimento è stato provato solo su una stufa simulata.\n\nPer la prima prova, resta davanti alla stufa e controlla che faccia ciò che hai chiesto.\n\nSe la stufa è in standby, aumentare la temperatura può farla riaccendere.</string>
+    <string name="ctl_confirm_text">Questi comandi agiscono davvero sulla tua stufa. Il proprietario di una Cadel Perla3 ha confermato che temperatura e potenza funzionano. Anche accensione e spegnimento via internet.\n\nPer la prima prova, resta davanti alla stufa e controlla che faccia ciò che hai chiesto.\n\nSe la stufa è in standby, aumentare la temperatura può farla riaccendere.</string>
     <string name="ctl_enable">Attiva</string>
     <string name="ctl_alarm">La stufa è in allarme: le regolazioni sono bloccate finché l\'allarme non viene resettato.</string>
     <string name="ctl_not_confirmed">La stufa non ha confermato la modifica. Controlla il valore mostrato sulla stufa.</string>
@@ -509,5 +509,15 @@
     <string name="tests_not_restored">La tua impostazione potrebbe non essere stata ripristinata. Controllala sulla stufa.</string>
     <string name="tests_undo">Una prova ha lasciato un\'impostazione modificata. %1$s: il valore giusto è %2$d.</string>
     <string name="tests_undo_do">Ripristina</string>
-    <string name="bt_orders_new">I comandi via Bluetooth non sono mai stati provati su questa marca: resta davanti alla stufa.</string>
+    <string name="bt_orders_new">Via Bluetooth, temperatura e potenza sono confermate su una Cadel Perla3. Accensione e spegnimento non sono ancora stati provati: resta davanti alla stufa.</string>
+    <string name="stop_order">L\'hai spenta da Braisio.</string>
+    <string name="stop_plan">È terminato un programma.</string>
+    <string name="stop_empty">Il serbatoio è vuoto, secondo il sensore della stufa.</string>
+    <string name="stop_unknown">La stufa si è fermata senza allarme e c\'è ancora pellet. Spenta sulla stufa, con il telecomando o un\'altra app? Altrimenti vai a vederla.</string>
+    <string name="stop_unknown_t">La stufa si è fermata</string>
+    <string name="stop_normal_t">Arresto normale della stufa</string>
+    <string name="stop_lowered">Hai abbassato l\'obiettivo da %1$d a %2$d °C.</string>
+    <string name="stop_energy">Ci sono %1$s °C e il risparmio energetico spegne a %2$d °C.</string>
+    <string name="stop_restart">Si riaccenderà a %1$d °C.</string>
+    <string name="stop_no_restart">Non si riaccenderà da sola.</string>
 </resources>

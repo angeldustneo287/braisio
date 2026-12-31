@@ -16,7 +16,7 @@ Braisio es una app libre y gratuita para controlar estufas de pellets conectadas
 </ul>
 
 <b>Estufas compatibles</b>
-Probada a diario en una Piazzetta P122 T TOP. La app descarga el mapa de registros de cada estufa, así que otros modelos de la misma plataforma deberían funcionar. Si la tuya se comporta de forma rara, el menú «Informe técnico (nuevo modelo)» exporta un informe anónimo para ayudar a añadirla.
+Probada a diario en una Piazzetta P122 T TOP. La app descarga el mapa de registros de cada estufa, así que otros modelos de la misma plataforma deberían funcionar. Si la tuya se comporta de forma rara, el menú «Pruebas e informe» exporta un informe anónimo para ayudar a añadirla.
 
 <b>Privacidad</b>
 Sin anuncios, sin rastreo, sin recogida de datos. Tus credenciales e historial se quedan en tu teléfono; la app solo se comunica con el servidor del fabricante.

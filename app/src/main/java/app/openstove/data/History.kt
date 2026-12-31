@@ -55,9 +55,21 @@ object History {
         kgMin = p.getFloat("rate_min", DEFAULT_MIN).toDouble()
         kgMax = p.getFloat("rate_max", DEFAULT_MAX).toDouble()
         IGNITE_KG = p.getFloat("ignite_kg", DEFAULT_IGNITE).toDouble()
+        // Avant la 0.4.0, de fausses pannes de granulés pouvaient recalibrer plusieurs fois de suite jusqu'à une
+        // valeur impossible (aucun poêle de salon ne brûle 2 kg/h au minimum) : on revient aux valeurs de départ
+        if (p.getLong("calib_at", 0L) > 0 && !p.contains("base_min") && kgMin > 2.0) {
+            saveProfile(ctx, TANK_KG.toFloat(), DEFAULT_MIN, DEFAULT_MAX, DEFAULT_IGNITE)
+            p.edit().remove("calib_at").remove("calib_factor").apply()
+        }
     }
 
+    /** Réglage choisi par l'utilisateur : sert aussi de base aux recalibrations automatiques. */
     fun saveProfile(ctx: Context, tank: Float, min: Float, max: Float, ignite: Float = IGNITE_KG.toFloat()) {
+        prefs(ctx).edit().putFloat("base_min", min).apply()
+        store(ctx, tank, min, max, ignite)
+    }
+
+    private fun store(ctx: Context, tank: Float, min: Float, max: Float, ignite: Float) {
         prefs(ctx).edit().putFloat("tank_kg", tank).putFloat("rate_min", min).putFloat("rate_max", max)
             .putFloat("ignite_kg", ignite).apply()
         init(ctx)
@@ -82,15 +94,22 @@ object History {
         val estimated = burned(load(ctx, fillAt - 3_600_000), fillAt, at).second
         if (estimated < fillKg * 0.5) return null
         val factor = fillKg / estimated
-        if (factor !in 0.6..1.6) return null
         val p = prefs(ctx)
-        saveProfile(ctx, TANK_KG.toFloat(), (kgMin * factor).toFloat(), (kgMax * factor).toFloat(),
+        // La base ne bouge pas : plusieurs recalibrations de suite ne peuvent pas s'additionner sans fin
+        val base = p.getFloat("base_min", kgMin.toFloat())
+        if (!plausible(factor, kgMin, base.toDouble())) return null
+        p.edit().putFloat("base_min", base).apply()
+        store(ctx, TANK_KG.toFloat(), (kgMin * factor).toFloat(), (kgMax * factor).toFloat(),
             (IGNITE_KG * factor).toFloat())
         // Réservoir vide maintenant ; on garde la trace de la recalibration
         p.edit().putLong("fill_at", at).putFloat("fill_kg", 0f)
             .putLong("calib_at", at).putFloat("calib_factor", factor.toFloat()).apply()
         return factor
     }
+
+    /** Un facteur raisonnable, et un résultat qui reste proche de la base. */
+    internal fun plausible(factor: Double, min: Double, base: Double) =
+        factor in 0.6..1.6 && min * factor in base * 0.6..base * 1.6
 
     /** Dernière recalibration automatique : (instant, facteur), ou null. */
     fun lastCalibration(ctx: Context): Pair<Long, Double>? {

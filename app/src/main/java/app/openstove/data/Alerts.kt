@@ -101,6 +101,11 @@ object Alerts {
         if (ctx.pelletsOn) post(ctx, ID_PELLETS, tr(R.string.out_t), tr(R.string.out_text))
     }
 
+    /** Arrêt sans alarme alors qu'il reste des granulés. */
+    fun stoppedUnknown(ctx: Context, text: String) {
+        if (ctx.pelletsOn) post(ctx, ID_PELLETS, tr(R.string.stop_unknown_t), text)
+    }
+
     /** Après une recalibration automatique de la consommation. */
     fun calibrated(ctx: Context, factor: Double) {
         val (_, lo, hi) = History.profile

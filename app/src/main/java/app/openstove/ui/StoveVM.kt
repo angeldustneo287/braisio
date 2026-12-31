@@ -328,9 +328,13 @@ class StoveVM : ViewModel() {
         runCatching {
             app.openstove.data.Incidents.record(app.openstove.PoeleApp.ctx, s)
             incident = app.openstove.data.Incidents.unseen(app.openstove.PoeleApp.ctx)
+            stop = app.openstove.data.Stops.last(app.openstove.PoeleApp.ctx)
         }
         runCatching { app.openstove.data.Watch.arm(app.openstove.PoeleApp.ctx, s) }
     }
+
+    /** Pourquoi le poêle s'est arrêté, tant qu'il n'est pas reparti. */
+    var stop by mutableStateOf<app.openstove.data.Stop?>(null); private set
 
     /** Dernier incident (alarme) pas encore marqué « Vu ». */
     var incident by mutableStateOf(runCatching { app.openstove.data.Incidents.unseen(app.openstove.PoeleApp.ctx) }.getOrNull())

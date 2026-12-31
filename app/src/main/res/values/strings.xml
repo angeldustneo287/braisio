@@ -404,7 +404,7 @@
     <string name="probe_remote">Temperature shown: last value from the remote control, possibly outdated.</string>
     <string name="notif_probe">Room temperature lost</string>
     <string name="trial_title">Trial version, read-only</string>
-    <string name="trial_text">Braisio shows what your stove reports and warns you if there is an alarm, but cannot control it. For now, all the controls only work with Piazzetta.</string>
+    <string name="trial_text">Braisio shows what your stove reports and warns you if there is an alarm, but cannot control it. For now, all the controls only work with Piazzetta and Cadel.</string>
     <string name="trial_report_text">Help get your stove supported: run the tests you want, then share a single report.</string>
     <string name="trial_alarm_hint">Check the meaning in your stove\'s manual.</string>
     <string name="trial_power_set">Chosen power</string>
@@ -458,7 +458,7 @@
     <string name="ctl_title">Controls (trial)</string>
     <string name="ctl_text">Lets you adjust the temperature and the power, and turn the stove on or off.</string>
     <string name="ctl_confirm_title">Turn on the controls?</string>
-    <string name="ctl_confirm_text">These controls really act on your stove. The owner of a Cadel Perla3 confirmed that temperature and power work. So does turning on. Turning off has only been tested on a simulated stove.\n\nFor the first try, stay in front of the stove and check that it does what you asked.\n\nIf the stove is on standby, raising the temperature may make it light again.</string>
+    <string name="ctl_confirm_text">These controls really act on your stove. The owner of a Cadel Perla3 confirmed that temperature and power work. So do turning on and off over the Internet.\n\nFor the first try, stay in front of the stove and check that it does what you asked.\n\nIf the stove is on standby, raising the temperature may make it light again.</string>
     <string name="ctl_enable">Turn on</string>
     <string name="ctl_alarm">The stove is in alarm: settings are blocked until the alarm is cleared.</string>
     <string name="ctl_not_confirmed">The stove did not confirm the change. Check the value shown on the stove.</string>
@@ -510,5 +510,15 @@
     <string name="tests_not_restored">Your setting may not have been put back. Check it on the stove.</string>
     <string name="tests_undo">A test left a setting changed. %1$s should be %2$d.</string>
     <string name="tests_undo_do">Put it back</string>
-    <string name="bt_orders_new">Commands over Bluetooth have never been tried on this brand: stay in front of the stove.</string>
+    <string name="bt_orders_new">Over Bluetooth, temperature and power are confirmed on a Cadel Perla3. Turning on and off has not been tried yet: stay in front of the stove.</string>
+    <string name="stop_order">You turned it off from Braisio.</string>
+    <string name="stop_plan">A schedule ended.</string>
+    <string name="stop_empty">The tank is empty, according to the stove\'s sensor.</string>
+    <string name="stop_unknown">The stove stopped with no alarm and there are pellets left. Turned off on the stove, with the remote or another app? If not, go and look at it.</string>
+    <string name="stop_unknown_t">The stove stopped</string>
+    <string name="stop_normal_t">The stove stopped normally</string>
+    <string name="stop_lowered">You lowered the target from %1$d to %2$d °C.</string>
+    <string name="stop_energy">The room is at %1$s °C and energy saving stops at %2$d °C.</string>
+    <string name="stop_restart">It will relight at %1$d °C.</string>
+    <string name="stop_no_restart">It will not relight by itself.</string>
 </resources>

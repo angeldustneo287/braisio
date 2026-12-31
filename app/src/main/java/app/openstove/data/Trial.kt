@@ -1,7 +1,6 @@
 package app.openstove.data
 
 import android.content.Context
-import android.os.Build
 
 /**
  * Compte d'une autre marque que Piazzetta (version d'essai).
@@ -40,29 +39,4 @@ object Trial {
         get() = when (java.util.Locale.getDefault().language) {
             "fr" -> "FRA"; "it" -> "ITA"; "es" -> "ESP"; "de" -> "DEU"; "pt" -> "POR"; else -> "ENG"
         }
-
-    /**
-     * Rapport technique anonyme : carte des registres et valeurs. Ni e-mail, ni nom du poêle,
-     * ni numéro de série. L'utilisateur le relit et le partage lui-même.
-     */
-    fun report(version: String, brand: Brand, product: String?, r: AguaReading): String = buildString {
-        appendLine("Braisio $version — technical report (trial)")
-        appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
-        appendLine("Official app: ${brand.label} (${brand.id})")
-        appendLine("Product: ${product ?: "?"}")
-        appendLine("Stove model: (please fill in)")
-        appendLine()
-        appendLine("# Register map (${r.map.size} entries): key;offset;mask;formula;min..max;raw value;type;inverse;hex;enabled when;texts")
-        r.map.values.sortedBy { it.key }.forEach { e ->
-            val texts = e.texts.filter { it.second == "ENG" }.joinToString(",") { "${it.first.toInt()}=${it.third}" }
-            appendLine("${e.key};${e.offset};${e.mask};${e.formula};${e.min}..${e.max};${r.raw[e.offset] ?: ""};${e.type};${e.inverse ?: ""};${if (e.hex) 1 else 0};${e.enabledWhen.joinToString(",") { it.toInt().toString() }};$texts")
-        }
-        val known = r.map.values.map { it.offset }.toSet()
-        val others = r.raw.filterKeys { it !in known }.toSortedMap()
-        if (others.isNotEmpty()) {
-            appendLine()
-            appendLine("# Other registers read: offset;raw value")
-            others.forEach { (o, v) -> appendLine("$o;$v") }
-        }
-    }
 }

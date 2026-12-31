@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Ce qu'il faut pour lire un poêle en Bluetooth sans le serveur du fabricant : donné par le serveur à la
+ * Ce qu'il faut pour parler à un poêle en Bluetooth sans le serveur du fabricant : donné par le serveur à la
  * connexion, gardé dans le stockage privé de l'appli, effacé quand l'utilisateur se déconnecte.
  */
 @Serializable
@@ -48,7 +48,25 @@ object Bluetooth {
 
     fun clear(ctx: Context) = prefs(ctx).edit().clear().apply()
 
-    /** Lit toutes les valeurs du poêle. Lecture seule : [Navel] ne sait rien envoyer d'autre. */
+    /** Le Piazzetta connu de ce téléphone, s'il peut être piloté en Bluetooth. */
+    fun piazzetta(ctx: Context): BtStove? =
+        if (supported(ctx)) stoves(ctx).firstOrNull { it.brand == null && it.ready } else null
+
+    /** Pilotage complet d'un Piazzetta en Bluetooth (mêmes ordres que par internet). */
+    fun link(ctx: Context, s: BtStove, step: (String) -> Unit = {}, connecting: (Boolean) -> Unit): BtLink {
+        val app = ctx.applicationContext
+        return BtLink(s, Session.appId, { RegisterMap.device(app) }, onSwitchOff = { runCatching { Incidents.commandedOff(app) } }, connecting = connecting) { open(app, s, step) }
+    }
+
+    /** Cherche le poêle de l'utilisateur et s'y connecte. */
+    suspend fun open(ctx: Context, s: BtStove, step: (String) -> Unit = {}): BtSession {
+        val mac = s.mac ?: throw BtException(BtException.Kind.NO_INFO, "no address")
+        val ble = Ble(ctx.applicationContext)
+        if (!ble.enabled) throw BtException(BtException.Kind.OFF, "bluetooth off")
+        try { ble.connect(ble.find(mac, step), step); return ble } catch (e: Exception) { ble.close(); throw e }
+    }
+
+    /** Lit toutes les valeurs du poêle, sans rien changer. */
     suspend fun read(ctx: Context, s: BtStove, step: (String) -> Unit): BtReading {
         val mac = s.mac
         if (!s.ready || mac == null) throw BtException(BtException.Kind.NO_INFO, "address ${s.mac != null}, code ${s.code != null}")

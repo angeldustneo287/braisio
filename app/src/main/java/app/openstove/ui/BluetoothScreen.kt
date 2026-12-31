@@ -51,15 +51,33 @@ import app.openstove.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private fun btError(e: Exception): String = tr(when ((e as? BtException)?.kind) {
+internal fun btError(e: Exception): String = tr(when ((e as? BtException)?.kind) {
     BtException.Kind.OFF -> R.string.bt_off
     BtException.Kind.NOT_FOUND -> R.string.bt_not_found
     BtException.Kind.REFUSED, BtException.Kind.ANSWER -> R.string.bt_refused
     BtException.Kind.NO_INFO -> R.string.bt_no_info
+    BtException.Kind.NOT_SENT -> R.string.ctl_pw_changed
+    BtException.Kind.NOT_CONFIRMED -> R.string.ctl_not_confirmed
+    BtException.Kind.SWITCH_NOT_CONFIRMED -> R.string.ctl_pw_unconfirmed
     BtException.Kind.LINK, null -> R.string.bt_link
 })
 
-/** Lecture du poêle en Bluetooth, sans internet ni serveur. Aucun ordre n'est possible ici. */
+/** Autorise le Bluetooth si besoin, puis appelle [onOk]. */
+@Composable
+internal fun rememberBluetooth(onDenied: () -> Unit, onOk: () -> Unit): () -> Unit {
+    val ctx = LocalContext.current
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
+        if (r.values.all { it }) onOk() else onDenied()
+    }
+    return {
+        if (Build.VERSION.SDK_INT >= 31) {
+            val need = arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+            if (need.all { ctx.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) onOk() else ask.launch(need)
+        }
+    }
+}
+
+/** Autres marques : lecture du poêle en Bluetooth, sans internet ni serveur. Aucun ordre n'est possible ici. */
 @Composable
 fun BluetoothScreen(onBack: () -> Unit) {
     BackHandler(onBack = onBack)
@@ -96,14 +114,7 @@ fun BluetoothScreen(onBack: () -> Unit) {
         }
     }
 
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
-        if (r.values.all { it }) read() else error = tr(R.string.bt_permission)
-    }
-    fun start() {
-        if (Build.VERSION.SDK_INT < 31) return
-        val need = arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
-        if (need.all { ctx.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) read() else ask.launch(need)
-    }
+    val start = rememberBluetooth({ error = tr(R.string.bt_permission) }, ::read)
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -123,7 +134,7 @@ fun BluetoothScreen(onBack: () -> Unit) {
                 }
             }
             if (stove == null) Text(tr(R.string.bt_no_info), fontSize = 14.sp, color = Ember)
-            Button(onClick = ::start, enabled = stove != null && !busy, modifier = Modifier.fillMaxWidth()) { Text(tr(R.string.bt_read)) }
+            Button(onClick = start, enabled = stove != null && !busy, modifier = Modifier.fillMaxWidth()) { Text(tr(R.string.bt_read)) }
             if (busy) {
                 LinearProgressIndicator(Modifier.fillMaxWidth(), color = FlameBlue)
                 Text(tr(R.string.bt_busy), fontSize = 13.sp, color = muted)

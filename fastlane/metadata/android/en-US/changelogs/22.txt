@@ -1,0 +1,1 @@
+Test version. Piazzetta: full control over Bluetooth, without Internet (Android 12+, near the stove), and a Multicomfort switch. New "Tests and report" screen: every test in one place and a single report. Cadel: schedules can be read; over Bluetooth, reading only. Turning off over Bluetooth has not been tried on a real stove yet: stay in front of it the first time.

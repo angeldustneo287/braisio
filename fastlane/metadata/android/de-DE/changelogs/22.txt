@@ -1,0 +1,1 @@
+Testversion. Piazzetta: volle Steuerung über Bluetooth, ohne Internet (ab Android 12, nahe am Ofen), und Multicomfort-Schalter. Neuer Bildschirm „Tests und Bericht“: alle Tests an einem Ort, ein einziger Bericht. Cadel: Zeitpläne lesbar; über Bluetooth nur Lesen. Das Ausschalten über Bluetooth wurde noch nicht an einem echten Ofen getestet: Bleib beim ersten Mal davor.

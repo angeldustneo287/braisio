@@ -35,7 +35,6 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,7 +64,6 @@ import app.openstove.data.Brand
 import app.openstove.data.Brands
 import app.openstove.data.BtStove
 import app.openstove.data.CadelAlarms
-import app.openstove.data.Report
 import app.openstove.data.Session
 import app.openstove.data.Trial
 import app.openstove.data.TrialMonitor
@@ -287,7 +285,10 @@ internal fun statusText(t: String): String = when (t.uppercase()) {
 /** Écran des autres marques : ce que le poêle indique, et le rapport technique à partager. */
 @Composable
 fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
-    LifecycleResumeEffect(Unit) { vm.start(); onPauseOrDispose { vm.stop() } }
+    var bt by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var tests by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // Un seul lien à la fois avec le module du poêle
+    LifecycleResumeEffect(bt || tests) { if (!bt && !tests) vm.start(); onPauseOrDispose { vm.stop() } }
     val ctx = LocalContext.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val brand = vm.account?.brand
@@ -301,10 +302,11 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
         return
     }
 
-    var bt by remember { mutableStateOf(false) }
+    if (tests) {
+        TestsScreen(vm.device?.idDevice, onBack = { tests = false })
+        return
+    }
     if (bt) {
-        // Un seul lien à la fois avec le module du poêle
-        DisposableEffect(Unit) { vm.stop(); onDispose { vm.start() } }
         BluetoothScreen { bt = false }
         return
     }
@@ -366,19 +368,18 @@ fun TrialScreen(onLogout: () -> Unit, vm: TrialVM = viewModel()) {
             }
             if (Trial.canControl(brand)) Controls(vm, r, alarm != null)
             Box1 { NotificationSettings(alarmOnly = true) }
-            Box1 {
-                Text(tr(R.string.trial_report_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-                Button(onClick = {
-                    val version = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
-                    brand?.let { Report.share(ctx, Trial.report(version, it, vm.device?.product, r)) }
-                }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.share_report)) }
-            }
+        }
+        // Aussi quand la lecture échoue : c'est là que le rapport sert le plus
+        Box1 {
+            Text(tr(R.string.trial_report_text), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+            Button(onClick = { tests = true }, enabled = !vm.sending && vm.pending.isEmpty(),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr(R.string.menu_report)) }
         }
         if (CadelAlarms.covers(brand) && Bluetooth.supported(ctx)) TextButton(onClick = { bt = true }, enabled = !vm.sending) { Text(tr(R.string.bt_title)) }
         if (CadelAlarms.covers(brand)) TextButton(onClick = { codes = true }) { Text(tr(R.string.menu_codes)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { about = true }) { Text(tr(R.string.menu_about)) }
-            TextButton(onClick = { vm.stop(); Bluetooth.clear(ctx); onLogout() }) { Text(tr(R.string.menu_logout)) }
+            TextButton(onClick = { vm.stop(); Bluetooth.clear(ctx); app.openstove.data.Tests.clear(ctx); onLogout() }) { Text(tr(R.string.menu_logout)) }
         }
     }
 }
@@ -427,7 +428,7 @@ private fun Controls(vm: TrialVM, r: AguaReading, alarm: Boolean) {
 
 /** Confirmation à chaque fois ; pour allumer, il faut aussi cocher la vérification du brasier. */
 @Composable
-private fun PowerDialog(on: Boolean, onOk: () -> Unit, onDismiss: () -> Unit) {
+internal fun PowerDialog(on: Boolean, onOk: () -> Unit, onDismiss: () -> Unit) {
     var checked by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,

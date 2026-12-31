@@ -4,13 +4,24 @@ import app.openstove.data.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.*
 import org.junit.Test
 
 /** Faux module : même découpage en blocs de 20 octets que le vrai, et note tout ce qu'il reçoit. */
-class FakeModule(private val buffers: List<Int> = listOf(1, 131), private val refuse: String? = null) : NavelLink {
+class FakeModule(private val buffers: List<Int> = listOf(1, 131), private val refuse: String? = null,
+    state: Int = 7, alarm: Int = 0, private val deaf: Boolean = false) : BtSession {
+    /** Le poêle simulé : registre → valeur. */
+    val regs = mutableMapOf(1 to 42, 33 to state, 51 to alarm, 32893 to 20, 32895 to 2, 232 to 170, 32998 to 255, 142 to 0, 32796 to 60)
+    val cmds get() = asked.map { it["pl"]!!.jsonObject["Cmd"]!!.jsonPrimitive.content }
+    val writes get() = asked.map { it["pl"]!!.jsonObject }.filter { it["Cmd"]!!.jsonPrimitive.content == "RequestWriting" }
+    override var connected = true
+    /** Coupe la connexion à la prochaine demande de ce type. */
+    var cut: String? = null
+    override suspend fun close() { connected = false; expected = -1; out = ByteArray(0) }
     val asked = mutableListOf<JsonObject>()
     private var expected = -1
     private var got = ByteArray(0)
@@ -31,11 +42,22 @@ class FakeModule(private val buffers: List<Int> = listOf(1, 131), private val re
     private fun answer(q: JsonObject) {
         asked += q
         val cmd = q["pl"]!!.jsonObject["Cmd"]!!.jsonPrimitive.content
+        if (cmd == cut) { cut = null; connected = false; throw BtException(BtException.Kind.LINK, "disconnected") }
         val pl = when (cmd) {
             refuse -> """{"Cmd":"$cmd","NackErrCode":-995}"""
             "Identity" -> """{"Cmd":"Identity","Note":"poêle éteint, été","Devices":[{"Type":"W005_0","Revision":"0099"}]}"""
             "GetBufferId" -> """{"Cmd":"GetBufferId","Indexes":$buffers,"BufferCnt":${buffers.size}}"""
-            else -> """{"Cmd":"$cmd","Items":[1,33,32893],"Values":[42,7,20]}"""
+            "RequestWriting" -> {
+                val p = q["pl"]!!.jsonObject
+                fun n(k: String) = p[k]!!.jsonArray.map { it.jsonPrimitive.int }
+                val masks = n("Masks"); val values = n("Values")
+                if (!deaf) n("Items").forEachIndexed { i, o ->
+                    regs[o] = ((regs[o] ?: 0) and masks[i].inv()) or values[i]
+                    if (o == 232) regs[33] = if (values[i] == 85) 1 else 6
+                }
+                """{"Cmd":"$cmd"}"""
+            }
+            else -> """{"Cmd":"$cmd","Items":${regs.keys.toList()},"Values":${regs.values.toList()}}"""
         }
         out = """{"mt":"${if (cmd == refuse) "N" else "R"}","pl":$pl}""".toByteArray()
     }
@@ -53,7 +75,7 @@ class NavelTest {
 
     @Test fun litToutesLesValeurs() = runBlocking {
         val m = FakeModule(); val r = navel(m).readAll()
-        assertEquals(mapOf(1 to 42, 33 to 7, 32893 to 20), r.raw)
+        assertEquals(m.regs, r.raw)
         assertEquals("W005_0 rev 0099", r.module)
         assertEquals("12345678", m.asked[0]["pl"]!!.jsonObject["Security"]!!.jsonPrimitive.content)
     }

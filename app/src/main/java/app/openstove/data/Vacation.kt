@@ -63,12 +63,16 @@ object Vacation {
     /** Départ : écrit tout sur le poêle puis programme le retour. */
     suspend fun activate(
         ctx: Context, dev: DeviceIdent, s: Stove,
-        frost: Boolean, frostTemp: Int, returnAt: Long, preheatH: Int, relight: Boolean,
+        frost: Boolean, frostTemp: Int, returnAt: Long, preheatH: Int, relight: Boolean, link: StoveLink = Bridge,
     ) {
+        // Déjà en mode absent : les réglages à remettre au retour sont ceux d'avant le PREMIER départ
+        val old = current(ctx)
         val state = State(
             frost, frostTemp, returnAt, preheatH, relight,
-            setpoint = s.setpoint, energyStop = s.energyStop, energyStart = s.energyStart,
-            programs = s.programs.filter { it.enabled && !it.isEmpty }.map { it.index },
+            setpoint = old?.setpoint ?: s.setpoint,
+            energyStop = if (old != null) old.energyStop else s.energyStop,
+            energyStart = if (old != null) old.energyStart else s.energyStart,
+            programs = old?.programs ?: s.programs.filter { it.enabled && !it.isEmpty }.map { it.index },
         )
         val writes = buildList {
             state.programs.forEach { add(Triple(Program.BASES[it], 255, 0)) }
@@ -79,17 +83,24 @@ object Vacation {
                 if ((s.energyStart ?: 0) == 0) add(Triple(Reg.ENERGY_START, 255, 1))
             }
         }
-        if (writes.isNotEmpty()) Bridge.writeMany(dev, writes)
-        when {
-            frost && s.powerState == Power.OFF -> Bridge.write(dev, Reg.ON_OFF, Reg.ON)
-            !frost && s.powerState == Power.ON -> Bridge.write(dev, Reg.ON_OFF, Reg.OFF)
+        fun keep() { prefs(ctx).edit().putString("state", json.encodeToString(state)).apply(); arm(ctx) }
+        try {
+            if (writes.isNotEmpty()) link.writeMany(dev, writes)
+        } catch (e: BtException) {
+            // Peut-être pris par le poêle : ne pas perdre les réglages d'avant
+            if (e.kind == BtException.Kind.NOT_CONFIRMED) keep()
+            throw e
         }
-        prefs(ctx).edit().putString("state", json.encodeToString(state)).apply()
-        arm(ctx)
+        // Gardé avant l'allumage ou l'arrêt : si celui-ci échoue, « Je suis rentré » remet quand même tout
+        keep()
+        when {
+            frost && s.powerState == Power.OFF -> link.write(dev, Reg.ON_OFF, Reg.ON)
+            !frost && s.powerState == Power.ON -> link.write(dev, Reg.ON_OFF, Reg.OFF)
+        }
     }
 
     /** Retour : remet les réglages d'avant. */
-    suspend fun restore(ctx: Context, dev: DeviceIdent) {
+    suspend fun restore(ctx: Context, dev: DeviceIdent, link: StoveLink = Bridge) {
         val st = current(ctx) ?: return
         val writes = buildList {
             st.programs.forEach { add(Triple(Program.BASES[it], 255, 1)) }
@@ -97,12 +108,12 @@ object Vacation {
             st.energyStop?.let { add(Triple(Reg.ENERGY_STOP, 255, it)) }
             st.energyStart?.let { add(Triple(Reg.ENERGY_START, 255, it)) }
         }
-        Bridge.writeMany(dev, writes)
-        val now = Stove.from(Bridge.read(dev))
+        link.writeMany(dev, writes)
+        val now = Stove.from(link.read(dev))
         when {
-            st.relight && now.powerState == Power.OFF -> Bridge.write(dev, Reg.ON_OFF, Reg.ON)
+            st.relight && now.powerState == Power.OFF -> link.write(dev, Reg.ON_OFF, Reg.ON)
             // Hors-gel sans « rallumer pour mon retour » : on laisse le poêle éteint.
-            !st.relight && st.frost && now.powerState == Power.ON -> Bridge.write(dev, Reg.ON_OFF, Reg.OFF)
+            !st.relight && st.frost && now.powerState == Power.ON -> link.write(dev, Reg.ON_OFF, Reg.OFF)
         }
         cancel(ctx)
     }

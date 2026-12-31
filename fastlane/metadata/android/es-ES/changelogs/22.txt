@@ -1,0 +1,1 @@
+Versión de prueba. Piazzetta: control completo por Bluetooth, sin internet (Android 12 o superior, cerca de la estufa), e interruptor Multicomfort. Nueva pantalla «Pruebas e informe»: todas las pruebas juntas y un solo informe. Cadel: lectura de horarios; por Bluetooth, solo lectura. El apagado por Bluetooth aún no se ha probado en una estufa real: quédate delante la primera vez.

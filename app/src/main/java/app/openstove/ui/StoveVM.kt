@@ -10,6 +10,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.openstove.data.Bridge
 import app.openstove.data.BridgeException
+import app.openstove.data.BtException
+import app.openstove.data.BtLink
+import app.openstove.data.StoveLink
 import app.openstove.data.DeviceIdent
 import app.openstove.data.Reg
 import app.openstove.data.Stove
@@ -32,6 +35,48 @@ class StoveVM : ViewModel() {
     var offline by mutableStateOf(false); private set
 
 
+    /** Mode Bluetooth : mêmes écrans et mêmes ordres, mais sans internet. null = par internet. */
+    private var bt by mutableStateOf<BtLink?>(null)
+    val btMode get() = bt != null
+    /** Connexion Bluetooth en train de s'établir. */
+    var btConnecting by mutableStateOf(false); private set
+    private var refreshJob: Job? = null
+    private val link: StoveLink get() = bt ?: Bridge
+
+    /** Passe en Bluetooth ([on]) ou revient à internet. L'écran repart d'une lecture neuve. */
+    fun useBluetooth(on: Boolean, resume: Boolean = true) {
+        if (on == btMode) return
+        val ctx = app.openstove.PoeleApp.ctx
+        val next = if (on) app.openstove.data.Bluetooth.piazzetta(ctx) else null
+        if (on && next == null) { error = tr(R.string.bt_no_info); return }
+        setpointJob?.cancel(); pendingSetpoint = null
+        needLogin = false
+        autoJob?.cancel(); autoJob = null
+        // Une simple lecture s'arrête tout de suite ; un ordre déjà parti, lui, va jusqu'au bout
+        refreshJob?.cancel()
+        sending = tr(if (on) R.string.bt_use else R.string.bt_leave)
+        viewModelScope.launch {
+            io.withLock {
+                bt?.close()
+                bt = next?.let { app.openstove.data.Bluetooth.link(ctx, it) { c -> btConnecting = c } }
+                device = bt?.device
+                stove = null; error = null; offline = false; lastUpdate = 0L
+                sending = null; loading = false
+            }
+            if (visible && resume) runAuto()
+        }
+    }
+
+    override fun onCleared() {
+        val b = bt ?: return
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch { b.close() }
+    }
+
+    /** L'écran « connexion » a été demandé : ne pas le redemander après une nouvelle connexion. */
+    fun loginAsked() { needLogin = false }
+
+    fun bluetoothDenied() { error = tr(R.string.bt_permission) }
+
     /** Mode absent en cours (relu à chaque actualisation : il peut se terminer en arrière-plan). */
     var vacation by mutableStateOf(app.openstove.data.Vacation.current(app.openstove.PoeleApp.ctx))
         private set
@@ -42,11 +87,12 @@ class StoveVM : ViewModel() {
         val ctx = app.openstove.PoeleApp.ctx
         viewModelScope.launch {
             guarded(tr(R.string.vacation_title)) {
-                app.openstove.data.Vacation.activate(ctx, d, s, frost, temp, returnAt, preheatH, relight)
+                app.openstove.data.Vacation.activate(ctx, d, s, frost, temp, returnAt, preheatH, relight, link)
                 vacation = app.openstove.data.Vacation.current(ctx)
-                show(Stove.from(Bridge.read(d)))
+                show(Stove.from(link.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
+            vacation = app.openstove.data.Vacation.current(ctx)
             onDone(error == null)
         }
     }
@@ -56,9 +102,9 @@ class StoveVM : ViewModel() {
         val ctx = app.openstove.PoeleApp.ctx
         viewModelScope.launch {
             guarded(tr(R.string.vm_back)) {
-                app.openstove.data.Vacation.restore(ctx, d)
+                app.openstove.data.Vacation.restore(ctx, d, link)
                 vacation = null
-                show(Stove.from(Bridge.read(d)))
+                show(Stove.from(link.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
         }
@@ -76,28 +122,41 @@ class StoveVM : ViewModel() {
     private var setpointJob: Job? = null
     private var autoJob: Job? = null
 
-    fun startAuto() {
+    /** L'écran est affiché : on peut interroger le poêle. */
+    private var visible = false
+
+    /** [wait] : ne rien demander avant le passage en Bluetooth (écran ouvert sans compte). */
+    fun startAuto(wait: Boolean = false) {
+        visible = true
+        if (!wait) runAuto()
+    }
+
+    private fun runAuto() {
         if (autoJob?.isActive == true) return
         autoJob = viewModelScope.launch {
             while (isActive) {
                 refresh(silent = stove != null)
                 // Suivi rapproché pendant un chargement de vis.
-                delay(if (stove?.augerLoading == true) 5_000 else 30_000)
+                // En Bluetooth une lecture occupe le poêle environ 7 s : moins souvent.
+                delay(if (stove?.augerLoading == true) 5_000 else if (btMode) 60_000 else 30_000)
             }
         }
     }
 
     fun stopAuto() {
+        visible = false
         autoJob?.cancel(); autoJob = null
+        // Écran quitté : on libère le poêle, après l'ordre en cours s'il y en a un
+        bt?.let { b -> viewModelScope.launch { io.withLock { if (autoJob == null) b.close() } } }
     }
 
     fun refresh(silent: Boolean = false) {
         if (io.isLocked) return
-        viewModelScope.launch {
+        refreshJob = viewModelScope.launch {
             guarded(if (silent) null else "") {
                 val d = device ?: Bridge.devices().firstOrNull()?.also { device = it }
                     ?: throw BridgeException(tr(R.string.no_stove_account))
-                show(Stove.from(Bridge.read(d)))
+                show(Stove.from(link.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
             vacation = app.openstove.data.Vacation.current(app.openstove.PoeleApp.ctx)
@@ -124,28 +183,14 @@ class StoveVM : ViewModel() {
         viewModelScope.launch { syncClock(auto = false) }
     }
 
-    /** Rapport technique anonyme : relit la carte des registres et toutes les valeurs. */
-    fun report(onReady: (String) -> Unit) {
-        val d = device ?: return
-        val ctx = app.openstove.PoeleApp.ctx
-        viewModelScope.launch {
-            var text: String? = null
-            guarded(tr(R.string.preparing_report)) {
-                app.openstove.data.RegisterMap.refresh(ctx, d, force = true)
-                text = app.openstove.data.Report.build(ctx, Bridge.read(d))
-            }
-            text?.let(onReady)
-        }
-    }
-
     private suspend fun syncClock(auto: Boolean) {
         val d = device ?: return
         val before = stove?.clock
         guarded(tr(R.string.clock_sync)) {
             // Minute pleine suivante si on est en fin de minute : le poêle n'a pas de secondes.
             val now = java.time.LocalDateTime.now().let { if (it.second >= 45) it.plusMinutes(1) else it }
-            Bridge.writeMany(d, app.openstove.data.clockWrites(now))
-            show(Stove.from(Bridge.read(d)))
+            link.writeMany(d, app.openstove.data.clockWrites(now))
+            show(Stove.from(link.read(d)))
             lastUpdate = System.currentTimeMillis()
         }
         if (error == null) {
@@ -172,13 +217,16 @@ class StoveVM : ViewModel() {
         val d = device ?: return
         viewModelScope.launch {
             guarded(tr(R.string.saving_prog, p.label)) {
-                Bridge.writeMany(d, p.writes())
-                show(Stove.from(Bridge.read(d)))
+                link.writeMany(d, p.writes())
+                show(Stove.from(link.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
             onDone(error == null)
         }
     }
+
+    fun setMulticomfort(on: Boolean) =
+        launchWrite(tr(if (on) R.string.mc_sending_on else R.string.mc_sending_off), Reg.MULTICOMFORT, if (on) 1 else 0)
 
     fun setLeftDuct(v: Int) = launchWrite(tr(R.string.left_duct), Reg.SETPOINT_LEFT, v.coerceIn(7, 30))
 
@@ -207,8 +255,8 @@ class StoveVM : ViewModel() {
         val s = stove ?: return
         viewModelScope.launch {
             guarded(label) {
-                Bridge.writeMany(d, items(s))
-                show(Stove.from(Bridge.read(d)))
+                link.writeMany(d, items(s))
+                show(Stove.from(link.read(d)))
                 lastUpdate = System.currentTimeMillis()
             }
         }
@@ -227,22 +275,30 @@ class StoveVM : ViewModel() {
     private suspend fun write(label: String, offset: Int, value: Int) {
         val d = device ?: return
         guarded(label) {
-            Bridge.write(d, offset, value)
-            show(Stove.from(Bridge.read(d)))
+            link.write(d, offset, value)
+            show(Stove.from(link.read(d)))
             lastUpdate = System.currentTimeMillis()
         }
     }
 
     /** [label] null : rafraîchissement discret ; "" : chargement ; sinon : envoi d'une commande. */
-    private suspend fun guarded(label: String?, block: suspend () -> Unit) = io.withLock {
-        when (label) {
-            null -> Unit
-            "" -> loading = true
-            else -> sending = label
+    private suspend fun guarded(label: String?, block: suspend () -> Unit) {
+        // Affiché dès l'appui, même si une lecture est en cours : les boutons se bloquent et rien ne s'empile
+        if (!label.isNullOrEmpty()) sending = label
+        try { locked(label, block) } catch (e: kotlinx.coroutines.CancellationException) {
+            // Annulé pendant l'attente : ne pas laisser les boutons bloqués
+            if (!label.isNullOrEmpty()) sending = null
+            throw e
         }
+    }
+
+    private suspend fun locked(label: String?, block: suspend () -> Unit) = io.withLock {
+        if (label == "") loading = true
         // Une simple lecture qui échoue alors que l'écran a déjà des données : l'indicateur
         // « Hors ligne » suffit. Le bandeau reste pour les commandes et le premier chargement.
         val quiet = (label == null || label == "") && stove != null
+        // Mode Bluetooth : vrai message aussi quand on actualise soi-même
+        val btQuiet = label == null && stove != null
         try {
             block()
             error = null
@@ -251,13 +307,16 @@ class StoveVM : ViewModel() {
             if (e.auth) needLogin = true
             if (!e.auth && (label == null || label == "")) offline = true
             if (e.auth || !quiet) error = e.message
+        } catch (e: BtException) {
+            if (label.isNullOrEmpty()) offline = true
+            if (!btQuiet) error = btError(e)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             offline = true
             if (!quiet) error = tr(R.string.no_connection)
         } finally {
-            loading = false; sending = null
+            if (label.isNullOrEmpty()) loading = false else sending = null
         }
     }
 

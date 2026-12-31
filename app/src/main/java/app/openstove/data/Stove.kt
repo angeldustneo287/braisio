@@ -20,6 +20,8 @@ object Reg {
     var SETPOINT = 32893       // consigne 7..30 (= gaine droite)
     var SETPOINT_LEFT = 33025  // gaine gauche 7..30
     var DUCT_LEFT_ENABLED = 33024 // bit 1 : sortie gauche installée
+    var MULTICOMFORT = 33024   // Multicomfort (ventilation de l'air canalisé) : 0 = OFF, 1 = ON
+    var MULTICOMFORT_ENABLED = 32965 // bit 1 : fonction présente sur ce poêle
     var POWER_SET = 32895      // puissance demandée 1..4
     var POWER_REAL = 52        // puissance réelle
     var ON_OFF = 232           // écrire 85 = allumer, 170 = éteindre
@@ -56,6 +58,8 @@ object Reg {
         Key("temp_air_set", true) { SETPOINT = it },
         Key("canalization_sx_set", false) { SETPOINT_LEFT = it },
         Key("canalization_sx_enable", false) { DUCT_LEFT_ENABLED = it },
+        Key("canalization_1_temp_air_set", false) { MULTICOMFORT = it },
+        Key("canalization_1_temp_air_enable", false) { MULTICOMFORT_ENABLED = it },
         Key("power_set", true) { POWER_SET = it },
         Key("real_power_get", true) { POWER_REAL = it },
         Key("status_managed_get", true) { ON_OFF = it },
@@ -104,6 +108,9 @@ object RegisterMap {
         prefs(ctx).getString("map", null)?.let {
             runCatching { json.decodeFromString<List<Entry>>(it) }.getOrNull()
         }.orEmpty()
+
+    /** Poêle auquel appartient la carte enregistrée. */
+    fun device(ctx: android.content.Context): String? = prefs(ctx).getString("device", null)
 
     fun offsets(ctx: android.content.Context): Map<String, Int> = entries(ctx).associate { it.key to it.offset }
 
@@ -165,6 +172,8 @@ data class Stove(
     /** Indicateurs bruts du capteur de granulés (-1 = absent sur ce modèle) : octet 57, registre « OK ». */
     val pelletFlags: Int = -1,
     val pelletOk: Int = -1,
+    /** Multicomfort : ventilation activée ou non ; null = fonction absente de ce poêle. */
+    val multicomfort: Boolean? = null,
 ) {
     /**
      * Le poêle ne lit plus la température de la pièce : il envoie 0 (télécommande hors de portée,
@@ -258,6 +267,7 @@ data class Stove(
                 programs = Program.parse(v),
                 pelletFlags = v[Reg.FLAGS_57]?.and(0xFF) ?: -1,
                 pelletOk = v[Reg.PELLET_OK] ?: -1,
+                multicomfort = v[Reg.MULTICOMFORT]?.and(0xFF)?.takeIf { it in 0..1 && (v[Reg.MULTICOMFORT_ENABLED] ?: 0) and 1 == 1 }?.let { it == 1 },
                 clock = runCatching {
                     fun bcd(o: Int) = (v[o] ?: -1).let { x -> if (x < 0) error("absent") else (x and 0xF0 shr 4) * 10 + (x and 0x0F) }
                     java.time.LocalDateTime.of(2000 + bcd(Reg.CLOCK_YEAR), bcd(Reg.CLOCK_MONTH), bcd(Reg.CLOCK_DAY),

@@ -19,22 +19,33 @@ interface NavelLink {
     suspend fun read(): ByteArray
 }
 
-/** Échec d'une lecture Bluetooth ; [detail] = texte technique en anglais, sans donnée personnelle, pour le rapport. */
+/** Échec en Bluetooth ; [detail] = texte technique en anglais, sans donnée personnelle, pour le rapport. */
 class BtException(val kind: Kind, val detail: String) : IOException("$kind $detail") {
-    enum class Kind { OFF, NOT_FOUND, LINK, REFUSED, ANSWER, NO_INFO }
+    enum class Kind { OFF, NOT_FOUND, LINK, REFUSED, ANSWER, NO_INFO,
+        /** Ordre impossible dans l'état actuel du poêle : rien n'a été envoyé. */
+        NOT_SENT,
+        /** Ordre envoyé (réglage, ou allumage/arrêt), mais rien ne prouve que le poêle l'a pris. */
+        NOT_CONFIRMED, SWITCH_NOT_CONFIRMED }
 }
 
 data class BtReading(val raw: Map<Int, Int>, val module: String, val buffers: List<Int>)
 
 /**
  * Module Wi-Fi/Bluetooth Micronova (« Navel »), parlé comme le fait l'appli officielle en mode Bluetooth.
- * LECTURE SEULE : les seules demandes possibles sont celles de [Ask]. Rien ici ne sait modifier le poêle
- * ni la configuration du module.
+ * Les seules demandes possibles sont celles de [Ask]. Rien ici ne sait changer la configuration du module.
+ * Les ordres ([write]) passent toujours par [BtLink], qui vérifie ce qui est permis avant et après.
  */
 class Navel(private val link: NavelLink, private val appId: String, private val s: BtStove) {
-    private enum class Ask(val cmd: String) { IDENTITY("Identity"), BUFFERS("GetBufferId"), READ("GetBufferReading") }
+    private enum class Ask(val cmd: String) { IDENTITY("Identity"), BUFFERS("GetBufferId"), READ("GetBufferReading"),
+        WRITE("RequestWriting") }
 
     suspend fun readAll(step: (String) -> Unit = {}): BtReading {
+        val (module, buffers) = identify(step)
+        return BtReading(values(), module, buffers)
+    }
+
+    /** À faire une fois par connexion. Donne le modèle du module et ses listes de valeurs. */
+    suspend fun identify(step: (String) -> Unit = {}): Pair<String, List<Int>> {
         val who = ask(Ask.IDENTITY, buildJsonObject { put("Id", s.mac); put("Security", s.code) })
         val module = (who["Devices"] as? JsonArray)?.filterIsInstance<JsonObject>()
             ?.joinToString { "${it.text("Type")} rev ${it.text("Revision")}" }.orEmpty()
@@ -43,6 +54,10 @@ class Navel(private val link: NavelLink, private val appId: String, private val 
         step("buffers $buffers")
         // L'appli officielle créerait la liste ; nous, on n'écrit rien dans le module.
         if (BUFFER !in buffers) throw BtException(BtException.Kind.ANSWER, "buffer $BUFFER missing")
+        return module to buffers
+    }
+
+    suspend fun values(): Map<Int, Int> {
         val r = ask(Ask.READ, buildJsonObject {
             put("id_product", s.idProduct); put("id_device", s.idDevice)
             put("BufferId", BUFFER)
@@ -50,7 +65,19 @@ class Navel(private val link: NavelLink, private val appId: String, private val 
         })
         val items = r.ints("Items"); val values = r.ints("Values")
         if (items.isEmpty() || items.size != values.size) throw BtException(BtException.Kind.ANSWER, "items ${items.size}, values ${values.size}")
-        return BtReading(items.zip(values).toMap(), module, buffers)
+        return items.zip(values).toMap()
+    }
+
+    /** Envoie des ordres en un seul message, le même que par internet. Voir [BtLink.writeMany]. */
+    internal suspend fun write(all: List<Order>) {
+        fun arr(f: (Order) -> Any) = JsonArray(all.map { o -> f(o).let { if (it is Int) JsonPrimitive(it) else JsonPrimitive("$it") } })
+        ask(Ask.WRITE, buildJsonObject {
+            put("id_product", s.idProduct); put("id_device", s.idDevice)
+            put("Protocol", "RWMSmaster")
+            put("BitData", arr { 8 }); put("Endianess", arr { "L" })
+            put("Items", arr { it.first }); put("Masks", arr { it.second }); put("Values", arr { it.third })
+            s.serial?.let { put("registration_number", it) }
+        })
     }
 
     private suspend fun ask(what: Ask, payload: JsonObject): JsonObject {
@@ -68,7 +95,9 @@ class Navel(private val link: NavelLink, private val appId: String, private val 
         val o = runCatching { Json.parseToJsonElement(answer) as JsonObject }.getOrNull()
             ?: throw BtException(BtException.Kind.ANSWER, "${what.cmd}: unreadable (${answer.length} characters)")
         val pl = o["pl"] as? JsonObject ?: throw BtException(BtException.Kind.ANSWER, "${what.cmd}: no content")
-        if (o.text("mt") != "R") throw BtException(BtException.Kind.REFUSED, "${what.cmd}: refused, code ${pl.text("NackErrCode")}")
+        // Pour un ordre, l'appli officielle accepte toute réponse sauf « N » (refus)
+        val ok = o.text("mt").let { it == "R" || what == Ask.WRITE && it.isNotEmpty() && it != "N" }
+        if (!ok) throw BtException(BtException.Kind.REFUSED, "${what.cmd}: refused, code ${pl.text("NackErrCode")}")
         return pl
     }
 
@@ -90,7 +119,7 @@ class Navel(private val link: NavelLink, private val appId: String, private val 
     companion object {
         const val CHUNK = 20
         const val BUFFER = 1
-        const val TIMEOUT_MS = 40_000L
+        const val TIMEOUT_MS = 25_000L
         private const val MAX_ANSWER = 200_000
 
         fun header(size: Int) = "JSON".toByteArray() +

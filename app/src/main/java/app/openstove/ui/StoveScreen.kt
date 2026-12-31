@@ -62,6 +62,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +75,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -88,12 +90,19 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
-    LifecycleResumeEffect(Unit) {
-        vm.startAuto()
+fun StoveScreen(onLogout: () -> Unit, btOnly: Boolean = false, vm: StoveVM = viewModel()) {
+    // [btOnly] : ouvert depuis l'écran de connexion, sans compte ; il n'y a que le Bluetooth
+    val startBt = rememberBluetooth({ if (btOnly) onLogout() else vm.bluetoothDenied() }) { vm.useBluetooth(true) }
+    LaunchedEffect(btOnly) { if (btOnly) startBt() }
+    val stopBt = { vm.useBluetooth(false, resume = !btOnly); if (btOnly) onLogout() }
+    if (btOnly) androidx.activity.compose.BackHandler { stopBt() }
+    // Pendant les essais, l'écran principal laisse le poêle tranquille
+    var showTests by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    LifecycleResumeEffect(showTests) {
+        if (!showTests) vm.startAuto(wait = btOnly && !vm.btMode)
         onPauseOrDispose { vm.stopAuto() }
     }
-    LaunchedEffect(vm.needLogin) { if (vm.needLogin) onLogout() }
+    LaunchedEffect(vm.needLogin) { if (vm.needLogin) { vm.loginAsked(); onLogout() } }
 
     val stove = vm.stove
     var menu by remember { mutableStateOf(false) }
@@ -105,7 +114,6 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
     var showNotifs by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var showVacation by remember { mutableStateOf(false) }
-    var showBt by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showDuct by remember { mutableStateOf(app.openstove.data.Session.showLeftDuct) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -119,14 +127,13 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
         showCodes = false; codesFor = null
     }
 
-    if (showPlans) {
-        WithBar(tab, go) { PlansScreen(vm, onBack = { showPlans = false }) }
+    if (showTests) {
+        TestsScreen(vm.device?.idDevice, onBack = { showTests = false })
         return
     }
 
-    if (showBt) {
-        androidx.compose.runtime.DisposableEffect(Unit) { vm.stopAuto(); onDispose { vm.startAuto() } }
-        BluetoothScreen { showBt = false }
+    if (showPlans) {
+        WithBar(tab, go) { PlansScreen(vm, onBack = { showPlans = false }) }
         return
     }
 
@@ -161,7 +168,8 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
             Column(Modifier.weight(1f)) {
                 Text(vm.device?.name ?: tr(R.string.stove), fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     color = FlameSky)
-                UpdatedAgo(vm.lastUpdate, vm.offline)
+                if (vm.btConnecting && stove != null) Text(tr(R.string.bt_connecting), fontSize = 12.sp, color = FlamePale)
+                else UpdatedAgo(vm.lastUpdate, vm.offline, vm.btMode)
             }
             IconButton(onClick = { vm.refresh() }) {
                 Icon(Icons.Default.Refresh, tr(R.string.refresh), tint = FlameSky)
@@ -180,24 +188,25 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     DropdownMenuItem(text = { Text(tr(R.string.menu_codes)) }, onClick = {
                         menu = false; showCodes = true
                     })
-                    if (app.openstove.data.Bluetooth.supported(ctx)) DropdownMenuItem(text = { Text(tr(R.string.bt_title)) }, onClick = {
-                        menu = false; showBt = true
-                    })
-                    DropdownMenuItem(text = { Text(tr(R.string.menu_report)) }, onClick = {
-                        menu = false; vm.report { app.openstove.data.Report.share(ctx, it) }
+                    if (vm.btMode || app.openstove.data.Bluetooth.supported(ctx))
+                        DropdownMenuItem(text = { Text(tr(if (vm.btMode) R.string.bt_leave else R.string.bt_use)) }, onClick = {
+                            menu = false; if (vm.btMode) stopBt() else startBt()
+                        })
+                    DropdownMenuItem(text = { Text(tr(R.string.menu_report)) }, enabled = vm.sending == null && vm.pendingSetpoint == null, onClick = {
+                        menu = false; showTests = true
                     })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_about)) }, onClick = {
                         menu = false; showAbout = true
                     })
                     DropdownMenuItem(text = { Text(tr(R.string.menu_logout)) }, onClick = {
-                        menu = false; app.openstove.data.Bluetooth.clear(ctx); onLogout()
+                        menu = false; vm.useBluetooth(false, resume = false); app.openstove.data.Bluetooth.clear(ctx); app.openstove.data.Tests.clear(ctx); onLogout()
                     })
                 }
             }
         }
-        // Le serveur ne répond plus : le poêle reste lisible de près
-        if (vm.offline && app.openstove.data.Bluetooth.supported(ctx))
-            TextButton(onClick = { showBt = true }, modifier = Modifier.padding(horizontal = 12.dp)) { Text(tr(R.string.bt_read), color = FlameSky) }
+        // Le serveur ne répond plus : le poêle reste utilisable de près
+        if (vm.offline && !vm.btMode && app.openstove.data.Bluetooth.supported(ctx))
+            TextButton(onClick = startBt, modifier = Modifier.padding(horizontal = 12.dp)) { Text(tr(R.string.bt_use), color = FlameSky) }
         vm.vacation?.let { VacationBanner(it, vm.sending != null) { vm.endVacation() } }
         // Commande en cours
         Box(Modifier.fillMaxWidth().height(22.dp).padding(horizontal = 20.dp)) {
@@ -225,7 +234,8 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator(color = FlameBlue)
                         Spacer(Modifier.height(12.dp))
-                        Text(tr(R.string.asking), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr(if (vm.btMode) R.string.bt_wait else R.string.asking), Modifier.padding(horizontal = 32.dp),
+                            textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 else -> Dashboard(stove, vm, onPower = { confirmPower = it }, onPlans = { showPlans = true },
@@ -319,7 +329,7 @@ fun StoveScreen(onLogout: () -> Unit, vm: StoveVM = viewModel()) {
 }
 
 @Composable
-private fun UpdatedAgo(at: Long, offline: Boolean) {
+private fun UpdatedAgo(at: Long, offline: Boolean, bt: Boolean) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(at) { while (true) { now = System.currentTimeMillis(); delay(10_000) } }
     if (at == 0L && !offline) return
@@ -338,7 +348,7 @@ private fun UpdatedAgo(at: Long, offline: Boolean) {
         Spacer(Modifier.width(6.dp))
         Text(
             buildString {
-                append(if (offline) tr(R.string.offline_short) else tr(R.string.status_online))
+                append(if (offline) tr(R.string.offline_short) else tr(if (bt) R.string.bt_status else R.string.status_online))
                 if (ago != null) append(" · ").append(ago.replaceFirstChar { it.lowercase() })
             },
             fontSize = 12.sp,
@@ -364,10 +374,17 @@ private fun Message(text: String, onRetry: () -> Unit) {
 private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans: () -> Unit, onHistory: () -> Unit,
                       showDuct: Boolean = true) {
     val busy = vm.sending != null
+    // Le cadran prend la place qui reste, pour que tout tienne à l'écran sans défiler (si possible)
+    var aboveH by remember { mutableIntStateOf(0) }
+    var belowH by remember { mutableIntStateOf(0) }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    val dial = with(androidx.compose.ui.platform.LocalDensity.current) { maxHeight - (aboveH + belowH).toDp() }
+        .coerceIn(DIAL_MIN, DIAL_MAX)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        Column(Modifier.fillMaxWidth().onSizeChanged { aboveH = it.height }) {
         vm.error?.let {
             Surface(
                 color = Danger.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp),
@@ -375,7 +392,9 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
             ) { Text(it, Modifier.padding(12.dp), color = Danger, fontSize = 14.sp) }
         }
 
-        TempDial(s, vm.pendingSetpoint ?: s.setpoint)
+        }
+        TempDial(s, vm.pendingSetpoint ?: s.setpoint, dial)
+        Column(Modifier.fillMaxWidth().onSizeChanged { belowH = it.height }, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(s.headline, fontSize = 16.sp, fontWeight = FontWeight.Medium,
             color = if (s.hasAlarm) Danger else FlamePale, textAlign = TextAlign.Center)
 
@@ -400,6 +419,18 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         }
         Spacer(Modifier.height(GAP))
         PowerCard(s, busy) { vm.setPower(it) }
+        s.multicomfort?.let { on ->
+            Spacer(Modifier.height(GAP))
+            Card {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Multicomfort", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    Text(tr(if (on) R.string.mc_on else R.string.mc_off), Modifier.weight(1f).padding(horizontal = 8.dp),
+                        fontSize = 13.sp, color = FlameSky, textAlign = TextAlign.End, maxLines = 1)
+                    androidx.compose.material3.Switch(on, { vm.setMulticomfort(it) }, Modifier.height(32.dp), enabled = !busy,
+                        colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = FlameBlue))
+                }
+            }
+        }
         if (s.energyStop != null && s.energyStart != null) {
             Spacer(Modifier.height(GAP))
             s.setpointLeft?.takeIf { showDuct }?.let { left ->
@@ -475,16 +506,21 @@ private fun Dashboard(s: Stove, vm: StoveVM, onPower: (Boolean) -> Unit, onPlans
         vm.clockInfo?.let {
             Text("$it ✓", fontSize = 12.sp, color = Ok, modifier = Modifier.padding(top = 4.dp))
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
+        }
+    }
     }
 }
+
+private val DIAL_MIN = 120.dp
+private val DIAL_MAX = 190.dp
 
 /** Écart standard entre les cartes de l'écran principal. */
 private val GAP = 8.dp
 
 /** Grand cadran : température de la pièce au centre, arc de la consigne, lueur selon l'état. */
 @Composable
-private fun TempDial(s: Stove, setpoint: Int) {
+private fun TempDial(s: Stove, setpoint: Int, side: androidx.compose.ui.unit.Dp) {
     val glow by animateColorAsState(
         when {
             s.hasAlarm -> Danger
@@ -499,9 +535,10 @@ private fun TempDial(s: Stove, setpoint: Int) {
     val alpha = if (s.isHeating) pulse else 0.8f
     val pal = LocalPalette.current
     val blue = pal.blue
-    Box(Modifier.size(190.dp), contentAlignment = Alignment.Center) {
+    val k = side / DIAL_MAX
+    Box(Modifier.size(side), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val stroke = 11.dp.toPx()
+            val stroke = 11.dp.toPx() * k
             val r = size.minDimension / 2 - stroke
             drawCircle(
                 Brush.radialGradient(listOf(glow.copy(alpha = 0.28f * alpha), Color.Transparent),
@@ -527,7 +564,7 @@ private fun TempDial(s: Stove, setpoint: Int) {
                 color = if (s.probeLost) Ember else MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 s.shownTemp?.let { String.format(java.util.Locale.getDefault(), "%.1f°", it) } ?: "—",
-                fontSize = 48.sp, fontWeight = FontWeight.Light,
+                fontSize = 48.sp * k, lineHeight = 54.sp * k, fontWeight = FontWeight.Light,
                 color = if (s.probeLost) MaterialTheme.colorScheme.onSurfaceVariant else Ink,
             )
             Text(tr(R.string.setpoint_short, setpoint), fontSize = 12.sp, color = FlameSky)
@@ -585,7 +622,7 @@ private fun EnergyCard(
     var open by remember { mutableStateOf(app.openstove.data.Session.energyOpen) }
     var help by remember { mutableStateOf(false) }
     val short = when {
-        stop == 0 -> tr(R.string.energy_always)
+        stop == 0 -> tr(R.string.energy_disabled)
         start == 0 -> tr(R.string.energy_stop_short, setpoint + stop)
         else -> tr(R.string.energy_both_short, setpoint + stop, setpoint - start)
     }
@@ -606,6 +643,7 @@ private fun EnergyCard(
             if (open) {
                 Spacer(Modifier.height(6.dp))
                 val summary = when {
+                    stop == 0 && s.status == 7 -> tr(R.string.energy_sum_standby)
                     stop == 0 -> tr(R.string.energy_sum_never, setpoint)
                     start == 0 -> tr(R.string.energy_sum_stop, setpoint + stop)
                     else -> tr(R.string.energy_sum_both, setpoint + stop, setpoint - start)
@@ -620,21 +658,22 @@ private fun EnergyCard(
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Spacer(Modifier.height(10.dp))
-                Text(tr(R.string.energy_off_label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(4.dp))
-                Segments(listOf("OFF", "+1°", "+2°", "+3°"), stop, busy, onStop)
-                Spacer(Modifier.height(10.dp))
-                Text(tr(R.string.energy_on_label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(4.dp))
-                Segments(listOf("OFF", "−1°", "−2°", "−3°"), start, busy, onStart, enabled = stop != 0)
-                if (stop == 0) {
-                    Text(tr(R.string.energy_no_restart), fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                Spacer(Modifier.height(8.dp))
+                EnergyRow(tr(R.string.energy_off_label)) { Segments(listOf("OFF", "+1°", "+2°", "+3°"), stop, busy, onStop) }
+                // Sans arrêt automatique, le rallumage ne sert pas
+                if (stop != 0) {
+                    Spacer(Modifier.height(8.dp))
+                    EnergyRow(tr(R.string.energy_on_label)) { Segments(listOf("OFF", "−1°", "−2°", "−3°"), start, busy, onStart) }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun EnergyRow(label: String, content: @Composable () -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Text(label, Modifier.width(92.dp).padding(end = 6.dp), fontSize = 12.sp, lineHeight = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Box(Modifier.weight(1f)) { content() }
 }
 
 @Composable

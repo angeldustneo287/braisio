@@ -34,7 +34,7 @@ Pour mettre à jour, télécharge et installe le nouvel APK de la même façon :
 |---|---|---|---|
 | Piazzetta | MyPiazzetta (Agua IOT / Micronova) | P122 T TOP | ✅ testé au quotidien |
 | Piazzetta | MyPiazzetta | autres modèles | 🟡 devrait fonctionner : l'appli lit la carte des registres de chaque poêle |
-| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta6 : lecture et réglages (température, puissance) confirmés par un propriétaire ; allumage, arrêt, notifications d'alarme et lecture en Bluetooth pas encore essayés sur un vrai poêle |
+| Easy Connect Plus (Cadel) | Agua IOT | Perla3 7 | 🧪 version d'essai 0.4.0-beta7 : lecture (internet et Bluetooth), température, puissance et allumage confirmés par un propriétaire ; arrêt et notifications d'alarme pas encore essayés sur un vrai poêle ; en Bluetooth, lecture seule |
 | 34 autres applis (Jolly Mec, Edilkamin, Extraflame…) | Agua IOT | aucun | 🧪 version d'essai 0.4.0-beta4, **lecture seule** : jamais testée avec un vrai compte |
 
 Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un modèle](CONTRIBUTING.md).
@@ -49,6 +49,7 @@ Ton poêle n'est pas dans la liste, ou quelque chose cloche ? Voir [Ajouter un m
 - Notifications : alarme, réserve de granulés, entretien, sonde de température perdue.
 - Widget d'écran d'accueil et tuile des réglages rapides.
 - Thème clair ou sombre (ou comme le téléphone), taille d'affichage réglable.
+- Version d'essai 0.4.0 : pilotage d'un Piazzetta en Bluetooth, sans internet (Android 12 et plus, près du poêle), et écran « Essais et rapport ».
 - Codes d'erreur expliqués, mise à l'heure du poêle, chargement de la vis.
 
 ## Premier démarrage : compte et poêle
@@ -120,7 +121,7 @@ de Vincent Wolsink, sous licence [Apache-2.0](LICENSES/Apache-2.0.txt), converti
 
 Braisio is a free, unofficial Android app for connected pellet stoves. It currently supports Piazzetta stoves
 through the MyPiazzetta cloud (Agua IOT by Micronova). It reads each stove's register map from the cloud, so other
-models from the same platform should work; please send a technical report (app menu → *Technical report*) in a
+models from the same platform should work; please send a technical report (app menu → *Technical report*, or *Tests and report* in the 0.4.0 test versions) in a
 GitHub issue to help add yours. No data is collected: credentials and history stay on the phone. Available in
 English, French, Italian, Spanish, German and Portuguese; corrections and new languages are welcome.
 

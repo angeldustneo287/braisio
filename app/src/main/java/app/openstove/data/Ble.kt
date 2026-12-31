@@ -23,7 +23,7 @@ import java.util.UUID
 
 /** Lien Bluetooth Low Energy avec le module du poêle. Les autorisations sont vérifiées par l'écran. */
 @SuppressLint("MissingPermission")
-class Ble(private val ctx: Context) : NavelLink {
+class Ble(private val ctx: Context) : BtSession {
     private val adapter = (ctx.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
     private var gatt: BluetoothGatt? = null
     private var ch: BluetoothGattCharacteristic? = null
@@ -31,6 +31,7 @@ class Ble(private val ctx: Context) : NavelLink {
     @Volatile private var up = false
     @Volatile private var hungUp: CompletableDeferred<Unit>? = null
 
+    override val connected get() = up && ch != null
     val enabled get() = adapter?.isEnabled == true
 
     /** Cherche uniquement le poêle de l'utilisateur ; les autres appareils sont ignorés. */
@@ -104,7 +105,7 @@ class Ble(private val ctx: Context) : NavelLink {
     }
 
     /** Attend que le module ait vraiment raccroché : sinon il se croit occupé et refuse la suite. */
-    suspend fun close() = withContext(NonCancellable) {
+    override suspend fun close() = withContext(NonCancellable) {
         pending = null; ch = null
         gatt?.let { g ->
             if (up) { val end = CompletableDeferred<Unit>(); hungUp = end; g.disconnect(); withTimeoutOrNull(3_000) { end.await() } }

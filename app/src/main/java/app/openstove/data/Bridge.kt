@@ -37,7 +37,7 @@ data class DeviceIdent(val idProduct: String, val idDevice: String?, val serial:
  * Protocole observé pour l'interopérabilité ; projet non officiel, sans lien avec Piazzetta ni Micronova.
  * Toutes les requêtes partent vers la même adresse ; l'action est passée dans l'en-tête « url ».
  */
-object Bridge {
+object Bridge : StoveLink {
     private const val HOST = "https://piazzetta-iot.app2cloud.it/api/bridge/endpoint/"
     private const val CUSTOMER_CODE = "458632"
     private const val BRAND_ID = "1"
@@ -181,7 +181,7 @@ object Bridge {
     }
 
     /** Lit tous les registres : offset → valeur brute. Réessaie une fois si le poêle ne répond pas. */
-    suspend fun read(dev: DeviceIdent): Map<Int, Int> = try {
+    override suspend fun read(dev: DeviceIdent): Map<Int, Int> = try {
         RegisterMap.refresh(app.openstove.PoeleApp.ctx, dev)
         readOnce(dev)
     } catch (e: BridgeException) {
@@ -218,12 +218,8 @@ object Bridge {
         }
     }
 
-    /** Écrit une valeur brute (8 bits) dans un registre et attend la confirmation du poêle. */
-    suspend fun write(dev: DeviceIdent, offset: Int, value: Int, mask: Int = 255) =
-        writeMany(dev, listOf(Triple(offset, mask, value)))
-
     /** Écrit plusieurs registres (offset, masque, valeur brute) en une seule commande. */
-    suspend fun writeMany(dev: DeviceIdent, all: List<Triple<Int, Int, Int>>) = authed {
+    override suspend fun writeMany(dev: DeviceIdent, all: List<Triple<Int, Int, Int>>) = authed {
         // Registres absents de ce modèle (offset -1) : ignorés.
         val items = all.filter { it.first >= 0 }
         if (items.isEmpty()) return@authed
